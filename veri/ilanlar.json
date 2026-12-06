@@ -1,6 +1,26 @@
 {
-  "guncelleme": "2026-11-27",
+  "guncelleme": "2026-12-06",
   "ilanlar": [
+    {
+      "baslik": "Komi",
+      "ilce": "Ankara",
+      "semt": "YHT Garı",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "yeme-icme",
+      "sigorta": true,
+      "yemek": true,
+      "servis": false,
+      "tecrube": null,
+      "ucret": "",
+      "iletisim_tel": [
+        "0538 632 28 24"
+      ],
+      "kod": "A-1493",
+      "aciklama": "Ankara (YHT Garı) bölgesindeki bir işletmede görev alacak komi aranıyor. İşveren; sigorta ve yemek imkânı sunduğunu belirtiyor.",
+      "kaynak": "elle",
+      "tarih": "2026-12-06"
+    },
     {
       "baslik": "Host / hostes",
       "ilce": "Ankara geneli",
