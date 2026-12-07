@@ -226,6 +226,20 @@
    "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5OTcwODgzMTM1NTY2MjEw",
    "zaman": "2026-11-26T12:00:31+0000"
   },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzQwNTE4ODQ1OTM3MzozMzE0MTEzMjg5MTg5NDQyMTU0NDI0NTkyMDc4NDE4NzM5MgZDZD": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "bcfac0fdd64faf61",
+   "karar": "beklet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjYwMDA3NDA1MTg4NDU5Mzcz",
+   "zaman": "2026-12-06T19:13:34+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzQwNTE4ODQ1OTM3MzozMzE0MTEzMjgyNzAwMDE0MDk1MTk5NzE3MjcwNTkxODk3NgZDZD": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "27ad1672d8c97d74",
+   "karar": "reddet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjYwMDA3NDA1MTg4NDU5Mzcz",
+   "zaman": "2026-12-06T19:13:30+0000"
+  },
   "eposta_00a51cd6ce7ffa052e80": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "2a0c859b7b54eec3",
@@ -239,6 +253,13 @@
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-03T04:24:04+0000"
+  },
+  "eposta_48cb9d711ead617eafb7": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "8d8d8670c3f93aa4",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-07T04:07:05+0000"
   },
   "eposta_7217041b036d925e1178": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
