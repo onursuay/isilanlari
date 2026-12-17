@@ -12,7 +12,7 @@ Modlar (varsayılan: hazirlik):
 Gizlilik: depo herkese açık. Durum dosyasına yalnız kimlik/karar/gerekçe yazılır; ilan metni ve iletişim yazılmaz.
 Günlük çıktıda yalnız sayılar ve ilan kodları yer alır.
 """
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, urllib.parse, urllib.request
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -97,6 +97,7 @@ def yayinla():
     bugun = datetime.now(toplayici.TR).strftime("%Y-%m-%d")
     gorulen = {_imza(i): i["kod"] for i in veri["ilanlar"] if _gun_farki(i.get("tarih"), bugun) <= TEKRAR_GUN}
     tekil = []
+    dusen = [(k, k["gerekce"]) for k in kararlar if k["karar"] != "yayinla"]  # yayınlanmayan her mesaj bildirilir
     for k in adaylar:
         onceki = gorulen.get(_imza(k["ilan"]))
         if onceki:
@@ -104,6 +105,8 @@ def yayinla():
             eski = next((v for v in veri["ilanlar"] if v["kod"] == onceki), None)
             if eski and tekrar_siraya(durum, eski, k["id"], bugun):
                 gerekce += ", yeniden paylaşıma alındı"
+            else:
+                dusen.append((k, gerekce))
             print(f"  = {k['zaman'][:10]} {k['platform']:9} tekrar ilan: {gerekce}")
             if k["platform"] == "site-formu":
                 form_kaynagi.durum_yaz(k["satir"], f"Otomatik: {gerekce}")
@@ -117,6 +120,7 @@ def yayinla():
         tekil.append(k)
     adaylar = tekil
     tekrar_paylas(yayinci, durum, veri)
+    bildir(durum, dusen)
     if not adaylar:
         # tekrar-ilan "reddet" güncellemesi bellekteydi, dosyaya hiç yazılmıyordu (26.11.2026: 25.11 mesajı
         # durumda "yayinla" görünüp yayınlanmamıştı) → önce diske yaz, sonra gönder
@@ -171,6 +175,42 @@ def _gun_farki(tarih, bugun):
         return (datetime.strptime(bugun, "%Y-%m-%d") - datetime.strptime(tarih, "%Y-%m-%d")).days
     except (TypeError, ValueError):
         return 10 ** 6
+
+
+BILDIRIM_ENV = "/opt/sosyal-yayin/secrets/env"
+BILDIRIM_HATASI = []
+
+
+def telegram(metin):
+    ayar = dict(os.environ)
+    if os.path.exists(BILDIRIM_ENV):
+        for satir in open(BILDIRIM_ENV, encoding="utf-8").read().splitlines():
+            a, _, b = satir.partition("=")
+            ayar.setdefault(a.strip(), b.strip().strip("'\""))
+    veri = urllib.parse.urlencode({"chat_id": ayar["SOSYAL_TELEGRAM_CHAT_ID"], "text": metin[:4000]}).encode()
+    urllib.request.urlopen(f"https://api.telegram.org/bot{ayar['SOSYAL_TELEGRAM_BOT_TOKEN']}/sendMessage", veri, timeout=30)
+
+
+def bildir(durum, dusen):
+    """Yayınlanmayan her mesaj nedeniyle Owner'a bildirilir (17.12.2026): hiçbir ilan sessizce düşmez.
+    Depoya yalnız platform + tarih + neden yazılır; gönderen ve metin yalnız bildirimde yer alır."""
+    bekleyen = durum.setdefault("bildirilecek", {})
+    tam = {}
+    for k, gerekce in dusen:
+        if k["platform"] == "eposta" and gerekce == "e-posta iş ilanı ifadesi taşımıyor":
+            continue  # kutuya düşen İngilizce reklam iletileri
+        bas = f"{k['platform']} · {str(k.get('zaman', ''))[:10]}\nNeden: {gerekce}"
+        bekleyen[k["id"]] = bas
+        ek = [f"Gönderen: {k['gonderen']}"] if k.get("gonderen") else []
+        ek += [f"Mesaj: {k['metin'][:400]}"] if k.get("metin") else []
+        tam[k["id"]] = "\n".join([bas] + ek)
+    for kimlik, ozet in list(bekleyen.items()):
+        try:
+            telegram("ANKARA İŞ İLANLARI · yayınlanmayan mesaj\n" + tam.get(kimlik, ozet))
+            bekleyen.pop(kimlik)
+        except Exception as e:  # noqa: BLE001 — sonraki turda yeniden gönderilir
+            BILDIRIM_HATASI.append(type(e).__name__)
+    toplayici.durum_yaz(durum)
 
 
 TEKRAR_PAYLASIM_GUN = 7  # 17.12.2026 Owner: yeniden gönderilen ilan sessizce düşmez, yeniden paylaşılır
@@ -376,5 +416,9 @@ if __name__ == "__main__":
             os.remove(uyari)
     if SOSYAL_HATASI:  # paylaşılamayan kanal sonraki koşuda yeniden denenir; tur hata verir ki Telegram'a düşsün
         raise SystemExit("SOSYAL PAYLAŞIM: " + " | ".join(SOSYAL_HATASI))
+    if toplayici.KUTU_HATASI:
+        raise SystemExit("GELEN KUTUSU: " + toplayici.KUTU_HATASI)
+    if BILDIRIM_HATASI:
+        raise SystemExit("BİLDİRİM GÖNDERİLEMEDİ: " + ", ".join(BILDIRIM_HATASI))
     if toplayici.EPOSTA_HATASI:  # öteki kaynaklar işlendi; e-posta kaynağı düştüyse tur hata verir (VPS bildirir)
         raise SystemExit("E-POSTA KAYNAĞI: " + toplayici.EPOSTA_HATASI)

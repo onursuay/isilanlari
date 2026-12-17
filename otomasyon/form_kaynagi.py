@@ -149,7 +149,6 @@ def degerlendir(s, ekip_onayi=False):
 def yeni_kararlar(durum):
     """Durum sütunu boş ve daha önce işlenmemiş form satırları için kararlar."""
     islenen = durum.setdefault("form_islenen", {})
-    gorulen = {v.get("iz") for v in list(durum.get("islenen", {}).values()) + list(islenen.values()) if v.get("iz")}
     kararlar = []
     for satir_no, s in satirlar():
         kayit = s[11].strip()
@@ -159,9 +158,6 @@ def yeni_kararlar(durum):
         if kayit in islenen and not (onay and islenen[kayit].get("karar") == "beklet"):
             continue
         k = degerlendir(s, ekip_onayi=onay)
-        if k["karar"] == "yayinla" and k["iz"] in gorulen:
-            k.update(karar="reddet", gerekce="aynı ilan daha önce işlendi (mükerrer)")
-        gorulen.add(k["iz"])
         kararlar.append({"id": kayit, "platform": "site-formu", "konusma": "", "zaman": s[0], "satir": satir_no,
                          "karar": k["karar"], "gerekce": k["gerekce"], "iz": k["iz"], "ilan": k["ilan"]})
     return kararlar

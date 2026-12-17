@@ -21,6 +21,8 @@ import eposta_kaynagi, grup_kaynagi, suzgec  # noqa: E402
 EPOSTA_NIYET = re.compile(r"eleman|personel|aran[ıi]yor|al[ıi]nacak|alınacaktır|iş ilan|işe al|kadro|usta|çalışma arkadaş|garson|kasiyer|şoför|kurye")
 EPOSTA_HATASI = None  # e-posta kutusuna girilemezse dolar; hat tur sonunda bildirir
 GRUP_HATASI = None    # Facebook grubu sekmesi okunamazsa dolar (27.11.2026); hat tur sonunda bildirir
+KUTU_HATASI = None    # Messenger/Instagram okunamazsa dolar (17.12.2026); eskiden tur sessizce "başarılı" sayılıyordu
+MUKERRER_GUN = 7      # birebir aynı metin bundan sonra yeniden gelirse hat.py tekrar kuralına bırakılır
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAYFA_ID = "106370611224653"
@@ -81,6 +83,8 @@ def iso(s):
 
 def yeni_mesajlar(jeton, baslangic):
     """baslangic'tan sonra işverenden (dış gönderici) gelen mesajlar: Messenger + Instagram."""
+    global KUTU_HATASI
+    KUTU_HATASI = None
     sonuc = []
     for platform, ek in (("messenger", {}), ("instagram", {"platform": "instagram"})):
         p = {"fields": "id,updated_time", "limit": 50}
@@ -89,6 +93,7 @@ def yeni_mesajlar(jeton, baslangic):
             kons = al(f"{SAYFA_ID}/conversations", p, jeton)
         except RuntimeError as e:
             print(f"  ! {platform} konuşmaları okunamadı: {e}")
+            KUTU_HATASI = f"{KUTU_HATASI + '; ' if KUTU_HATASI else ''}{platform} konuşmaları okunamadı"
             continue
         for k in kons.get("data", []):
             if iso(k["updated_time"]) <= baslangic:
@@ -107,7 +112,8 @@ def yeni_mesajlar(jeton, baslangic):
                 # 26.11.2026: işverenler ilanı görsel olarak da gönderiyor; metinsiz mesaj eskiden sessizce
                 # atlanıyordu. Artık "beklet" kararı alır ve yayın denetçisi Telegram'a bildirir.
                 sonuc.append({"id": x["id"], "platform": platform, "konusma": k["id"],
-                              "zaman": x["created_time"], "metin": x.get("message") or "", "ekler": ekler})
+                              "zaman": x["created_time"], "metin": x.get("message") or "", "ekler": ekler,
+                              "gonderen": x["from"].get("name") or x["from"].get("username") or ""})
     sonuc.sort(key=lambda r: r["zaman"])
     return sonuc
 
@@ -157,7 +163,9 @@ def calistir(kuru=False, geriye_gun=None):
         except Exception as e:  # noqa: BLE001 — öteki kaynaklar yine işlenir
             GRUP_HATASI = f"Facebook grubu sekmesi okunamadı: {type(e).__name__}: {str(e)[:150]}"
             print(f"  ! {GRUP_HATASI}")
-    gorulen_izler = {v.get("iz") for v in durum["islenen"].values() if v.get("iz")}
+    gorulen_izler = {v.get("iz") for v in durum["islenen"].values()
+                     if v.get("iz") and v.get("karar") == "yayinla" and v.get("zaman")
+                     and (simdi - iso(v["zaman"])).days < MUKERRER_GUN}
     kararlar = []
     for r in mesajlar:
         if r["id"] in durum["islenen"]:
@@ -188,7 +196,8 @@ def calistir(kuru=False, geriye_gun=None):
         for n, ilan in enumerate(parcalar, 1):
             kid = r["id"] if n == 1 else f"{r['id']}#{n}"
             kayit = {"id": kid, "platform": r["platform"], "konusma": r["konusma"], "zaman": r["zaman"], "satir": r.get("satir"),
-                     "karar": s["karar"], "gerekce": s["gerekce"], "iz": iz if n == 1 else f"{iz}#{n}", "ilan": ilan}
+                     "karar": s["karar"], "gerekce": s["gerekce"], "iz": iz if n == 1 else f"{iz}#{n}", "ilan": ilan,
+                     "metin": r.get("metin", ""), "gonderen": r.get("gonderen", "")}
             kararlar.append(kayit)
             if not kuru:
                 # depoya yalnız kimlik + karar + gerekçe + parmak izi yazılır
