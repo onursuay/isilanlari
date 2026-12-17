@@ -101,7 +101,10 @@ def yayinla():
         onceki = gorulen.get(_imza(k["ilan"]))
         if onceki:
             gerekce = f"aynı ilan zaten yayında ({onceki})"
-            print(f"  = {k['zaman'][:10]} {k['platform']:9} tekrar ilan, yayınlanmadı: {gerekce}")
+            eski = next((v for v in veri["ilanlar"] if v["kod"] == onceki), None)
+            if eski and tekrar_siraya(durum, eski, k["id"], bugun):
+                gerekce += ", yeniden paylaşıma alındı"
+            print(f"  = {k['zaman'][:10]} {k['platform']:9} tekrar ilan: {gerekce}")
             if k["platform"] == "site-formu":
                 form_kaynagi.durum_yaz(k["satir"], f"Otomatik: {gerekce}")
                 durum["form_islenen"][k["id"]] = {"karar": "reddet", "gerekce": gerekce, "iz": k["iz"]}
@@ -113,6 +116,7 @@ def yayinla():
         gorulen[_imza(k["ilan"])] = "bu koşu"
         tekil.append(k)
     adaylar = tekil
+    tekrar_paylas(yayinci, durum, veri)
     if not adaylar:
         # tekrar-ilan "reddet" güncellemesi bellekteydi, dosyaya hiç yazılmıyordu (26.11.2026: 25.11 mesajı
         # durumda "yayinla" görünüp yayınlanmamıştı) → önce diske yaz, sonra gönder
@@ -167,6 +171,71 @@ def _gun_farki(tarih, bugun):
         return (datetime.strptime(bugun, "%Y-%m-%d") - datetime.strptime(tarih, "%Y-%m-%d")).days
     except (TypeError, ValueError):
         return 10 ** 6
+
+
+TEKRAR_PAYLASIM_GUN = 7  # 17.12.2026 Owner: yeniden gönderilen ilan sessizce düşmez, yeniden paylaşılır
+
+
+def tekrar_siraya(durum, ilan, mesaj, bugun):
+    """Yayındaki ilan yeniden gönderildiyse ve son paylaşımın üstünden TEKRAR_PAYLASIM_GUN geçtiyse sıraya alır."""
+    kod = ilan["kod"]
+    bekleyen = durum.setdefault("tekrar_bekleyen", {})
+    if kod in (durum.get("sosyal_bekleyen") or {}) or any(b["kod"] == kod for b in bekleyen.values()):
+        return False
+    zamanlar = [(durum.get("yayinlanan") or {}).get(kod, {}).get("zaman") or ilan.get("tarih") or ""]
+    zamanlar += [v["zaman"] for v in (durum.get("tekrar") or {}).values() if v["kod"] == kod]
+    if _gun_farki(max(zamanlar)[:10], bugun) < TEKRAR_PAYLASIM_GUN:
+        return False
+    bekleyen[mesaj] = {"kod": kod}
+    return True
+
+
+def tekrar_paylas(yayinci, durum, veri):
+    """Sıradaki tekrar paylaşımları yapar: aynı ilan sayfası ve kartı, yeni Facebook + Instagram gönderisi.
+    Hata veren kanal sonraki koşuda tamamlanır, paylaşılan kanal tekrarlanmaz."""
+    bekleyen = durum.get("tekrar_bekleyen") or {}
+    ilanlar = {i["kod"]: i for i in veri["ilanlar"]}
+    for mesaj, bilgi in list(bekleyen.items()):
+        kod = bilgi["kod"]
+        if kod not in ilanlar:  # ilan siteden kaldırıldıysa paylaşılmaz
+            bekleyen.pop(mesaj)
+            continue
+        i = ilanlar[kod]
+        gorsel = f"{SITE}/medya/ilan-{kod.lower()}.jpg"
+        adres = f"{SITE}/ilan/{suzgec_slug(i['baslik'])}-{kod.lower()}"
+        for kanal in ("facebook", "instagram"):
+            if bilgi.get(kanal):
+                continue
+            try:
+                metin = yayinci.paylasim_metni(i, adres, kanal)
+                if kanal == "facebook":
+                    bilgi["facebook"] = yayinci.fb_foto(gorsel, metin).get("link")
+                else:
+                    bilgi["instagram"] = yayinci.ig_yayinla(yayinci.ig_hazirla(gorsel, metin)).get("link")
+            except Exception as e:  # noqa: BLE001 — öteki kanal yine denenir
+                SOSYAL_HATASI.append(f"{kod} tekrar {kanal}: {type(e).__name__}: {str(e)[:160]}")
+        if bilgi.get("facebook") and bilgi.get("instagram"):
+            bilgi["zaman"] = datetime.now(toplayici.TR).isoformat(timespec="seconds")
+            durum.setdefault("tekrar", {})[mesaj] = bekleyen.pop(mesaj)
+            print(f"  ✓ {kod} yeniden paylaşıldı: facebook=var instagram=var")
+        toplayici.durum_yaz(durum)
+
+
+def tekrar(kod, mesaj):
+    """Kuraldan önce reddedilmiş tekrar ilanı elle yeniden paylaşır: hat.py tekrar A-1485 <mesaj kimliği>"""
+    import yayinci
+    durum = toplayici.durum_yukle()
+    veri = json.load(open(ILANLAR, encoding="utf-8"))
+    ilan = next(v for v in veri["ilanlar"] if v["kod"] == kod)
+    if mesaj in durum.get("tekrar", {}):
+        raise SystemExit("bu mesaj için yeniden paylaşım zaten yapıldı")
+    if mesaj not in durum.get("tekrar_bekleyen", {}) and not tekrar_siraya(
+            durum, ilan, mesaj, datetime.now(toplayici.TR).strftime("%Y-%m-%d")):
+        raise SystemExit("sıraya alınmadı (sırada var ya da son paylaşım yeni)")
+    tekrar_paylas(yayinci, durum, veri)
+    git_yayinla(f"Hat (elle): {kod} yeniden paylaşıldı", ["veri/_hat_durumu.json"])
+    b = durum.get("tekrar", {}).get(mesaj) or durum["tekrar_bekleyen"].get(mesaj)
+    print("TEKRAR:", json.dumps(b, ensure_ascii=False))
 
 
 def sosyal_paylas(yayinci, durum, i, bilgi, deneme=40):
@@ -293,6 +362,8 @@ if __name__ == "__main__":
     mod = sys.argv[1] if len(sys.argv) > 1 else "hazirlik"
     if mod == "elle":
         elle(sys.argv[2])
+    elif mod == "tekrar":
+        tekrar(sys.argv[2], sys.argv[3])
     else:
         {"hazirlik": hazirlik, "yayinla": yayinla, "sinama": sinama}[mod]()
     # grup taraması (Mac) bayat ya da hatalıysa tur DÜŞMEZ (öteki kaynaklar çalışıyor); uyarı dosyası VPS
