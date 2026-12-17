@@ -62,7 +62,12 @@ def li_yayinla(gorsel_url, metin):
     if not (urllib.parse.urlparse(yukleme).hostname or "").endswith(".linkedin.com"):
         raise RuntimeError("LinkedIn yükleme adresi beklenmeyen bir sunucu")
     veri = urllib.request.urlopen(gorsel_url, timeout=60).read()
-    urllib.request.urlopen(urllib.request.Request(yukleme, veri, {"Authorization": "Bearer " + jeton}, method="PUT"), timeout=120)
+    # Content-Type verilmezse urllib form verisi başlığı ekler
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            yukleme, veri, {"Authorization": "Bearer " + jeton, "Content-Type": "image/jpeg"}, method="PUT"), timeout=120)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"LinkedIn görsel yükleme: HTTP {e.code} {e.read().decode('utf-8', 'ignore')[:200]}")
     _, h = _li("posts", jeton, {
         "author": LI_SAYFA, "commentary": li_metin(metin), "visibility": "PUBLIC",
         "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
