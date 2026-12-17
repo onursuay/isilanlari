@@ -361,10 +361,7 @@
    "zaman": "2026-11-19T06:39:27+0000"
   }
  },
- "li_bekleyen": [
-  "A-1485",
-  "A-1493"
- ],
+ "li_bekleyen": [],
  "son_kod": 1493,
  "sosyal_bekleyen": {},
  "tekrar": {
@@ -380,6 +377,7 @@
   "A-1485": {
    "facebook": "https://www.facebook.com/photo.php?fbid=1602873221887139&set=a.469380725236400&type=3",
    "instagram": "https://www.instagram.com/p/DgHG-Ihl08W/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7539362980447207424/",
    "mesaj": "m_qfcYm8Hxg7_ivCfjV3phUcFsh8HrkP1gt5DIGHmYjFMwmjOJ6nQXCrggHUjz5YWQeahHUONHSLJgLsLMdZ0FMQ",
    "site": "https://ankaraisilani.com/ilan/tezgahtar-a-1485",
    "zaman": "2026-11-24T07:35:01+03:00"
@@ -429,6 +427,7 @@
   "A-1493": {
    "facebook": "https://www.facebook.com/photo.php?fbid=1616991763808618&set=a.469380725236400&type=3",
    "instagram": "https://www.instagram.com/p/DgndgsjG_BR/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7539362986424053760/",
    "mesaj": "elle-A-1493",
    "site": "https://ankaraisilani.com/ilan/komi-a-1493",
    "zaman": "2026-12-06T21:07:46+03:00"
