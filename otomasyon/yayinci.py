@@ -7,11 +7,71 @@ Her yayın geri okunur (permalink / durum); "gönderildi" ≠ "yayında". Jeton 
 Bulutta (GitHub Actions) çalışır; yerel Claude oturumunun reklam kapısı bu dosyayı çalıştırmaz.
 """
 import json, os, re, time, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
 
 SAYFA_ID = "106370611224653"
 IG_ID = "17841449612901396"
 SURUM = "v21.0"
 SITE = "https://ankaraisilani.com"
+LI_SAYFA = "urn:li:organization:85396970"  # LinkedIn şirket sayfası "Ankara İş İlanları" (17.12.2026)
+LI_DOSYA = "/opt/ilan-hatti/secrets/linkedin.json"
+
+
+def _li_jeton():
+    """Erişim anahtarını sunucudaki sır dosyasından okur, süresi dolmuşsa yeniler. Hiçbir değer yazdırılmaz."""
+    yol = os.environ.get("ILAN_LI_DOSYA", LI_DOSYA)
+    c = json.load(open(yol, encoding="utf-8"))
+    bitis = datetime.fromisoformat(c["access_expires_at"].replace("Z", "+00:00"))
+    if bitis - datetime.now(timezone.utc) > timedelta(days=3):
+        return c["access_token"]
+    govde = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": c["refresh_token"],
+                                    "client_id": c["client_id"], "client_secret": c["client_secret"]}).encode()
+    y = json.load(urllib.request.urlopen("https://www.linkedin.com/oauth/v2/accessToken", govde, timeout=30))
+    c["access_token"] = y["access_token"]
+    c["refresh_token"] = y.get("refresh_token", c["refresh_token"])
+    c["access_expires_at"] = (datetime.now(timezone.utc) + timedelta(seconds=y["expires_in"])).isoformat()
+    with open(yol, "w", encoding="utf-8") as f:
+        json.dump(c, f)
+    return c["access_token"]
+
+
+def _li(yol, jeton, govde=None):
+    """LinkedIn REST çağrısı → (yanıt, başlıklar). Hata metnine anahtar girmez."""
+    basliklar = {"Authorization": "Bearer " + jeton, "LinkedIn-Version": "202611", "X-Restli-Protocol-Version": "2.0.0",
+                 "Content-Type": "application/json"}
+    istek = urllib.request.Request("https://api.linkedin.com/rest/" + yol,
+                                   json.dumps(govde).encode() if govde is not None else None, basliklar)
+    try:
+        r = urllib.request.urlopen(istek, timeout=60)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"LinkedIn {yol.split('?')[0]}: HTTP {e.code} {e.read().decode('utf-8', 'ignore')[:200]}")
+    ham = r.read()
+    return (json.loads(ham) if ham else {}), r.headers
+
+
+def li_metin(metin):
+    """LinkedIn metin biçiminde özel anlamı olan işaretleri kaçışlar ('#' etiket olarak kalır)."""
+    return re.sub(r"([\\|{}@\[\]()<>*_~])", r"\\\1", metin)
+
+
+def li_yayinla(gorsel_url, metin):
+    """Şirket sayfasına görselli gönderi; dönen kimlikle bağlantı verir."""
+    jeton = _li_jeton()
+    y, _ = _li("images?action=initializeUpload", jeton, {"initializeUploadRequest": {"owner": LI_SAYFA}})
+    yukleme, gorsel = y["value"]["uploadUrl"], y["value"]["image"]
+    if not (urllib.parse.urlparse(yukleme).hostname or "").endswith(".linkedin.com"):
+        raise RuntimeError("LinkedIn yükleme adresi beklenmeyen bir sunucu")
+    veri = urllib.request.urlopen(gorsel_url, timeout=60).read()
+    urllib.request.urlopen(urllib.request.Request(yukleme, veri, {"Authorization": "Bearer " + jeton}, method="PUT"), timeout=120)
+    _, h = _li("posts", jeton, {
+        "author": LI_SAYFA, "commentary": li_metin(metin), "visibility": "PUBLIC",
+        "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+        "content": {"media": {"id": gorsel, "altText": metin.split("\n")[0][:120]}},
+        "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False})
+    kimlik = h.get("x-restli-id")
+    if not kimlik:
+        raise RuntimeError("LinkedIn gönderi kimliği dönmedi")
+    return {"id": kimlik, "link": f"https://www.linkedin.com/feed/update/{kimlik}/"}
 
 
 def _jeton():

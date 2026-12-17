@@ -120,6 +120,7 @@ def yayinla():
         tekil.append(k)
     adaylar = tekil
     tekrar_paylas(yayinci, durum, veri)
+    linkedin_tamamla(yayinci, durum, veri)
     bildir(durum, dusen)
     if not adaylar:
         # tekrar-ilan "reddet" güncellemesi bellekteydi, dosyaya hiç yazılmıyordu (26.11.2026: 25.11 mesajı
@@ -243,21 +244,17 @@ def tekrar_paylas(yayinci, durum, veri):
         i = ilanlar[kod]
         gorsel = f"{SITE}/medya/ilan-{kod.lower()}.jpg"
         adres = f"{SITE}/ilan/{suzgec_slug(i['baslik'])}-{kod.lower()}"
-        for kanal in ("facebook", "instagram"):
+        for kanal in KANALLAR:
             if bilgi.get(kanal):
                 continue
             try:
-                metin = yayinci.paylasim_metni(i, adres, kanal)
-                if kanal == "facebook":
-                    bilgi["facebook"] = yayinci.fb_foto(gorsel, metin).get("link")
-                else:
-                    bilgi["instagram"] = yayinci.ig_yayinla(yayinci.ig_hazirla(gorsel, metin)).get("link")
+                bilgi[kanal] = kanala_gonder(yayinci, kanal, i, adres, gorsel)
             except Exception as e:  # noqa: BLE001 — öteki kanal yine denenir
                 SOSYAL_HATASI.append(f"{kod} tekrar {kanal}: {type(e).__name__}: {str(e)[:160]}")
-        if bilgi.get("facebook") and bilgi.get("instagram"):
+        if all(bilgi.get(k) for k in KANALLAR):
             bilgi["zaman"] = datetime.now(toplayici.TR).isoformat(timespec="seconds")
             durum.setdefault("tekrar", {})[mesaj] = bekleyen.pop(mesaj)
-            print(f"  ✓ {kod} yeniden paylaşıldı: facebook=var instagram=var")
+            print(f"  ✓ {kod} yeniden paylaşıldı: facebook, instagram, linkedin var")
         toplayici.durum_yaz(durum)
 
 
@@ -276,6 +273,36 @@ def tekrar(kod, mesaj):
     git_yayinla(f"Hat (elle): {kod} yeniden paylaşıldı", ["veri/_hat_durumu.json"])
     b = durum.get("tekrar", {}).get(mesaj) or durum["tekrar_bekleyen"].get(mesaj)
     print("TEKRAR:", json.dumps(b, ensure_ascii=False))
+
+
+KANALLAR = ("facebook", "instagram", "linkedin")  # Owner 17.12.2026: ilan tüm platformlarda yayınlanır
+
+
+def kanala_gonder(yayinci, kanal, i, adres, gorsel):
+    metin = yayinci.paylasim_metni(i, adres, kanal)
+    if kanal == "facebook":
+        return yayinci.fb_foto(gorsel, metin).get("link")
+    if kanal == "instagram":
+        return yayinci.ig_yayinla(yayinci.ig_hazirla(gorsel, metin)).get("link")
+    return yayinci.li_yayinla(gorsel, metin).get("link")
+
+
+def linkedin_tamamla(yayinci, durum, veri):
+    """'li_bekleyen' sırasındaki (LinkedIn eklenmeden önce yayınlanmış) ilanları yalnız LinkedIn'de paylaşır."""
+    ilanlar = {i["kod"]: i for i in veri["ilanlar"]}
+    for kod in list(durum.get("li_bekleyen") or []):
+        kayit = (durum.get("yayinlanan") or {}).get(kod)
+        if kod in ilanlar and kayit is not None and not kayit.get("linkedin"):
+            i = ilanlar[kod]
+            try:
+                kayit["linkedin"] = kanala_gonder(yayinci, "linkedin", i, f"{SITE}/ilan/{suzgec_slug(i['baslik'])}-{kod.lower()}",
+                                                  f"{SITE}/medya/ilan-{kod.lower()}.jpg")
+                print(f"  ✓ {kod} → linkedin var")
+            except Exception as e:  # noqa: BLE001 — sırada kalır, sonraki koşu dener
+                SOSYAL_HATASI.append(f"{kod} linkedin: {type(e).__name__}: {str(e)[:160]}")
+                continue
+        durum["li_bekleyen"].remove(kod)
+        toplayici.durum_yaz(durum)
 
 
 def sosyal_paylas(yayinci, durum, i, bilgi, deneme=40):
@@ -298,28 +325,24 @@ def sosyal_paylas(yayinci, durum, i, bilgi, deneme=40):
             durum.setdefault("form_islenen", {})[bilgi["mesaj"]] = {"karar": "yayinla", "kod": kod, "iz": bilgi.get("iz"), "sosyal": "bekliyor"}
             form_kaynagi.durum_yaz(bilgi["satir"], f"Otomatik: sitede {kod} olarak eklendi, sosyal paylaşım sonraki koşuda denenecek")
         return False
-    for kanal in ("facebook", "instagram"):
+    for kanal in KANALLAR:
         if bilgi.get(kanal):
             continue
-        metin = yayinci.paylasim_metni(i, ilan_adresi, kanal)
         try:
-            if kanal == "facebook":
-                bilgi["facebook"] = yayinci.fb_foto(gorsel, metin).get("link")
-            else:
-                bilgi["instagram"] = yayinci.ig_yayinla(yayinci.ig_hazirla(gorsel, metin)).get("link")
+            bilgi[kanal] = kanala_gonder(yayinci, kanal, i, ilan_adresi, gorsel)
         except Exception as e:  # noqa: BLE001 — öteki kanal yine denenir
             SOSYAL_HATASI.append(f"{kod} {kanal}: {type(e).__name__}: {str(e)[:160]}")
             print(f"  ! {kod} {kanal} paylaşılamadı, sonraki koşuda yeniden denenecek: {str(e)[:160]}")
-    if not (bilgi.get("facebook") and bilgi.get("instagram")):
+    if not all(bilgi.get(k) for k in KANALLAR):
         bilgi["deneme"] = bilgi.get("deneme", 0) + 1
         return False
-    durum["yayinlanan"][kod] = {"facebook": bilgi["facebook"], "instagram": bilgi["instagram"], "site": ilan_adresi,
+    durum["yayinlanan"][kod] = {**{k: bilgi[k] for k in KANALLAR}, "site": ilan_adresi,
                                 "zaman": datetime.now(toplayici.TR).isoformat(timespec="seconds"), "mesaj": bilgi.get("mesaj")}
     bekleyen.pop(kod, None)
-    print(f"  ✓ {kod} → facebook=var instagram=var")
+    print(f"  ✓ {kod} → facebook, instagram, linkedin var")
     if bilgi.get("platform") == "site-formu":
         durum.setdefault("form_islenen", {})[bilgi["mesaj"]] = {"karar": "yayinla", "kod": kod, "iz": bilgi.get("iz")}
-        form_kaynagi.durum_yaz(bilgi["satir"], f"Otomatik: yayınlandı {kod} · {ilan_adresi} · Facebook var · Instagram var")
+        form_kaynagi.durum_yaz(bilgi["satir"], f"Otomatik: yayınlandı {kod} · {ilan_adresi} · Facebook var · Instagram var · LinkedIn var")
     return True
 
 
