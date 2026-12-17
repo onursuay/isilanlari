@@ -28,9 +28,6 @@ BIRLESTIR_SAAT = 48   # aynı konuşmada bu süre içinde gelen parçalar tek il
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAYFA_ID = "106370611224653"
 IG_ID = "17841449612901396"  # Instagram'da kendi yanıtımız sayfa kimliğiyle değil bu kimlikle gelir
-# 17.12.2026: Instagram DM okuma izni (yayında) DijiGrow uygulamasında; o uygulamanın sayfa jetonu
-# sunucuya konduysa Instagram kutusu onunla okunur, yoksa hattın kendi jetonuyla.
-IG_JETON_DOSYA = "/opt/ilan-hatti/secrets/ig_sayfa_jetonu"
 DURUM = os.path.join(KOK, "veri", "_hat_durumu.json")
 TR = timezone(timedelta(hours=3))
 SURUM = "v21.0"
@@ -91,14 +88,11 @@ def yeni_mesajlar(jeton, baslangic):
     global KUTU_HATASI
     KUTU_HATASI = None
     sonuc = []
-    ig_jetonu = jeton
-    if os.path.exists(IG_JETON_DOSYA):
-        ig_jetonu = open(IG_JETON_DOSYA, encoding="utf-8").read().strip()
-    for platform, ek, kutu_jetonu in (("messenger", {}, jeton), ("instagram", {"platform": "instagram"}, ig_jetonu)):
+    for platform, ek in (("messenger", {}), ("instagram", {"platform": "instagram"})):
         p = {"fields": "id,updated_time", "limit": 50}
         p.update(ek)
         try:
-            kons = al(f"{SAYFA_ID}/conversations", p, kutu_jetonu)
+            kons = al(f"{SAYFA_ID}/conversations", p, jeton)
         except RuntimeError as e:
             print(f"  ! {platform} konuşmaları okunamadı: {e}")
             KUTU_HATASI = f"{KUTU_HATASI + '; ' if KUTU_HATASI else ''}{platform} konuşmaları okunamadı"
@@ -107,7 +101,7 @@ def yeni_mesajlar(jeton, baslangic):
             if iso(k["updated_time"]) <= baslangic:
                 continue
             # 50: koşular arası bir konuşmaya çok mesaj gelirse eskiler okunmadan kalmasın (önce 20'ydi)
-            m = al(f"{k['id']}/messages", {"fields": "id,message,created_time,from,attachments{mime_type}", "limit": 50}, kutu_jetonu)
+            m = al(f"{k['id']}/messages", {"fields": "id,message,created_time,from,attachments{mime_type}", "limit": 50}, jeton)
             for x in m.get("data", []):
                 gonderen = (x.get("from") or {}).get("id", "")
                 if gonderen in (SAYFA_ID, IG_ID):
