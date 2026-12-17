@@ -23,6 +23,7 @@ EPOSTA_HATASI = None  # e-posta kutusuna girilemezse dolar; hat tur sonunda bild
 GRUP_HATASI = None    # Facebook grubu sekmesi okunamazsa dolar (27.11.2026); hat tur sonunda bildirir
 KUTU_HATASI = None    # Messenger/Instagram okunamazsa dolar (17.12.2026); eskiden tur sessizce "başarılı" sayılıyordu
 MUKERRER_GUN = 7      # birebir aynı metin bundan sonra yeniden gelirse hat.py tekrar kuralına bırakılır
+BIRLESTIR_SAAT = 48   # aynı konuşmada bu süre içinde gelen parçalar tek ilan olarak da okunur (17.12.2026)
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAYFA_ID = "106370611224653"
@@ -125,6 +126,50 @@ def yeni_mesajlar(jeton, baslangic):
     return sonuc
 
 
+def birlestir(mesajlar, islenen):
+    """İlanı parça parça yazan işveren (17.12.2026): aynı Messenger/Instagram konuşmasındaki yayınlanmamış
+    parçalar birlikte okunur. Tek başına yayınlanabilen iki ayrı ilan birleştirilmez."""
+    gruplar = {}
+    for r in mesajlar:
+        if r["platform"] not in ("messenger", "instagram"):
+            continue
+        o = islenen.get(r["id"])
+        # önceki turdan yalnız bekletilen ya da "ilan metni değil" denen parça yeniden okunur
+        if o and not (o.get("karar") == "beklet" or str(o.get("gerekce", "")).startswith("ilan metni değil")):
+            continue
+        gruplar.setdefault((r["platform"], r["konusma"]), []).append(r)
+    degisen, atilan = {}, set()
+    for parcalar in gruplar.values():
+        zincirler = [[parcalar[0]]]
+        for r in parcalar[1:]:
+            if iso(r["zaman"]) - iso(zincirler[-1][-1]["zaman"]) <= timedelta(hours=BIRLESTIR_SAAT):
+                zincirler[-1].append(r)
+            else:
+                zincirler.append([r])
+        for z in zincirler:
+            yeni = [r for r in z if r["id"] not in islenen]
+            if not yeni or len(z) < 2:
+                continue
+            tek_yayin = sum(suzgec.degerlendir(r["metin"])["karar"] == "yayinla" for r in z)
+            if tek_yayin >= 2:
+                continue
+            metin = "\n".join(r["metin"] for r in z if r["metin"].strip())
+            sonuc = suzgec.degerlendir(metin)
+            karar = sonuc["karar"]
+            eski = "\n".join(r["metin"] for r in z if r["id"] in islenen)
+            if eski:  # yeni mesaj sonucu değiştirmiyorsa (ör. "teşekkürler") aynı bildirim yinelenmez
+                onceki = suzgec.degerlendir(eski)
+                if (onceki["karar"], onceki["gerekce"]) == (karar, sonuc["gerekce"]):
+                    continue
+            if karar == "yayinla" or (tek_yayin == 0 and karar == "beklet"):
+                ana = yeni[0]
+                degisen[ana["id"]] = dict(ana, metin=metin, zaman=z[-1]["zaman"],
+                                          ekler=[e for r in z for e in r.get("ekler") or []],
+                                          ek_idler=[r["id"] for r in z if r["id"] != ana["id"]])
+                atilan.update(degisen[ana["id"]]["ek_idler"])
+    return [degisen.get(r["id"], r) for r in mesajlar if r["id"] not in atilan]
+
+
 def calistir(kuru=False, geriye_gun=None):
     jeton = jeton_oku()
     durum = durum_yukle()
@@ -174,7 +219,7 @@ def calistir(kuru=False, geriye_gun=None):
                      if v.get("iz") and v.get("karar") == "yayinla" and v.get("zaman")
                      and (simdi - iso(v["zaman"])).days < MUKERRER_GUN}
     kararlar = []
-    for r in mesajlar:
+    for r in birlestir(mesajlar, durum["islenen"]):
         if r["id"] in durum["islenen"]:
             continue
         if r.get("on_karar"):  # grup: eski ya da erişilemeyen gönderi süzgece girmez
@@ -210,6 +255,10 @@ def calistir(kuru=False, geriye_gun=None):
                 # depoya yalnız kimlik + karar + gerekçe + parmak izi yazılır
                 durum["islenen"][kid] = {"karar": s["karar"], "gerekce": s["gerekce"], "iz": kayit["iz"],
                                          "zaman": r["zaman"], "konusma": r["konusma"]}
+        if not kuru:
+            for ek_id in r.get("ek_idler") or []:  # birleşen parçalar ayrıca değerlendirilmez
+                durum["islenen"][ek_id] = {"karar": "birlesti", "gerekce": "aynı konuşmadaki ilanla birlikte okundu",
+                                           "ana": r["id"], "zaman": r["zaman"], "konusma": r["konusma"]}
     if not kuru:
         durum_yaz(durum)
     return durum, kararlar

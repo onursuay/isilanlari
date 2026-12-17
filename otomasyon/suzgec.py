@@ -32,7 +32,7 @@ RED = [
     (r"alkol|tütün|sigara satış|e-sigara|ilaç satış", "yasak kategori"),
 ]
 
-ILAN_NIYETI = re.compile(r"aran(ıyor|maktadır|makta|ır)|alınacak|alınacaktır|alacağız|personel|eleman|çalışma arkadaş|iş ilan|ihtiyaç|kadro|görevli|usta|başvur|maaş|ücret|vardiya", re.I)
+ILAN_NIYETI = re.compile(r"aran(ıyor|maktadır|makta|ır)|arıyoruz|arayışındayız|alınacak|alınacaktır|alacağız|personel|eleman|çalışma arkadaş|iş ilan|ihtiyaç|kadro|görevli|usta|başvur|maaş|ücret|vardiya", re.I)
 
 # ——— ayrımcı ifadeler: ham metinden çıkarılır, yayına GİRMEZ (yalnız sayılır) ———
 AYRIMCI = re.compile(r"\b(bay|bayan|erkek|kad[ıi]n|hanım|bey|genç|yaş)\b|\d{2}\s*[-–]\s*\d{2}\s*yaş|askerliğini|evli|bekar|bekâr|sigara kullanmayan|boy\s*\d", re.I)
