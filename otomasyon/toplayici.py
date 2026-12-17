@@ -24,6 +24,7 @@ GRUP_HATASI = None    # Facebook grubu sekmesi okunamazsa dolar (27.11.2026); ha
 KUTU_HATASI = None    # Messenger/Instagram okunamazsa dolar (17.12.2026); eskiden tur sessizce "başarılı" sayılıyordu
 MUKERRER_GUN = 7      # birebir aynı metin bundan sonra yeniden gelirse hat.py tekrar kuralına bırakılır
 BIRLESTIR_SAAT = 48   # aynı konuşmada bu süre içinde gelen parçalar tek ilan olarak da okunur (17.12.2026)
+BEKLE_DK = 10         # son mesajın üstünden bu süre geçmeden konuşma değerlendirilmez (telefon çoğu kez ikinci mesajda)
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAYFA_ID = "106370611224653"
@@ -120,6 +121,28 @@ def yeni_mesajlar(jeton, baslangic):
     return sonuc
 
 
+def degerlendir(platform, metin):
+    """Süzgeç + mesaj kutusu kuralı (17.12.2026): telefonu ya da e-postası yazılmamış ilana aday ulaşamaz;
+    yayınlanmaz, bekletilip bildirilir. İşveren sonradan numarayı yazarsa parçalar birleşip yayınlanır."""
+    s = suzgec.degerlendir(metin)
+    ilan = s.get("ilan") or {}
+    if (platform in ("messenger", "instagram") and s["karar"] == "yayinla"
+            and not (ilan.get("iletisim_tel") or ilan.get("iletisim_eposta"))):
+        s.update(karar="beklet", gerekce="telefon numarası yazılmamış; işverenden numara istenmeli", ilan=None, ilanlar=None)
+    return s
+
+
+def yazisani_ayir(mesajlar, islenen, simdi):
+    """Hâlâ yazmakta olan işverenin konuşmasını bu tura almaz. Alınmayan mesaj kaydedilmediği için sonraki tur okur."""
+    son = {}
+    for r in mesajlar:
+        if r["platform"] in ("messenger", "instagram"):
+            a = (r["platform"], r["konusma"])
+            son[a] = max(son.get(a, iso(r["zaman"])), iso(r["zaman"]))
+    yaziyor = {a for a, z in son.items() if simdi - z < timedelta(minutes=BEKLE_DK)}
+    return [r for r in mesajlar if r["id"] in islenen or (r["platform"], r["konusma"]) not in yaziyor]
+
+
 def birlestir(mesajlar, islenen):
     """İlanı parça parça yazan işveren (17.12.2026): aynı Messenger/Instagram konuşmasındaki yayınlanmamış
     parçalar birlikte okunur. Tek başına yayınlanabilen iki ayrı ilan birleştirilmez."""
@@ -144,15 +167,16 @@ def birlestir(mesajlar, islenen):
             yeni = [r for r in z if r["id"] not in islenen]
             if not yeni or len(z) < 2:
                 continue
-            tek_yayin = sum(suzgec.degerlendir(r["metin"])["karar"] == "yayinla" for r in z)
+            platform = z[0]["platform"]
+            tek_yayin = sum(degerlendir(platform, r["metin"])["karar"] == "yayinla" for r in z)
             if tek_yayin >= 2:
                 continue
             metin = "\n".join(r["metin"] for r in z if r["metin"].strip())
-            sonuc = suzgec.degerlendir(metin)
+            sonuc = degerlendir(platform, metin)
             karar = sonuc["karar"]
             eski = "\n".join(r["metin"] for r in z if r["id"] in islenen)
             if eski:  # yeni mesaj sonucu değiştirmiyorsa (ör. "teşekkürler") aynı bildirim yinelenmez
-                onceki = suzgec.degerlendir(eski)
+                onceki = degerlendir(platform, eski)
                 if (onceki["karar"], onceki["gerekce"]) == (karar, sonuc["gerekce"]):
                     continue
             if karar == "yayinla" or (tek_yayin == 0 and karar == "beklet"):
@@ -213,6 +237,8 @@ def calistir(kuru=False, geriye_gun=None):
                      if v.get("iz") and v.get("karar") == "yayinla" and v.get("zaman")
                      and (simdi - iso(v["zaman"])).days < MUKERRER_GUN}
     kararlar = []
+    if geriye_gun is None:
+        mesajlar = yazisani_ayir(mesajlar, durum["islenen"], simdi)
     for r in birlestir(mesajlar, durum["islenen"]):
         if r["id"] in durum["islenen"]:
             continue
@@ -220,7 +246,7 @@ def calistir(kuru=False, geriye_gun=None):
             s = {"karar": r["on_karar"][0], "gerekce": r["on_karar"][1], "ilan": None, "ilanlar": None,
                  "parmak_izi": suzgec.parmak_izi(r["id"])}
         else:
-            s = suzgec.degerlendir(r["metin"])
+            s = degerlendir(r["platform"], r["metin"])
         # markanın kendi adı ("Ankara İş İlanı") niyet sayılmaz: kutuya gelen her ileti bu adı içerebilir
         if r["platform"] == "eposta" and not EPOSTA_NIYET.search(re.sub(r"ankara iş ilan\w*", " ", suzgec.kucuk(r["metin"]))):
             # kutuya düşen SEO/dolandırıcılık iletileri (İngilizce, ekli) her turda boş uyarı üretmesin

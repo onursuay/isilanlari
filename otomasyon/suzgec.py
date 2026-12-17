@@ -140,7 +140,7 @@ def iletisim_bul(ham):
 
 def ucret_bul(d):
     """Yalnız 'maaş/ücret' yakınında TEK ve makul aylık tutar varsa yazar; aralık ya da birden çok tutar varsa boş."""
-    m = re.search(r"(maaş|maas|ücret|net|brüt)", d)
+    m = re.search(r"(maaş|maas|ücret(?!siz)|net|brüt)", d)  # "ücretsiz ilan" (reklam karşılaması) ücret değildir
     if not m:
         return ""
     pencere = d[m.end(): m.end() + 70]
