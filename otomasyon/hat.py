@@ -16,7 +16,7 @@ import json, os, re, subprocess, sys, urllib.parse, urllib.request
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import form_kaynagi, grup_kaynagi, suzgec, toplayici  # noqa: E402
+import bildirim_eposta, form_kaynagi, grup_kaynagi, suzgec, toplayici  # noqa: E402
 
 KOK = toplayici.KOK
 ILANLAR = os.path.join(KOK, "veri", "ilanlar.json")
@@ -125,6 +125,7 @@ def yayinla():
     if not adaylar:
         # tekrar-ilan "reddet" güncellemesi bellekteydi, dosyaya hiç yazılmıyordu (26.11.2026: 25.11 mesajı
         # durumda "yayinla" görünüp yayınlanmamıştı) → önce diske yaz, sonra gönder
+        eposta_tamamla(yayinci, durum, veri)
         toplayici.durum_yaz(durum)
         git_yayinla("Hat: gelen kutusu kararları", ["veri/_hat_durumu.json"])  # beklet/reddet kararları kaybolmasın
         return
@@ -160,7 +161,41 @@ def yayinla():
         bilgi = {"mesaj": k["id"], "platform": k["platform"], "satir": k.get("satir"), "iz": k.get("iz"), "deneme": 0}
         sosyal_paylas(yayinci, durum, i, bilgi, deneme=40)
         toplayici.durum_yaz(durum)
+    eposta_tamamla(yayinci, durum, veri)
+    toplayici.durum_yaz(durum)
     git_yayinla("Hat: yayın kayıtları", ["veri/_hat_durumu.json"])
+
+
+EPOSTA_HATASI = []  # yeni ilan e-postası gönderilemediyse tur sonunda bildirilir; sonraki koşu yeniden dener
+
+
+def eposta_tamamla(yayinci, durum, veri):
+    """Yayınlanan ve henüz e-postası gitmeyen ilanları Owner'a gönderir (Owner 22.12.2026: Instagram kartı + açıklaması;
+    WhatsApp kanalında paylaşmak için). İlk koşuda mevcut yayınlar 'gönderildi' sayılır, geçmiş ilanlar yağmaz.
+    Kayıt yalnız ilan kodu tutar. Ortam yoksa (GitHub yedek koşusu) sessizce atlanır."""
+    if not bildirim_eposta.yapilandirildi():
+        if os.environ.get("ILAN_POSTA_ZORUNLU") == "1":
+            EPOSTA_HATASI.append("alıcı/SMTP ortamı yok")
+        return
+    kayit = durum.setdefault("eposta_gonderilen", {})
+    if "_baslangic" not in kayit:
+        kayit["_baslangic"] = datetime.now(toplayici.TR).isoformat(timespec="seconds")
+        for kod in durum.get("yayinlanan", {}):
+            kayit.setdefault(kod, "baslangic")
+        print(f"  e-posta bildirimi açıldı: {len(kayit) - 1} mevcut ilan gönderilmiş sayıldı")
+        return
+    ilanlar = {i["kod"]: i for i in veri["ilanlar"]}
+    for kod in list(durum.get("yayinlanan", {})):
+        if kod in kayit or kod not in ilanlar:
+            continue
+        i = ilanlar[kod]
+        adres = f"{SITE}/ilan/{suzgec_slug(i['baslik'])}-{kod.lower()}"
+        try:
+            n = bildirim_eposta.gonder(i, yayinci.paylasim_metni(i, adres, "instagram"), f"{SITE}/medya/ilan-{kod.lower()}.jpg")
+            kayit[kod] = datetime.now(toplayici.TR).isoformat(timespec="seconds")
+            print(f"  ✓ {kod} e-postası gönderildi ({n} alıcı)")
+        except Exception as e:  # noqa: BLE001 — sonraki koşuda yeniden denenir
+            EPOSTA_HATASI.append(f"{kod}: {type(e).__name__}: {str(e)[:120]}")
 
 
 TEKRAR_GUN = 30
@@ -379,6 +414,7 @@ def elle(dosya):
     yollar = ["veri/ilanlar.json", "veri/_hat_durumu.json", "medya", "ilan", "guncel-ilanlar.html", "index.html", "genel-ilanlar.html", "sitemap.xml"]
     git_yayinla(f"Hat (elle): {i['kod']} yayına alındı", yollar, izlenenler_de=True)
     sosyal_paylas(yayinci, durum, i, {"mesaj": "elle-" + i["kod"], "platform": "elle", "deneme": 0}, deneme=40)
+    eposta_tamamla(yayinci, durum, veri)
     toplayici.durum_yaz(durum)
     git_yayinla("Hat: yayın kayıtları", ["veri/_hat_durumu.json"])
     g = girdi.get("grup")
@@ -441,6 +477,8 @@ if __name__ == "__main__":
         raise SystemExit("SOSYAL PAYLAŞIM: " + " | ".join(SOSYAL_HATASI))
     if toplayici.KUTU_HATASI:
         raise SystemExit("GELEN KUTUSU: " + toplayici.KUTU_HATASI)
+    if EPOSTA_HATASI:
+        raise SystemExit("İLAN E-POSTASI: " + " | ".join(EPOSTA_HATASI))
     if BILDIRIM_HATASI:
         raise SystemExit("BİLDİRİM GÖNDERİLEMEDİ: " + ", ".join(BILDIRIM_HATASI))
     if toplayici.EPOSTA_HATASI:  # öteki kaynaklar işlendi; e-posta kaynağı düştüyse tur hata verir (VPS bildirir)
