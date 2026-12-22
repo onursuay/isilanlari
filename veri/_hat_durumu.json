@@ -11,6 +11,7 @@
   "A-1491": "baslangic",
   "A-1492": "baslangic",
   "A-1493": "baslangic",
+  "A-1494": "2026-12-22T14:25:31+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -416,18 +417,7 @@
  },
  "li_bekleyen": [],
  "son_kod": 1494,
- "sosyal_bekleyen": {
-  "A-1494": {
-   "deneme": 0,
-   "facebook": "https://www.facebook.com/photo.php?fbid=1634471682060626&set=a.469380725236400&type=3",
-   "hikaye_deneme": 1,
-   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
-   "instagram": "https://www.instagram.com/p/DhP7rcPG8Lq/",
-   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7541100471713730561/",
-   "mesaj": "elle-A-1494",
-   "platform": "elle"
-  }
- },
+ "sosyal_bekleyen": {},
  "tekrar": {
   "elle-yeni-tasarim-A-1490": {
    "facebook": "https://www.facebook.com/photo.php?fbid=1634319338742527&set=a.469380725236400&type=3",
@@ -502,6 +492,16 @@
    "mesaj": "elle-A-1493",
    "site": "https://ankaraisilani.com/ilan/komi-a-1493",
    "zaman": "2026-12-06T21:07:46+03:00"
+  },
+  "A-1494": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1634471682060626&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4057726549852094843",
+   "instagram": "https://www.instagram.com/p/DhP7rcPG8Lq/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7541100471713730561/",
+   "mesaj": "elle-A-1494",
+   "site": "https://ankaraisilani.com/ilan/tezgahtar-a-1494",
+   "zaman": "2026-12-22T14:25:30+03:00"
   }
  }
 }
