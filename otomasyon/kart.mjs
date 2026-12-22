@@ -19,7 +19,7 @@ const kac = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // kreatif üstü yazıda noktalama olmaz: iki nokta, parantez, virgül ve nokta temizlenir (rakam içi nokta kalır)
 const duz = s => String(s ?? '').replace(/[():;,!?]/g, ' ').replace(/(?<!\d)\.|\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim();
 const trBuyuk = s => s.toLocaleUpperCase('tr-TR');
-const baslikHarf = s => s.replace(/(^|\s)(\S)(\S*)/g, (_, b, a, r) => b + a.toLocaleUpperCase('tr-TR') + r.toLocaleLowerCase('tr-TR'));
+const baslikHarf = s => s.replace(/(^|\s)(\S)(\S*)/g, (t, b, a, r) => (/^[A-ZÇĞİÖŞÜ]{2,5}$/.test(a + r) ? t : b + a.toLocaleUpperCase('tr-TR') + r.toLocaleLowerCase('tr-TR')));
 
 const yer = (i.semt && i.semt !== i.ilce) ? `${i.ilce} ${i.semt}` : i.ilce;
 const ucretHam = (i.ucret || '').replace(/^İşveren beyanı:\s*/i, '');
@@ -97,7 +97,7 @@ body{width:1200px;height:628px;background:linear-gradient(180deg,#FFFFFF,#EEF2F8
 .foto.ikon svg{width:100px;height:100px}
 .baslik{position:absolute;left:56px;top:140px;width:610px;height:186px;display:flex;align-items:center}
 h1{font-weight:700;line-height:1.07;letter-spacing:-.02em;text-transform:uppercase;color:${NAVY};width:100%}
-.izgara{position:absolute;left:56px;top:350px;width:1088px;display:grid;grid-template-columns:repeat(${kutular.length || 1},1fr);gap:16px}
+.izgara{position:absolute;left:56px;top:350px;width:1088px;display:grid;grid-template-columns:repeat(${kutular.length || 1},minmax(0,1fr));gap:16px}
 .kutu{height:92px;background:#fff;border:2px solid #DCE3EE;border-radius:18px;padding:0 18px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 12px rgba(18,40,76,.08)}
 .kutu svg{flex:none;width:44px;height:44px}
 .kutu span{display:block;font-size:17px;font-weight:500;color:#4F5F78}
@@ -107,7 +107,8 @@ h1{font-weight:700;line-height:1.07;letter-spacing:-.02em;text-transform:upperca
 .haklar i{font-style:normal;font-size:19px;font-weight:600;padding:7px 18px;border-radius:24px;background:#E4E9F1}
 .haklar i:nth-of-type(2n){background:#FBEBB9}
 .panel{display:none}
-.kutu strong[style]{font-size:19px !important}
+.kutu strong{white-space:nowrap}
+.kutu > div{min-width:0;flex:1}
 .alt{position:absolute;left:0;right:0;bottom:0;height:88px;background:${NAVY};border-top:5px solid ${SARI};padding:0 56px;display:flex;align-items:center;justify-content:space-between;color:#fff;gap:24px}
 .alt b{font-size:30px;font-weight:700;color:#fff}
 .alt span{font-size:21px;font-weight:500}
@@ -179,6 +180,18 @@ try {
     const kelimeGen = [...h.textContent.split(' ')].length;
     h.dataset.f = f; h.dataset.k = kelimeGen;
   });
+  if (YATAY) await sayfa.evaluate(() => {
+    // kutu değeri tek satır: 25 px'ten 20 px'e kadar küçülür; yine sığmazsa 20 px'te iki satıra iner
+    for (const x of document.querySelectorAll('.kutu strong')) {
+      const sigmaz = () => x.scrollWidth > x.parentElement.clientWidth + 1;
+      let f = 25; x.style.fontSize = f + 'px';
+      while (f > 20 && sigmaz()) { f -= 1; x.style.fontSize = f + 'px'; }
+      if (sigmaz()) { x.style.whiteSpace = 'normal'; x.style.lineHeight = '1.05'; }
+    }
+  });
+  if (YATAY && await sayfa.evaluate(() => [...document.querySelectorAll('.kutu')].some(k => k.scrollHeight > k.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1))) {
+    console.error('HATA: yatay kartta kutu taşıyor'); process.exit(5);
+  }
   const tasma = await sayfa.evaluate(() => {
     const h = document.querySelector('h1'), kap = document.querySelector('.baslik');
     return h.scrollWidth > kap.clientWidth + 1 || h.getBoundingClientRect().height > kap.clientHeight + 1;
