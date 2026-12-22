@@ -146,6 +146,7 @@ def yayinla():
         json.dump(i, open(gecici, "w", encoding="utf-8"), ensure_ascii=False)
         calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}.jpg"])
         calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}-li.jpg", "yatay"])  # LinkedIn 1200x628
+        calistir(["node", "otomasyon/hikaye.mjs", f"medya/ilan-{i['kod'].lower()}.jpg", f"medya/ilan-{i['kod'].lower()}-hikaye.jpg"])  # hikâye 1080x1920
         os.remove(gecici)
     calistir(["node", "_uret.mjs"])
     toplayici.durum_yaz(durum)
@@ -311,6 +312,7 @@ def tekrar(kod, mesaj):
     print("TEKRAR:", json.dumps(b, ensure_ascii=False))
 
 
+HIKAYE = ("hikaye_instagram", "hikaye_facebook")  # Owner 22.12.2026: yayınlanan her ilan hikâyede de paylaşılır
 KANALLAR = ("facebook", "instagram", "linkedin")  # Owner 17.12.2026: ilan tüm platformlarda yayınlanır
 
 
@@ -377,7 +379,24 @@ def sosyal_paylas(yayinci, durum, i, bilgi, deneme=40):
     if not all(bilgi.get(k) for k in KANALLAR):
         bilgi["deneme"] = bilgi.get("deneme", 0) + 1
         return False
-    durum["yayinlanan"][kod] = {**{k: bilgi[k] for k in KANALLAR}, "site": ilan_adresi,
+    hikaye_gorsel = f"{SITE}/medya/ilan-{kod.lower()}-hikaye.jpg"
+    for k in HIKAYE:  # gönderi çıktıktan sonra hikâye; üç denemede olmazsa 'atlandi' yazılır, ilan yayında sayılır
+        if bilgi.get(k):
+            continue
+        if not yayinci.url_bekle(hikaye_gorsel, 1, 0):  # hikâye kartı olmayan eski ilan
+            bilgi[k] = "yok"
+            continue
+        try:
+            bilgi[k] = (yayinci.ig_hikaye if k == "hikaye_instagram" else yayinci.fb_hikaye)(hikaye_gorsel).get("link")
+        except Exception as e:  # noqa: BLE001
+            bilgi["hikaye_deneme"] = bilgi.get("hikaye_deneme", 0) + 1
+            SOSYAL_HATASI.append(f"{kod} {k}: {type(e).__name__}: {str(e)[:160]}")
+            print(f"  ! {kod} {k} paylaşılamadı (deneme {bilgi['hikaye_deneme']}): {str(e)[:160]}")
+            if bilgi["hikaye_deneme"] >= 3:
+                bilgi[k] = "atlandi"
+    if not all(bilgi.get(k) for k in HIKAYE):
+        return False
+    durum["yayinlanan"][kod] = {**{k: bilgi[k] for k in KANALLAR + HIKAYE}, "site": ilan_adresi,
                                 "zaman": datetime.now(toplayici.TR).isoformat(timespec="seconds"), "mesaj": bilgi.get("mesaj")}
     bekleyen.pop(kod, None)
     print(f"  ✓ {kod} → facebook, instagram, linkedin var")
@@ -395,8 +414,12 @@ def elle(dosya):
     kart → site → Facebook + Instagram (kanal kanal, eksik kanal sonraki koşuda tamamlanır). 27.11.2026.
     Girdi JSON: {"ilan": {...ilan alanları, "aciklama" isteğe bağlı...}, "not": "...",
                  "grup": {"kimlik": "G-…", "satir": 22}}  (grup satırına "Elle yayınlandı" yazılır; grupta ONAYLANMAZ)"""
-    import yayinci
     girdi = json.load(open(dosya, encoding="utf-8"))
+    elle_ilan(girdi)
+
+
+def elle_ilan(girdi):
+    import yayinci
     durum = toplayici.durum_yukle()
     durum.setdefault("yayinlanan", {})
     veri = json.load(open(ILANLAR, encoding="utf-8"))
@@ -415,6 +438,7 @@ def elle(dosya):
     json.dump(i, open(gecici, "w", encoding="utf-8"), ensure_ascii=False)
     calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}.jpg"])
     calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}-li.jpg", "yatay"])  # LinkedIn 1200x628
+    calistir(["node", "otomasyon/hikaye.mjs", f"medya/ilan-{i['kod'].lower()}.jpg", f"medya/ilan-{i['kod'].lower()}-hikaye.jpg"])  # hikâye 1080x1920
     os.remove(gecici)
     calistir(["node", "_uret.mjs"])
     toplayici.durum_yaz(durum)
@@ -428,6 +452,32 @@ def elle(dosya):
     if g:
         grup_kaynagi.durum_yaz(g["satir"], f"Elle yayınlandı {i['kod']} ({girdi.get('not', 'ekip onayı')})", g["kimlik"], ustune=True)
     print(f"ELLE: {i['kod']} {i['baslik']} · {i['ilce']}")
+
+
+ZAMANLI = os.path.join(KOK, "veri", "zamanli_ilanlar.json")
+
+
+def zamanli():
+    """Owner 22.12.2026: verilen ilanlar günde bir yayınlanır. Kuyruk veri/zamanli_ilanlar.json:
+    {"ilanlar": [{"gun": "YYYY-AA-GG", "saat": "SS:DD", "ilan": {...}}]}. Zamanı gelen İLK kayıt tüm kanallardan
+    (site, Facebook, Instagram, LinkedIn, hikâyeler) yayınlanır; aynı turda en çok bir ilan çıkar."""
+    if not os.path.exists(ZAMANLI):
+        return
+    kuyruk = json.load(open(ZAMANLI, encoding="utf-8"))
+    simdi = datetime.now(toplayici.TR).strftime("%Y-%m-%d %H:%M")
+    for k in kuyruk.get("ilanlar", []):
+        if f"{k['gun']} {k.get('saat', '10:00')}" > simdi:
+            continue
+        try:
+            elle_ilan({"ilan": k["ilan"], "not": "zamanlı kuyruk"})
+        except SystemExit as e:
+            if "zaten yayında" not in str(e):
+                raise
+            print(f"  - zamanlı: {k['ilan']['baslik']} zaten yayında, kuyruktan çıkarıldı")
+        kuyruk["ilanlar"].remove(k)
+        json.dump(kuyruk, open(ZAMANLI, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        git_yayinla("Hat: zamanlı kuyruk güncellendi", ["veri/zamanli_ilanlar.json"])
+        break
 
 
 def bekleyen_paylasim(yayinci, durum, veri):
@@ -472,6 +522,8 @@ if __name__ == "__main__":
         tekrar(sys.argv[2], sys.argv[3])
     else:
         {"hazirlik": hazirlik, "yayinla": yayinla, "sinama": sinama}[mod]()
+        if mod == "yayinla":
+            zamanli()
     # grup taraması (Mac) bayat ya da hatalıysa tur DÜŞMEZ (öteki kaynaklar çalışıyor); uyarı dosyası VPS
     # çalıştırıcısına bırakılır, o da günde en çok bir kez Telegram'a yazar (27.11.2026)
     uyari = os.environ.get("ILAN_GRUP_UYARI_DOSYA")

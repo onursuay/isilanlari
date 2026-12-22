@@ -157,9 +157,10 @@ def fb_sil(nesne_id):
     return _graph(nesne_id, {}, "DELETE")
 
 
-def ig_hazirla(gorsel_url, metin, bekle_sn=90):
-    """Instagram medya kapsayıcısı oluşturur ve FINISHED olana kadar bekler (yayınlamaz)."""
-    k = _graph(f"{IG_ID}/media", {"image_url": gorsel_url, "caption": metin}, "POST")
+def ig_hazirla(gorsel_url, metin, bekle_sn=90, hikaye=False):
+    """Instagram medya kapsayıcısı oluşturur ve FINISHED olana kadar bekler (yayınlamaz). hikaye=True: 9:16 hikâye."""
+    alan = {"image_url": gorsel_url, "media_type": "STORIES"} if hikaye else {"image_url": gorsel_url, "caption": metin}
+    k = _graph(f"{IG_ID}/media", alan, "POST")
     for _ in range(bekle_sn // 4):
         d = _graph(k["id"], {"fields": "status_code"})
         if d.get("status_code") == "FINISHED":
@@ -168,6 +169,22 @@ def ig_hazirla(gorsel_url, metin, bekle_sn=90):
             raise RuntimeError("Instagram kapsayıcı hatası: " + str(d))
         time.sleep(4)
     raise RuntimeError("Instagram kapsayıcı zaman aşımı")
+
+
+def ig_hikaye(gorsel_url):
+    """Instagram hikâyesi (24 saat): kapsayıcı FINISHED → yayın → geri okuma. 22.12.2026: her ilan hikâyede de paylaşılır."""
+    k = ig_yayinla(ig_hazirla(gorsel_url, "", hikaye=True))
+    return {"id": k["id"], "link": k["link"]}
+
+
+def fb_hikaye(gorsel_url):
+    """Facebook sayfası fotoğraf hikâyesi: yayınlanmamış fotoğraf yüklenir, sonra hikâyeye çevrilir."""
+    f = _graph(f"{SAYFA_ID}/photos", {"url": gorsel_url, "published": "false"}, "POST")
+    s = _graph(f"{SAYFA_ID}/photo_stories", {"photo_id": f["id"]}, "POST")
+    kimlik = s.get("post_id") or s.get("id")
+    if not kimlik:
+        raise RuntimeError("Facebook hikâye kimliği dönmedi: " + str(s)[:120])
+    return {"id": kimlik, "link": f"https://www.facebook.com/{SAYFA_ID}/stories"}
 
 
 def ig_yayinla(kapsayici_id):
