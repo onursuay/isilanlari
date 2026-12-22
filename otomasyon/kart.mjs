@@ -134,7 +134,8 @@ body{width:1080px;height:1350px;background:linear-gradient(180deg,#FFFFFF,#EEF2F
 .foto.ikon svg{width:150px;height:150px}
 .baslik{position:absolute;left:96px;top:300px;width:470px;height:300px;display:flex;align-items:center}
 h1{font-weight:700;line-height:1.07;letter-spacing:-.02em;text-transform:uppercase;color:${NAVY};width:100%}
-.izgara{position:absolute;left:96px;top:664px;width:888px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.izgara{position:absolute;left:96px;top:664px;width:888px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.kutu > div{min-width:0;flex:1}
 .kutu{height:124px;background:#fff;border:2px solid #DCE3EE;border-radius:22px;padding:0 30px;display:flex;align-items:center;gap:26px;box-shadow:0 6px 16px rgba(18,40,76,.08)}
 .kutu svg{flex:none;width:64px;height:64px}
 .kutu span{display:block;font-size:27px;font-weight:500;color:#4F5F78}
@@ -157,10 +158,10 @@ ${YATAY ? cssYatay : ''}</style></head><body>
 <div class="rozet">Eleman aranıyor</div>
 <div class="baslik"><h1>${kac(duz(i.baslik).toLocaleUpperCase('tr'))}</h1></div>
 ${fotoVar ? `<div class="foto"><img src="${pathToFileURL(fotoYolu).href}" alt=""></div>` : `<div class="foto ikon">${kategoriIkonu}<div>${kac(duz(SEKTOR[i.kategori] || 'Güncel ilan'))}</div></div>`}
-<div class="izgara">${kutular.map(([e, d]) => `<div class="kutu">${IKON[kutuIkon[e]] || IKON.sektor}<div><span>${kac(duz(etiketYaz(e)))}</span><strong${duz(degerYaz(d)).length > 14 ? ' style="font-size:30px"' : ''}>${kac(duz(degerYaz(d)))}</strong></div></div>`).join('')}</div>
+<div class="izgara">${kutular.map(([e, d]) => `<div class="kutu">${IKON[kutuIkon[e]] || IKON.sektor}<div><span>${kac(duz(etiketYaz(e)))}</span><strong>${kac(duz(degerYaz(d)))}</strong></div></div>`).join('')}</div>
 ${imkan.length ? `<div class="haklar"><b>Yan Haklar</b>${imkan.map(x => `<i>✓ ${kac(x)}</i>`).join('')}</div>` : ''}
 <div class="panel">${telVar ? tel : form}<div><b>${kac(duz(cagri[0]))}</b><span>${kac(duz(cagri[1]))}</span></div></div>
-<div class="alt">${YATAY ? `<div class="cta">${kac(duz(cagri[0]))}</div>` : ''}<b>ankaraisilani.com</b><span>İlan kodu <em>${kac(i.kod)}</em></span></div>
+<div class="alt">${YATAY ? `<div class="cta">${kac(duz(cagri[0]))}</div>` : ''}<b>ankaraisilani.com</b>${i.kod && i.kod !== 'TASLAK' ? `<span>İlan kodu <em>${kac(i.kod)}</em></span>` : ''}</div>
 </body></html>`;
 
 let b;
@@ -181,17 +182,16 @@ try {
     const kelimeGen = [...h.textContent.split(' ')].length;
     h.dataset.f = f; h.dataset.k = kelimeGen;
   });
-  if (YATAY) await sayfa.evaluate(() => {
-    // kutu değeri tek satır: 25 px'ten 20 px'e kadar küçülür; yine sığmazsa 20 px'te iki satıra iner
-    for (const x of document.querySelectorAll('.kutu strong')) {
-      const sigmaz = () => x.scrollWidth > x.parentElement.clientWidth + 1;
-      let f = 25; x.style.fontSize = f + 'px';
-      while (f > 20 && sigmaz()) { f -= 1; x.style.fontSize = f + 'px'; }
-      if (sigmaz()) { x.style.whiteSpace = 'normal'; x.style.lineHeight = '1.05'; }
+  // Owner 22.12.2026: kutulardaki değer ve etiket HER ZAMAN tek satırda; sığmazsa yazı küçülür, alt satıra inmez
+  await sayfa.evaluate((yatay) => {
+    for (const x of document.querySelectorAll('.kutu strong, .kutu span')) {
+      x.style.whiteSpace = 'nowrap'; x.style.fontSize = '';
+      const kap = x.parentElement; let f = parseFloat(getComputedStyle(x).fontSize);
+      while (f > 12 && x.scrollWidth > kap.clientWidth + 1) { f -= 1; x.style.fontSize = f + 'px'; }
     }
-  });
-  if (YATAY && await sayfa.evaluate(() => [...document.querySelectorAll('.kutu')].some(k => k.scrollHeight > k.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1))) {
-    console.error('HATA: yatay kartta kutu taşıyor'); process.exit(5);
+  }, YATAY);
+  if (await sayfa.evaluate(() => [...document.querySelectorAll('.kutu')].some(k => k.getBoundingClientRect().right > document.body.clientWidth - 40 || k.scrollHeight > k.clientHeight + 1 || [...k.querySelectorAll('strong,span')].some(x => x.getClientRects().length > 1 || x.scrollWidth > x.parentElement.clientWidth + 1)))) {
+    console.error('HATA: kutuda yazı sığmıyor ya da alt satıra iniyor'); process.exit(5);
   }
   const tasma = await sayfa.evaluate(() => {
     const h = document.querySelector('h1'), kap = document.querySelector('.baslik');
