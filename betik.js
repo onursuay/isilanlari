@@ -237,7 +237,7 @@
   var form = d.getElementById('ilan-formu');
   if (form) {
     var sonuc = d.getElementById('form-sonuc');
-    var zorunlu = [['firma', 'Firma veya yetkili adını yazın.'], ['telefon', 'Size ulaşabileceğimiz bir telefon yazın.'], ['eposta', 'Geçerli bir e-posta adresi yazın.'], ['pozisyon', 'Aradığınız pozisyonu yazın.'], ['ilce', 'İlçeyi seçin.'], ['aciklama', 'İş tanımını ve şartları yazın (en az 20 karakter).']];
+    var zorunlu = [['firma', 'Firma veya yetkili adını yazın.'], ['telefon', 'Size ulaşabileceğimiz bir telefon yazın.'], ['pozisyon', 'Aradığınız pozisyonu yazın.'], ['ilce', 'İlçeyi seçin.'], ['aciklama', 'İş tanımını ve şartları yazın (en az 20 karakter).']];
     var isaretle = function (ad, hata) {
       var alan = form.querySelector('[name=' + ad + ']').closest('.alan');
       alan.classList.toggle('hatali', !!hata);
@@ -252,12 +252,16 @@
       zorunlu.forEach(function (z) {
         var v = (form.elements[z[0]].value || '').trim();
         var kotu = !v;
-        if (z[0] === 'eposta' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) kotu = true;
         if (z[0] === 'telefon' && v && v.replace(/\D/g, '').length < 10) kotu = true;
         if (z[0] === 'aciklama' && v && v.length < 20) kotu = true;
         isaretle(z[0], kotu ? z[1] : '');
         if (kotu && !ilkHata) ilkHata = form.elements[z[0]];
       });
+      /* e-posta isteğe bağlı (22.12.2026); yazıldıysa biçimi denetlenir */
+      var epV = (form.elements.eposta.value || '').trim();
+      var epKotu = !!epV && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epV);
+      isaretle('eposta', epKotu ? 'Geçerli bir e-posta adresi yazın ya da boş bırakın.' : '');
+      if (epKotu && !ilkHata) ilkHata = form.elements.eposta;
       var onay = form.elements.kvkk;
       var onayAlan = onay.closest('.alan');
       onayAlan.classList.toggle('hatali', !onay.checked);

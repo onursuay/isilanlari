@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
   const kotu = [];
   if (!a.firma) kotu.push('firma');
   if (a.telefon.replace(/\D/g, '').length < 10) kotu.push('telefon');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.eposta)) kotu.push('eposta');
+  if (a.eposta && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.eposta)) kotu.push('eposta');   // 22.12.2026: e-posta isteğe bağlı
   if (!a.pozisyon) kotu.push('pozisyon');
   if (a.aciklama.length < 20) kotu.push('aciklama');           // 13.11.2026 Owner: iş tanımı zorunlu
   if (!ILCELER.includes(a.ilce)) kotu.push('ilce');
