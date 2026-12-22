@@ -302,6 +302,13 @@
    "konusma": "eposta",
    "zaman": "2026-12-22T13:10:12+0000"
   },
+  "eposta_35026f9c6633ced3c050": {
+   "gerekce": "gerçek dışı kazanç vaadi veya sermaye isteyen model",
+   "iz": "56f3561119d470e2",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-22T13:25:59+0000"
+  },
   "eposta_39bd483e3f83decbc8ab": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "507179d03411d469",
@@ -364,6 +371,13 @@
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-05T22:28:34+0000"
+  },
+  "eposta_85073d14c233b692d7fe": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "3f53f01a25315b20",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-22T13:28:24+0000"
   },
   "eposta_92580d87d417ed406a1b": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
