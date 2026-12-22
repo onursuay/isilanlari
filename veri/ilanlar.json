@@ -1,6 +1,26 @@
 {
-  "guncelleme": "2026-12-06",
+  "guncelleme": "2026-12-22",
   "ilanlar": [
+    {
+      "baslik": "Tezgâhtar",
+      "ilce": "Çankaya",
+      "semt": "Dikmen",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "satis",
+      "sigorta": false,
+      "yemek": false,
+      "servis": false,
+      "tecrube": true,
+      "ucret": "",
+      "iletisim_tel": [
+        "0536 685 70 94"
+      ],
+      "kod": "A-1494",
+      "aciklama": "Çankaya (Dikmen) bölgesindeki bir işletmede görev alacak tezgâhtar aranıyor. Tecrübeli adaylar tercih ediliyor.",
+      "kaynak": "elle",
+      "tarih": "2026-12-22"
+    },
     {
       "baslik": "Komi",
       "ilce": "Ankara",
