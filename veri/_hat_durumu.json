@@ -350,6 +350,13 @@
    "konusma": "eposta",
    "zaman": "2026-12-01T16:59:25+0000"
   },
+  "eposta_aab887e67f65a789a520": {
+   "gerekce": "ilan görsel veya dosya olarak gönderilmiş (application/pdf); ekip ilanı elle girmeli",
+   "iz": "a3e49c77f1b185c5",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-22T11:11:08+0000"
+  },
   "eposta_c47173c512673017ffdf": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "51424aed55a09835",
