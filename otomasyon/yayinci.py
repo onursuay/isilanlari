@@ -173,8 +173,18 @@ def ig_hazirla(gorsel_url, metin, bekle_sn=90, hikaye=False):
 
 def ig_hikaye(gorsel_url):
     """Instagram hikâyesi (24 saat): kapsayıcı FINISHED → yayın → geri okuma. 22.12.2026: her ilan hikâyede de paylaşılır."""
-    k = ig_yayinla(ig_hazirla(gorsel_url, "", hikaye=True))
-    return {"id": k["id"], "link": k["link"]}
+    kap = ig_hazirla(gorsel_url, "", hikaye=True)
+    son = None
+    for _ in range(6):  # FINISHED sonrası bile "Media ID is not available" (9007) dönebilir: kısa beklemeyle yeniden dene
+        try:
+            k = ig_yayinla(kap)
+            return {"id": k["id"], "link": k["link"]}
+        except RuntimeError as e:
+            son = e
+            if "9007" not in str(e) and "not available" not in str(e):
+                raise
+            time.sleep(8)
+    raise son
 
 
 def fb_hikaye(gorsel_url):
