@@ -281,12 +281,26 @@
    "konusma": "eposta",
    "zaman": "2026-12-22T12:37:44+0000"
   },
+  "eposta_0c4bdb988cf59022acc0": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "62ed00a3f787359b",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-22T13:12:00+0000"
+  },
   "eposta_19231ec10afbdd6deadc": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "457d42474008812d",
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-22T12:58:52+0000"
+  },
+  "eposta_32c9c4af8029065d0f0c": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "0f40ff45b9607909",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-22T13:10:12+0000"
   },
   "eposta_39bd483e3f83decbc8ab": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
