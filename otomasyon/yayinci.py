@@ -136,7 +136,9 @@ def paylasim_metni(i, ilan_adresi, kanal="facebook"):
     etiketler = ["#ankaraişilanı", "#ankara", "#işilanı", "#elemanaranıyor", "#işarayanlar"]
     if not i["ilce"].startswith("Ankara"):  # "Ankara geneli" ilanında ilçe etiketi kurulmaz (27.11.2026)
         etiketler.append("#" + re.sub(r"\s+", "", i["ilce"].lower().replace("İ", "i").replace("I", "ı")) + "işilanları")
-    return "\n".join(satirlar) + " ".join(etiketler)
+    # Kart fotoğrafları yapay zekâ üretimi insan görseli: ibare YALNIZ metinde, hashtag'lerden sonra son satır
+    # (Owner 27.08.2026 ve 22.12.2026; görselin üzerine yazılmaz).
+    return "\n".join(satirlar) + " ".join(etiketler) + "\n\n*Bu görsel yapay zeka araçları ile oluşturulmuştur."
 
 
 def fb_foto(gorsel_url, metin, yayinla=True):
