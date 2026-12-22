@@ -416,7 +416,18 @@
  },
  "li_bekleyen": [],
  "son_kod": 1494,
- "sosyal_bekleyen": {},
+ "sosyal_bekleyen": {
+  "A-1494": {
+   "deneme": 0,
+   "facebook": "https://www.facebook.com/photo.php?fbid=1634471682060626&set=a.469380725236400&type=3",
+   "hikaye_deneme": 1,
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "instagram": "https://www.instagram.com/p/DhP7rcPG8Lq/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7541100471713730561/",
+   "mesaj": "elle-A-1494",
+   "platform": "elle"
+  }
+ },
  "tekrar": {
   "elle-yeni-tasarim-A-1490": {
    "facebook": "https://www.facebook.com/photo.php?fbid=1634319338742527&set=a.469380725236400&type=3",
