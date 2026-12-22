@@ -16,6 +16,15 @@
     var o = { event: ad, olay_id: yeniId() };
     for (var k in (veri || {})) o[k] = veri[k];
     w.dataLayer.push(o);
+    /* Çerezsiz ölçüm (22.12.2026): GA4 çerez onayı vermeyen ziyaretçiyi saymıyor (Instagram/Facebook uygulama içi tarayıcıda
+       çoğu kişi bandı geçiyor). Vercel Web Analytics çerez kullanmaz, kişisel veri taşımaz; aynı olay oraya da düşer. */
+    try {
+      if (w.va) {
+        var vd = {};
+        for (var vk in (veri || {})) { var vv = veri[vk]; if (typeof vv === 'string' || typeof vv === 'number' || typeof vv === 'boolean') vd[vk] = typeof vv === 'string' ? vv.slice(0, 60) : vv; }
+        w.va('event', { name: ad, data: vd });
+      }
+    } catch (e) {}
   }
   /* Sayfa değiştiren tıklamada olay geçiş sırasında GA4'e ulaşmıyordu (13.11.2026 canlı test: dataLayer'da var,
      GA4 isteği yok). Çözüm: tıklamada not al, olayı VARILAN sayfada gönder. */
@@ -254,6 +263,7 @@
       onayAlan.classList.toggle('hatali', !onay.checked);
       if (!onay.checked && !ilkHata) ilkHata = onay;
       if (ilkHata) {
+        olay('ilan_form_hata', { alan: (ilkHata.name || 'bilinmiyor') });
         var hedef = ilkHata.type === 'hidden' ? ilkHata.closest('.alan').querySelector('.acilir-dugme') : ilkHata;
         hedef.focus(); return;
       }
@@ -274,6 +284,7 @@
         web_sitesi: f.web_sitesi ? f.web_sitesi.value : '', kaynak: ilkKaynak()
       };
       var bitir = function (tamam) {
+        if (!tamam) olay('ilan_form_gonderilemedi', {});
         gonderiliyor = false;
         dugme.disabled = false; dugme.innerHTML = dugmeMetni;
         sonuc.innerHTML = tamam
