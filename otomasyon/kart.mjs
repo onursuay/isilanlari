@@ -65,7 +65,7 @@ const UR_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+03
 const UR_LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 const font = (w) => ['latin-ext', 'latin'].map(k => `@font-face{font-family:'PoppinsKart';font-weight:${w};src:url(${dosya(`medya/yazi/poppins-${w}-${k}.woff2`)}) format('woff2');unicode-range:${k === 'latin' ? UR_LAT : UR_EXT}}`).join('');
 const NAVY = '#12284C', SARI = '#F5B400';
-const fotoYolu = path.join(KOK, 'medya', 'kategori', `${i.kategori}.jpg`);
+const fotoYolu = path.join(KOK, fotoYol); // 22.12.2026: yol 'medya/kategori' idi, orada yalnız ofis.jpg vardı; öteki kartlar çanta simgesiyle çıkıyordu
 const fotoVar = fs.existsSync(fotoYolu);
 const IKON = {
   konum: `<svg viewBox="0 0 48 48"><path d="M24 4c-7.7 0-14 6-14 13.6C10 28 24 42 24 42s14-14 14-24.4C38 10 31.700 4 24 4z" fill="${NAVY}"/><circle cx="24" cy="17.500" r="5.500" fill="#fff"/><ellipse cx="24" cy="43" rx="10" ry="3" fill="${SARI}"/></svg>`,
@@ -122,7 +122,7 @@ h1{font-weight:700;line-height:1.07;letter-spacing:-.02em;text-transform:upperca
 <div class="rozet">Eleman aranıyor</div>
 <div class="baslik"><h1>${kac(duz(i.baslik).toLocaleUpperCase('tr'))}</h1></div>
 ${fotoVar ? `<div class="foto"><img src="${pathToFileURL(fotoYolu).href}" alt=""></div>` : `<div class="foto ikon">${kategoriIkonu}<div>${kac(duz(SEKTOR[i.kategori] || 'Güncel ilan'))}</div></div>`}
-<div class="izgara">${kutular.map(([e, d]) => `<div class="kutu">${IKON[kutuIkon[e]] || IKON.sektor}<div><span>${kac(duz(etiketYaz(e)))}</span><strong>${kac(duz(degerYaz(d)))}</strong></div></div>`).join('')}</div>
+<div class="izgara">${kutular.map(([e, d]) => `<div class="kutu">${IKON[kutuIkon[e]] || IKON.sektor}<div><span>${kac(duz(etiketYaz(e)))}</span><strong${duz(degerYaz(d)).length > 14 ? ' style="font-size:30px"' : ''}>${kac(duz(degerYaz(d)))}</strong></div></div>`).join('')}</div>
 ${imkan.length ? `<div class="haklar"><b>Yan Haklar</b>${imkan.map(x => `<i>✓ ${kac(x)}</i>`).join('')}</div>` : ''}
 <div class="panel">${telVar ? tel : form}<div><b>${kac(duz(cagri[0]))}</b><span>${kac(duz(cagri[1]))}</span></div></div>
 <div class="alt"><b>ankaraisilani.com</b><span>İlan kodu <em>${kac(i.kod)}</em></span></div>
