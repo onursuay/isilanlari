@@ -145,6 +145,7 @@ def yayinla():
         gecici = os.path.join(KOK, "veri", f"_kart_{i['kod']}.json")
         json.dump(i, open(gecici, "w", encoding="utf-8"), ensure_ascii=False)
         calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}.jpg"])
+        calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}-li.jpg", "yatay"])  # LinkedIn 1200x628
         os.remove(gecici)
     calistir(["node", "_uret.mjs"])
     toplayici.durum_yaz(durum)
@@ -319,7 +320,12 @@ def kanala_gonder(yayinci, kanal, i, adres, gorsel):
         return yayinci.fb_foto(gorsel, metin).get("link")
     if kanal == "instagram":
         return yayinci.ig_yayinla(yayinci.ig_hazirla(gorsel, metin)).get("link")
-    return yayinci.li_yayinla(gorsel, metin).get("link")
+    li = gorsel.replace(".jpg", "-li.jpg")  # LinkedIn yatay kart (1200x628)
+    try:
+        urllib.request.urlopen(urllib.request.Request(li, method="HEAD"), timeout=15)
+    except Exception:  # noqa: BLE001 — yatay kart yoksa (eski ilan) dikey karta düşer
+        li = gorsel
+    return yayinci.li_yayinla(li, metin).get("link")
 
 
 def linkedin_tamamla(yayinci, durum, veri):
@@ -408,6 +414,7 @@ def elle(dosya):
     gecici = os.path.join(KOK, "veri", f"_kart_{i['kod']}.json")
     json.dump(i, open(gecici, "w", encoding="utf-8"), ensure_ascii=False)
     calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}.jpg"])
+    calistir(["node", "otomasyon/kart.mjs", gecici, f"medya/ilan-{i['kod'].lower()}-li.jpg", "yatay"])  # LinkedIn 1200x628
     os.remove(gecici)
     calistir(["node", "_uret.mjs"])
     toplayici.durum_yaz(durum)

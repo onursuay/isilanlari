@@ -10,7 +10,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const [, , girdi, cikti] = process.argv;
+const [, , girdi, cikti, bicim] = process.argv;
+const YATAY = bicim === 'yatay'; // LinkedIn: 1200x628 (1,91:1), resmî önerilen yatay ölçü
 if (!girdi || !cikti) { console.error('Kullanım: node otomasyon/kart.mjs <ilan.json> <cikti.jpg>'); process.exit(2); }
 const i = JSON.parse(fs.readFileSync(girdi, 'utf8'));
 const dosya = p => pathToFileURL(path.join(KOK, p)).href;
@@ -81,6 +82,38 @@ const degerYaz = (d) => String(d).split(' ').map(k => k ? k[0].toLocaleUpperCase
 const tel = '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B400" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.5c.9.300 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/><path d="M15 5a6 6 0 0 1 4 4M15 1.500A9.500 9.500 0 0 1 22.500 9"/></svg>';
 const form = '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B400" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>';
 const kategoriIkonu = `<svg viewBox="0 0 48 48" fill="none" stroke="#F5B400" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="26" rx="4"/><path d="M17 14v-4h14v4M6 25h36"/></svg>`;
+const cssYatay = `
+body{width:1200px;height:628px;background:linear-gradient(180deg,#FFFFFF,#EEF2F8);font-family:'PoppinsKart',sans-serif;color:${NAVY};position:relative;overflow:hidden}
+.daire{position:absolute;right:-170px;top:-230px;width:560px;height:560px;border-radius:50%;background:${NAVY}}
+.daire2,.cizgi{display:none}
+.ust{position:absolute;left:56px;top:34px;display:flex;align-items:center;gap:18px}
+.ust img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 4px #F2C94C,0 6px 14px rgba(18,40,76,.25)}
+.ust b{display:block;font-size:26px;font-weight:700}
+.ust small{display:block;font-size:19px;font-weight:500;color:#5C6B82}
+.rozet{position:absolute;left:380px;top:46px;background:${SARI};color:${NAVY};font-weight:700;font-size:20px;padding:9px 24px;border-radius:30px;text-transform:uppercase}
+.foto{position:absolute;left:700px;top:50px;width:440px;height:270px;border-radius:24px;border:7px solid #fff;box-shadow:0 14px 30px rgba(18,40,76,.28);overflow:hidden;background:${NAVY}}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto.ikon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:28px;font-weight:600}
+.foto.ikon svg{width:100px;height:100px}
+.baslik{position:absolute;left:56px;top:140px;width:610px;height:186px;display:flex;align-items:center}
+h1{font-weight:700;line-height:1.07;letter-spacing:-.02em;text-transform:uppercase;color:${NAVY};width:100%}
+.izgara{position:absolute;left:56px;top:350px;width:1088px;display:grid;grid-template-columns:repeat(${kutular.length || 1},1fr);gap:16px}
+.kutu{height:92px;background:#fff;border:2px solid #DCE3EE;border-radius:18px;padding:0 18px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 12px rgba(18,40,76,.08)}
+.kutu svg{flex:none;width:44px;height:44px}
+.kutu span{display:block;font-size:17px;font-weight:500;color:#4F5F78}
+.kutu strong{display:block;margin-top:1px;font-size:25px;font-weight:700;line-height:1.1}
+.haklar{position:absolute;left:56px;top:462px;width:1088px;display:flex;align-items:center;gap:12px}
+.haklar b{font-size:20px;font-weight:700;margin-right:4px}
+.haklar i{font-style:normal;font-size:19px;font-weight:600;padding:7px 18px;border-radius:24px;background:#E4E9F1}
+.haklar i:nth-of-type(2n){background:#FBEBB9}
+.panel{display:none}
+.kutu strong[style]{font-size:19px !important}
+.alt{position:absolute;left:0;right:0;bottom:0;height:88px;background:${NAVY};border-top:5px solid ${SARI};padding:0 56px;display:flex;align-items:center;justify-content:space-between;color:#fff;gap:24px}
+.alt b{font-size:30px;font-weight:700;color:#fff}
+.alt span{font-size:21px;font-weight:500}
+.alt em{font-style:normal;font-weight:700;color:${SARI}}
+.cta{font-size:24px;font-weight:700;color:${SARI}}
+`;
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
 ${font(500)}${font(600)}${font(700)}
 *{box-sizing:border-box;margin:0}
@@ -116,7 +149,7 @@ h1{font-weight:700;line-height:1.07;letter-spacing:-.02em;text-transform:upperca
 .alt b{font-size:42px;font-weight:700}
 .alt span{font-size:28px;font-weight:500}
 .alt em{font-style:normal;font-weight:700;color:${SARI}}
-</style></head><body>
+${YATAY ? cssYatay : ''}</style></head><body>
 <div class="daire2"></div><div class="daire"></div><div class="cizgi"></div>
 <div class="ust"><img src="${dosya('medya/logo.png')}" alt=""><div><b>Ankara İş İlanı</b><small>Güncel İlan</small></div></div>
 <div class="rozet">Eleman aranıyor</div>
@@ -125,12 +158,12 @@ ${fotoVar ? `<div class="foto"><img src="${pathToFileURL(fotoYolu).href}" alt=""
 <div class="izgara">${kutular.map(([e, d]) => `<div class="kutu">${IKON[kutuIkon[e]] || IKON.sektor}<div><span>${kac(duz(etiketYaz(e)))}</span><strong${duz(degerYaz(d)).length > 14 ? ' style="font-size:30px"' : ''}>${kac(duz(degerYaz(d)))}</strong></div></div>`).join('')}</div>
 ${imkan.length ? `<div class="haklar"><b>Yan Haklar</b>${imkan.map(x => `<i>✓ ${kac(x)}</i>`).join('')}</div>` : ''}
 <div class="panel">${telVar ? tel : form}<div><b>${kac(duz(cagri[0]))}</b><span>${kac(duz(cagri[1]))}</span></div></div>
-<div class="alt"><b>ankaraisilani.com</b><span>İlan kodu <em>${kac(i.kod)}</em></span></div>
+<div class="alt">${YATAY ? `<div class="cta">${kac(duz(cagri[0]))}</div>` : ''}<b>ankaraisilani.com</b><span>İlan kodu <em>${kac(i.kod)}</em></span></div>
 </body></html>`;
 
 let b;
 try { b = await chromium.launch({ channel: 'chrome' }); } catch { b = await chromium.launch(); }
-const sayfa = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+const sayfa = await b.newPage({ viewport: YATAY ? { width: 1200, height: 628 } : { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 const gecici = path.join(KOK, 'otomasyon', `_kart_${process.pid}.html`);
 fs.writeFileSync(gecici, html);
 try {
@@ -140,7 +173,7 @@ try {
   // başlık: en büyük yazı boyutu (en çok 3 satır, sütuna sığar)
   await sayfa.evaluate(() => {
     const h = document.querySelector('h1'), kap = document.querySelector('.baslik');
-    let f = 112; h.style.fontSize = f + 'px';
+    let f = 112; if (document.body.clientWidth > 1100) f = 84; h.style.fontSize = f + 'px';
     while (f > 40 && (h.scrollWidth > kap.clientWidth + 1 || h.getBoundingClientRect().height > kap.clientHeight || h.scrollHeight > kap.clientHeight)) { f -= 2; h.style.fontSize = f + 'px'; }
     // kelime ortadan bölünmesin
     const kelimeGen = [...h.textContent.split(' ')].length;
