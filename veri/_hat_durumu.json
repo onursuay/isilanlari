@@ -1,468 +1,471 @@
 {
-  "baslangic": "2026-11-11T22:20:27.832835+03:00",
-  "bildirilecek": {},
-  "eposta_baslangic": "2026-11-26T14:51:01.156423+03:00",
-  "form_islenen": {
-    "AII-MWV0IMER-9F9A": {
-      "iz": "f0717daf0dcf011e",
-      "karar": "yayinla",
-      "kod": "A-1487"
-    }
-  },
-  "islenen": {
-    "G-00c817d80e2d": {
-      "gerekce": "grup gönderisi 67 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "8e4a1f6b727d0feb",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-09-20T14:07:00+03:00"
-    },
-    "G-01bc6e1653d9": {
-      "gerekce": "grup gönderisi 63 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "3385d1b6a60503eb",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-25T09:41:00+03:00"
-    },
-    "G-05558a31da8b": {
-      "gerekce": "grup gönderisi 40 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "f33563e6e0f72fbb",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-17T23:59:00+03:00"
-    },
-    "G-1482c317db66": {
-      "gerekce": "süzgeçten geçti; 1 ayrımcı ifade metne alınmadı",
-      "iz": "1a292ddc00e4c59c",
-      "karar": "yayinla",
-      "konusma": "spam",
-      "zaman": "2026-11-19T15:15:00+03:00"
-    },
-    "G-17d9dc8856b2": {
-      "gerekce": "grup gönderisi 66 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "58d9a809d5e81da9",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-09-21T15:50:00+03:00"
-    },
-    "G-21f5f9408941": {
-      "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
-      "iz": "612e24191b11483b",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-23T03:09:00+03:00"
-    },
-    "G-2b8786faee63": {
-      "gerekce": "grup gönderisi 40 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "ac118fac77a0a309",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-18T09:48:00+03:00"
-    },
-    "G-2cac297f99e7": {
-      "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
-      "iz": "6e3111bd109fb544",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-05T21:07:00+03:00"
-    },
-    "G-4193541cfd27": {
-      "gerekce": "grup gönderisi 34 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "8b6adde6b5ab9308",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-10-23T17:40:00+03:00"
-    },
-    "G-4244bd6a54c0": {
-      "gerekce": "grup gönderisi 52 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "34e9bc64818d20f6",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-06T10:39:00+03:00"
-    },
-    "G-4481bf6e7a8c": {
-      "gerekce": "ilan görsel veya dosya olarak gönderilmiş (image/jpeg); ekip ilanı elle girmeli",
-      "iz": "e8eb93b6ec6ae0c1",
-      "karar": "beklet",
-      "konusma": "bekleyen",
-      "zaman": "2026-11-12T11:10:00+03:00"
-    },
-    "G-44d06bdf3fe9": {
-      "gerekce": "grup gönderisi 48 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "0205ba4225ce384f",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-10-09T14:27:00+03:00"
-    },
-    "G-563639b6a888": {
-      "gerekce": "süzgeçten geçti; 1 ayrımcı ifade metne alınmadı",
-      "iz": "db98b28c592e53f5",
-      "karar": "yayinla",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-27T16:02:00+03:00"
-    },
-    "G-60c65341a8b2": {
-      "gerekce": "grup gönderisi 61 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "2a2e68ba5953a7ce",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-26T19:28:00+03:00"
-    },
-    "G-6683dda66d8e": {
-      "gerekce": "grup gönderisi 43 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "d7a68fa32d8a685e",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-10-14T17:37:00+03:00"
-    },
-    "G-732d265024a3": {
-      "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
-      "iz": "8b5b586fa3744c6d",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-21T21:06:00+03:00"
-    },
-    "G-7645681a7354": {
-      "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
-      "iz": "29bc323fbfdae9c5",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-09-25T20:22:00+03:00"
-    },
-    "G-8a7faef1c3e1": {
-      "gerekce": "grup gönderisi 39 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "770e96cb4384ca07",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-19T08:37:00+03:00"
-    },
-    "G-8ad6702ae5b5": {
-      "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
-      "iz": "648b71c5077b803b",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-20T23:22:00+03:00"
-    },
-    "G-8cbc9d486ce1": {
-      "gerekce": "grup gönderisi 48 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "6749baf3fc8465a0",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-09T17:10:00+03:00"
-    },
-    "G-8d726e06f035": {
-      "gerekce": "grup gönderisi 60 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "ae9b947a0a493561",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-27T19:37:00+03:00"
-    },
-    "G-91b77e94019b": {
-      "gerekce": "grup gönderisi 72 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "d0887e5382ca555c",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-09-16T10:15:00+03:00"
-    },
-    "G-9e46d04fdf08": {
-      "gerekce": "grup gönderisi 55 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "d3cab01eafd4476b",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-03T10:52:00+03:00"
-    },
-    "G-ae3b4c434ca6": {
-      "gerekce": "süzgeçten geçti; 3 ayrımcı ifade metne alınmadı",
-      "iz": "aad06a8e153a9b34",
-      "karar": "yayinla",
-      "konusma": "spam",
-      "zaman": "2026-11-10T01:12:00+03:00"
-    },
-    "G-baa878ccefc1": {
-      "gerekce": "grup gönderisi 55 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "100f173d4002f506",
-      "karar": "reddet",
-      "konusma": "spam",
-      "zaman": "2026-10-02T16:46:00+03:00"
-    },
-    "G-cbebfe4cd110": {
-      "gerekce": "grup gönderisi 46 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "db35b9818276c7ab",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-12T11:11:00+03:00"
-    },
-    "G-e90883de7436": {
-      "gerekce": "grup gönderisi 41 günlük; 30 günden eski ilan yayınlanmaz",
-      "iz": "3aefed48ab70b8f7",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-10-16T16:44:00+03:00"
-    },
-    "G-f7a9cb9ff10f": {
-      "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
-      "iz": "5727cd5a80516d5c",
-      "karar": "beklet",
-      "konusma": "spam",
-      "zaman": "2026-11-05T10:32:00+03:00"
-    },
-    "G-f81038256378": {
-      "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
-      "iz": "9846e63536f6cde1",
-      "karar": "reddet",
-      "konusma": "bekleyen",
-      "zaman": "2026-09-21T06:34:00+03:00"
-    },
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTQ1MzAxMTEzNzM1MjAzODozMzEyNzcxNjkwMTI3ODQxNDQ3OTk1NzA2MDI4MTY5NjI1NgZDZD": {
-      "gerekce": "eksik veya belirsiz: ilçe/semt",
-      "iz": "fff919f6018bd6e7",
-      "karar": "beklet",
-      "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NDUzMDExMTM3MzUyMDM4",
-      "zaman": "2026-11-28T09:12:19+0000"
-    },
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTQ1MzAxMTEzNzM1MjAzODozMzEyNzcxNzAzNjc1MzMzMjA5OTEyODExNTQwMDI3ODAxNgZDZD": {
-      "ana": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTQ1MzAxMTEzNzM1MjAzODozMzEyNzcxNjkwMTI3ODQxNDQ3OTk1NzA2MDI4MTY5NjI1NgZDZD",
-      "gerekce": "aynı konuşmadaki ilanla birlikte okundu",
-      "karar": "birlesti",
-      "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NDUzMDExMTM3MzUyMDM4",
-      "zaman": "2026-11-28T09:12:19+0000"
-    },
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTk3MDg4MzEzNTU2NjIxMDozMzEyNDcxNTU1MDQxNDI4NTM5NDk1NTE0MTI1ODQxMjAzMgZDZD": {
-      "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
-      "iz": "afd8cf4559a956fa",
-      "karar": "reddet",
-      "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5OTcwODgzMTM1NTY2MjEw",
-      "zaman": "2026-11-26T12:00:28+0000"
-    },
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTk3MDg4MzEzNTU2NjIxMDozMzEyNDcxNTYxMzU3NjY3NDk3MzA5OTU5NDM3MzY2MDY3MgZDZD": {
-      "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
-      "iz": "33e3f1df3cfbc54d",
-      "karar": "reddet",
-      "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5OTcwODgzMTM1NTY2MjEw",
-      "zaman": "2026-11-26T12:00:31+0000"
-    },
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzQwNTE4ODQ1OTM3MzozMzE0MTEzMjg5MTg5NDQyMTU0NDI0NTkyMDc4NDE4NzM5MgZDZD": {
-      "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
-      "iz": "bcfac0fdd64faf61",
-      "karar": "beklet",
-      "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjYwMDA3NDA1MTg4NDU5Mzcz",
-      "zaman": "2026-12-06T19:13:34+0000"
-    },
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzQwNTE4ODQ1OTM3MzozMzE0MTEzMjgyNzAwMDE0MDk1MTk5NzE3MjcwNTkxODk3NgZDZD": {
-      "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
-      "iz": "27ad1672d8c97d74",
-      "karar": "reddet",
-      "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjYwMDA3NDA1MTg4NDU5Mzcz",
-      "zaman": "2026-12-06T19:13:30+0000"
-    },
-    "eposta_00a51cd6ce7ffa052e80": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "2a0c859b7b54eec3",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-11-27T11:05:12+0000"
-    },
-    "eposta_39bd483e3f83decbc8ab": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "507179d03411d469",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-03T04:24:04+0000"
-    },
-    "eposta_3c935376d8b2e15ed8df": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "40e8a46ff17e4ce4",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-17T04:56:18+0000"
-    },
-    "eposta_48cb9d711ead617eafb7": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "8d8d8670c3f93aa4",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-07T04:07:05+0000"
-    },
-    "eposta_5338c863b0d1ff259f3d": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "2a0c859b7b54eec3",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-08T10:24:23+0000"
-    },
-    "eposta_7217041b036d925e1178": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "6504ab40f357e1b6",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-04T10:22:30+0000"
-    },
-    "eposta_72eafd8e0f13dbe6c470": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "9f941c6e5aa36596",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-11-28T06:01:59+0000"
-    },
-    "eposta_84ab4a069fa1d927cefe": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "52da8f20ccb10294",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-05T22:28:34+0000"
-    },
-    "eposta_92580d87d417ed406a1b": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "2a0c859b7b54eec3",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-11T16:16:37+0000"
-    },
-    "eposta_9ec62027ec428df6500b": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "906429490b0940e6",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-17T06:18:36+0000"
-    },
-    "eposta_9ece96bb7240e2b4055d": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "e69f55760d3f015c",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-01T16:59:25+0000"
-    },
-    "eposta_c47173c512673017ffdf": {
-      "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
-      "iz": "51424aed55a09835",
-      "karar": "reddet",
-      "konusma": "eposta",
-      "zaman": "2026-12-15T21:11:10+0000"
-    },
-    "m_BEopK0iA2gvLItt0c-IpZcFsh8HrkP1gt5DIGHmYjFMj7vUfbfN1MBp54SfAkUBS2EzaktSvoA9dl59sxekAHQ": {
-      "gerekce": "aynı ilan zaten yayında (A-1485)",
-      "iz": "6f124b3527363949",
-      "karar": "reddet",
-      "konusma": "t_1671014034686247",
-      "zaman": "2026-12-04T15:48:05+0000"
-    },
-    "m_Of-2DEFQMZ1VdqezbTI1DsFsh8HrkP1gt5DIGHmYjFOo2SeVCVPIjE6ltEvE-79VkLgk69w0-0OYiSACxnBiVA": {
-      "gerekce": "aynı ilan zaten yayında (A-1485)",
-      "iz": "aed8b5e586a1e297",
-      "karar": "reddet",
-      "konusma": "t_1671014034686247",
-      "zaman": "2026-11-19T16:44:34+0000"
-    },
-    "m_Sh5YYdI8nvMBu4KayQzzrsFsh8HrkP1gt5DIGHmYjFO0H__cXe2koNzp-b4YNvvAh_vwwOL10J-1IrgHFheqPQ": {
-      "gerekce": "süzgeçten geçti; 2 pozisyon ayrı ilan: Baklava ve kadayıf ustası, Tezgâhtar",
-      "iz": "71a76f9da4d51433",
-      "karar": "yayinla",
-      "konusma": "t_1671014034686247",
-      "zaman": "2026-11-25T06:05:36+0000"
-    },
-    "m_Sh5YYdI8nvMBu4KayQzzrsFsh8HrkP1gt5DIGHmYjFO0H__cXe2koNzp-b4YNvvAh_vwwOL10J-1IrgHFheqPQ#2": {
-      "gerekce": "aynı ilan zaten yayında (A-1485)",
-      "iz": "71a76f9da4d51433#2",
-      "karar": "reddet",
-      "konusma": "t_1671014034686247",
-      "zaman": "2026-11-25T06:05:36+0000"
-    },
-    "m_TQCuF-H-6OooJqguY8d-u7CjXASn0MIusUpulfrtyGdgtgOdRbNib5aW0xyqlSeKOIWLSGzTuv72oodrqFtTjA": {
-      "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
-      "iz": "469c370a484749ee",
-      "karar": "reddet",
-      "konusma": "t_1393945759383666",
-      "zaman": "2026-12-20T17:42:35+0000"
-    },
-    "m_pDejIUGt9dOmJEyQSTWr6LCjXASn0MIusUpulfrtyGdrekX48NFAXtunnl4mi7oowgjUNkxFpGqvCD9OoUPcwQ": {
-      "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
-      "iz": "8af22540a3ae8c4a",
-      "karar": "reddet",
-      "konusma": "t_1393945759383666",
-      "zaman": "2026-12-20T17:40:53+0000"
-    },
-    "m_qfcYm8Hxg7_ivCfjV3phUcFsh8HrkP1gt5DIGHmYjFMwmjOJ6nQXCrggHUjz5YWQeahHUONHSLJgLsLMdZ0FMQ": {
-      "gerekce": "süzgeçten geçti; 1 ayrımcı ifade metne alınmadı",
-      "iz": "5e46a8732f921165",
-      "karar": "yayinla",
-      "konusma": "t_1671014034686247",
-      "zaman": "2026-11-19T06:39:27+0000"
-    }
-  },
-  "li_bekleyen": [],
-  "son_kod": 1493,
-  "sosyal_bekleyen": {},
-  "tekrar": {
-    "m_BEopK0iA2gvLItt0c-IpZcFsh8HrkP1gt5DIGHmYjFMj7vUfbfN1MBp54SfAkUBS2EzaktSvoA9dl59sxekAHQ": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1629301465910981&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DhDicbwFBqw/",
-      "kod": "A-1485",
-      "zaman": "2026-12-17T18:49:35+03:00"
-    }
-  },
-  "tekrar_bekleyen": {
-    "elle-yeni-tasarim-A-1490": {
-      "kod": "A-1490"
-    }
-  },
-  "yayinlanan": {
-    "A-1485": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1602873221887139&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgHG-Ihl08W/",
-      "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7539362980447207424/",
-      "mesaj": "m_qfcYm8Hxg7_ivCfjV3phUcFsh8HrkP1gt5DIGHmYjFMwmjOJ6nQXCrggHUjz5YWQeahHUONHSLJgLsLMdZ0FMQ",
-      "site": "https://ankaraisilani.com/ilan/tezgahtar-a-1485",
-      "zaman": "2026-11-24T07:35:01+03:00"
-    },
-    "A-1487": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1603850615122733&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgJWZ9MD1qI/",
-      "mesaj": "AII-MWV0IMER-9F9A",
-      "site": "https://ankaraisilani.com/ilan/barista-a-1487",
-      "zaman": "2026-11-25T04:28:25+03:00"
-    },
-    "A-1488": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1605347701639691&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgM3CEIFEDR/",
-      "mesaj": "m_Sh5YYdI8nvMBu4KayQzzrsFsh8HrkP1gt5DIGHmYjFO0H__cXe2koNzp-b4YNvvAh_vwwOL10J-1IrgHFheqPQ",
-      "site": "https://ankaraisilani.com/ilan/baklava-ve-kadayif-ustasi-a-1488",
-      "zaman": "2026-11-26T13:11:11+03:00"
-    },
-    "A-1489": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1606577988183329&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgPggw2pTco/",
-      "mesaj": "G-563639b6a888",
-      "site": "https://ankaraisilani.com/ilan/salon-gorevlisi-a-1489",
-      "zaman": "2026-11-27T13:52:09+03:00"
-    },
-    "A-1490": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1606578261516635&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgPgigqJdgK/",
-      "mesaj": "G-ae3b4c434ca6",
-      "site": "https://ankaraisilani.com/ilan/ofis-destek-personeli-a-1490",
-      "zaman": "2026-11-27T13:52:22+03:00"
-    },
-    "A-1491": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1606578541516607&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgPgkMVpXAb/",
-      "mesaj": "G-1482c317db66",
-      "site": "https://ankaraisilani.com/ilan/sihhi-tesisat-teknisyeni-a-1491",
-      "zaman": "2026-11-27T13:52:36+03:00"
-    },
-    "A-1492": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1606605441513917&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgPkCzzpWLz/",
-      "mesaj": "elle-A-1492",
-      "site": "https://ankaraisilani.com/ilan/host-hostes-a-1492",
-      "zaman": "2026-11-27T14:23:03+03:00"
-    },
-    "A-1493": {
-      "facebook": "https://www.facebook.com/photo.php?fbid=1616991763808618&set=a.469380725236400&type=3",
-      "instagram": "https://www.instagram.com/p/DgndgsjG_BR/",
-      "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7539362986424053760/",
-      "mesaj": "elle-A-1493",
-      "site": "https://ankaraisilani.com/ilan/komi-a-1493",
-      "zaman": "2026-12-06T21:07:46+03:00"
-    }
+ "baslangic": "2026-11-11T22:20:27.832835+03:00",
+ "bildirilecek": {},
+ "eposta_baslangic": "2026-11-26T14:51:01.156423+03:00",
+ "form_islenen": {
+  "AII-MWV0IMER-9F9A": {
+   "iz": "f0717daf0dcf011e",
+   "karar": "yayinla",
+   "kod": "A-1487"
   }
+ },
+ "islenen": {
+  "G-00c817d80e2d": {
+   "gerekce": "grup gönderisi 67 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "8e4a1f6b727d0feb",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-09-20T14:07:00+03:00"
+  },
+  "G-01bc6e1653d9": {
+   "gerekce": "grup gönderisi 63 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "3385d1b6a60503eb",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-25T09:41:00+03:00"
+  },
+  "G-05558a31da8b": {
+   "gerekce": "grup gönderisi 40 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "f33563e6e0f72fbb",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-17T23:59:00+03:00"
+  },
+  "G-1482c317db66": {
+   "gerekce": "süzgeçten geçti; 1 ayrımcı ifade metne alınmadı",
+   "iz": "1a292ddc00e4c59c",
+   "karar": "yayinla",
+   "konusma": "spam",
+   "zaman": "2026-11-19T15:15:00+03:00"
+  },
+  "G-17d9dc8856b2": {
+   "gerekce": "grup gönderisi 66 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "58d9a809d5e81da9",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-09-21T15:50:00+03:00"
+  },
+  "G-21f5f9408941": {
+   "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
+   "iz": "612e24191b11483b",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-23T03:09:00+03:00"
+  },
+  "G-2b8786faee63": {
+   "gerekce": "grup gönderisi 40 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "ac118fac77a0a309",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-18T09:48:00+03:00"
+  },
+  "G-2cac297f99e7": {
+   "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
+   "iz": "6e3111bd109fb544",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-05T21:07:00+03:00"
+  },
+  "G-4193541cfd27": {
+   "gerekce": "grup gönderisi 34 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "8b6adde6b5ab9308",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-10-23T17:40:00+03:00"
+  },
+  "G-4244bd6a54c0": {
+   "gerekce": "grup gönderisi 52 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "34e9bc64818d20f6",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-06T10:39:00+03:00"
+  },
+  "G-4481bf6e7a8c": {
+   "gerekce": "ilan görsel veya dosya olarak gönderilmiş (image/jpeg); ekip ilanı elle girmeli",
+   "iz": "e8eb93b6ec6ae0c1",
+   "karar": "beklet",
+   "konusma": "bekleyen",
+   "zaman": "2026-11-12T11:10:00+03:00"
+  },
+  "G-44d06bdf3fe9": {
+   "gerekce": "grup gönderisi 48 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "0205ba4225ce384f",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-10-09T14:27:00+03:00"
+  },
+  "G-563639b6a888": {
+   "gerekce": "süzgeçten geçti; 1 ayrımcı ifade metne alınmadı",
+   "iz": "db98b28c592e53f5",
+   "karar": "yayinla",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-27T16:02:00+03:00"
+  },
+  "G-60c65341a8b2": {
+   "gerekce": "grup gönderisi 61 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "2a2e68ba5953a7ce",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-26T19:28:00+03:00"
+  },
+  "G-6683dda66d8e": {
+   "gerekce": "grup gönderisi 43 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "d7a68fa32d8a685e",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-10-14T17:37:00+03:00"
+  },
+  "G-732d265024a3": {
+   "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
+   "iz": "8b5b586fa3744c6d",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-21T21:06:00+03:00"
+  },
+  "G-7645681a7354": {
+   "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
+   "iz": "29bc323fbfdae9c5",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-09-25T20:22:00+03:00"
+  },
+  "G-8a7faef1c3e1": {
+   "gerekce": "grup gönderisi 39 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "770e96cb4384ca07",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-19T08:37:00+03:00"
+  },
+  "G-8ad6702ae5b5": {
+   "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
+   "iz": "648b71c5077b803b",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-20T23:22:00+03:00"
+  },
+  "G-8cbc9d486ce1": {
+   "gerekce": "grup gönderisi 48 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "6749baf3fc8465a0",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-09T17:10:00+03:00"
+  },
+  "G-8d726e06f035": {
+   "gerekce": "grup gönderisi 60 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "ae9b947a0a493561",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-27T19:37:00+03:00"
+  },
+  "G-91b77e94019b": {
+   "gerekce": "grup gönderisi 72 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "d0887e5382ca555c",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-09-16T10:15:00+03:00"
+  },
+  "G-9e46d04fdf08": {
+   "gerekce": "grup gönderisi 55 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "d3cab01eafd4476b",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-03T10:52:00+03:00"
+  },
+  "G-ae3b4c434ca6": {
+   "gerekce": "süzgeçten geçti; 3 ayrımcı ifade metne alınmadı",
+   "iz": "aad06a8e153a9b34",
+   "karar": "yayinla",
+   "konusma": "spam",
+   "zaman": "2026-11-10T01:12:00+03:00"
+  },
+  "G-baa878ccefc1": {
+   "gerekce": "grup gönderisi 55 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "100f173d4002f506",
+   "karar": "reddet",
+   "konusma": "spam",
+   "zaman": "2026-10-02T16:46:00+03:00"
+  },
+  "G-cbebfe4cd110": {
+   "gerekce": "grup gönderisi 46 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "db35b9818276c7ab",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-12T11:11:00+03:00"
+  },
+  "G-e90883de7436": {
+   "gerekce": "grup gönderisi 41 günlük; 30 günden eski ilan yayınlanmaz",
+   "iz": "3aefed48ab70b8f7",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-10-16T16:44:00+03:00"
+  },
+  "G-f7a9cb9ff10f": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "5727cd5a80516d5c",
+   "karar": "beklet",
+   "konusma": "spam",
+   "zaman": "2026-11-05T10:32:00+03:00"
+  },
+  "G-f81038256378": {
+   "gerekce": "grup gönderisine erişilemiyor (sahibi kısıtlamış ya da silmiş)",
+   "iz": "9846e63536f6cde1",
+   "karar": "reddet",
+   "konusma": "bekleyen",
+   "zaman": "2026-09-21T06:34:00+03:00"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTQ1MzAxMTEzNzM1MjAzODozMzEyNzcxNjkwMTI3ODQxNDQ3OTk1NzA2MDI4MTY5NjI1NgZDZD": {
+   "gerekce": "eksik veya belirsiz: ilçe/semt",
+   "iz": "fff919f6018bd6e7",
+   "karar": "beklet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NDUzMDExMTM3MzUyMDM4",
+   "zaman": "2026-11-28T09:12:19+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTQ1MzAxMTEzNzM1MjAzODozMzEyNzcxNzAzNjc1MzMzMjA5OTEyODExNTQwMDI3ODAxNgZDZD": {
+   "ana": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTQ1MzAxMTEzNzM1MjAzODozMzEyNzcxNjkwMTI3ODQxNDQ3OTk1NzA2MDI4MTY5NjI1NgZDZD",
+   "gerekce": "aynı konuşmadaki ilanla birlikte okundu",
+   "karar": "birlesti",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NDUzMDExMTM3MzUyMDM4",
+   "zaman": "2026-11-28T09:12:19+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTk3MDg4MzEzNTU2NjIxMDozMzEyNDcxNTU1MDQxNDI4NTM5NDk1NTE0MTI1ODQxMjAzMgZDZD": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "afd8cf4559a956fa",
+   "karar": "reddet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5OTcwODgzMTM1NTY2MjEw",
+   "zaman": "2026-11-26T12:00:28+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTk3MDg4MzEzNTU2NjIxMDozMzEyNDcxNTYxMzU3NjY3NDk3MzA5OTU5NDM3MzY2MDY3MgZDZD": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "33e3f1df3cfbc54d",
+   "karar": "reddet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5OTcwODgzMTM1NTY2MjEw",
+   "zaman": "2026-11-26T12:00:31+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzQwNTE4ODQ1OTM3MzozMzE0MTEzMjg5MTg5NDQyMTU0NDI0NTkyMDc4NDE4NzM5MgZDZD": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "bcfac0fdd64faf61",
+   "karar": "beklet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjYwMDA3NDA1MTg4NDU5Mzcz",
+   "zaman": "2026-12-06T19:13:34+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzQwNTE4ODQ1OTM3MzozMzE0MTEzMjgyNzAwMDE0MDk1MTk5NzE3MjcwNTkxODk3NgZDZD": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "27ad1672d8c97d74",
+   "karar": "reddet",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjYwMDA3NDA1MTg4NDU5Mzcz",
+   "zaman": "2026-12-06T19:13:30+0000"
+  },
+  "eposta_00a51cd6ce7ffa052e80": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "2a0c859b7b54eec3",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-11-27T11:05:12+0000"
+  },
+  "eposta_39bd483e3f83decbc8ab": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "507179d03411d469",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-03T04:24:04+0000"
+  },
+  "eposta_3c935376d8b2e15ed8df": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "40e8a46ff17e4ce4",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-17T04:56:18+0000"
+  },
+  "eposta_48cb9d711ead617eafb7": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "8d8d8670c3f93aa4",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-07T04:07:05+0000"
+  },
+  "eposta_5338c863b0d1ff259f3d": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "2a0c859b7b54eec3",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-08T10:24:23+0000"
+  },
+  "eposta_7217041b036d925e1178": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "6504ab40f357e1b6",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-04T10:22:30+0000"
+  },
+  "eposta_72eafd8e0f13dbe6c470": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "9f941c6e5aa36596",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-11-28T06:01:59+0000"
+  },
+  "eposta_84ab4a069fa1d927cefe": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "52da8f20ccb10294",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-05T22:28:34+0000"
+  },
+  "eposta_92580d87d417ed406a1b": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "2a0c859b7b54eec3",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-11T16:16:37+0000"
+  },
+  "eposta_9ec62027ec428df6500b": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "906429490b0940e6",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-17T06:18:36+0000"
+  },
+  "eposta_9ece96bb7240e2b4055d": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "e69f55760d3f015c",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-01T16:59:25+0000"
+  },
+  "eposta_c47173c512673017ffdf": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "51424aed55a09835",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-15T21:11:10+0000"
+  },
+  "m_BEopK0iA2gvLItt0c-IpZcFsh8HrkP1gt5DIGHmYjFMj7vUfbfN1MBp54SfAkUBS2EzaktSvoA9dl59sxekAHQ": {
+   "gerekce": "aynı ilan zaten yayında (A-1485)",
+   "iz": "6f124b3527363949",
+   "karar": "reddet",
+   "konusma": "t_1671014034686247",
+   "zaman": "2026-12-04T15:48:05+0000"
+  },
+  "m_Of-2DEFQMZ1VdqezbTI1DsFsh8HrkP1gt5DIGHmYjFOo2SeVCVPIjE6ltEvE-79VkLgk69w0-0OYiSACxnBiVA": {
+   "gerekce": "aynı ilan zaten yayında (A-1485)",
+   "iz": "aed8b5e586a1e297",
+   "karar": "reddet",
+   "konusma": "t_1671014034686247",
+   "zaman": "2026-11-19T16:44:34+0000"
+  },
+  "m_Sh5YYdI8nvMBu4KayQzzrsFsh8HrkP1gt5DIGHmYjFO0H__cXe2koNzp-b4YNvvAh_vwwOL10J-1IrgHFheqPQ": {
+   "gerekce": "süzgeçten geçti; 2 pozisyon ayrı ilan: Baklava ve kadayıf ustası, Tezgâhtar",
+   "iz": "71a76f9da4d51433",
+   "karar": "yayinla",
+   "konusma": "t_1671014034686247",
+   "zaman": "2026-11-25T06:05:36+0000"
+  },
+  "m_Sh5YYdI8nvMBu4KayQzzrsFsh8HrkP1gt5DIGHmYjFO0H__cXe2koNzp-b4YNvvAh_vwwOL10J-1IrgHFheqPQ#2": {
+   "gerekce": "aynı ilan zaten yayında (A-1485)",
+   "iz": "71a76f9da4d51433#2",
+   "karar": "reddet",
+   "konusma": "t_1671014034686247",
+   "zaman": "2026-11-25T06:05:36+0000"
+  },
+  "m_TQCuF-H-6OooJqguY8d-u7CjXASn0MIusUpulfrtyGdgtgOdRbNib5aW0xyqlSeKOIWLSGzTuv72oodrqFtTjA": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "469c370a484749ee",
+   "karar": "reddet",
+   "konusma": "t_1393945759383666",
+   "zaman": "2026-12-20T17:42:35+0000"
+  },
+  "m_pDejIUGt9dOmJEyQSTWr6LCjXASn0MIusUpulfrtyGdrekX48NFAXtunnl4mi7oowgjUNkxFpGqvCD9OoUPcwQ": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "8af22540a3ae8c4a",
+   "karar": "reddet",
+   "konusma": "t_1393945759383666",
+   "zaman": "2026-12-20T17:40:53+0000"
+  },
+  "m_qfcYm8Hxg7_ivCfjV3phUcFsh8HrkP1gt5DIGHmYjFMwmjOJ6nQXCrggHUjz5YWQeahHUONHSLJgLsLMdZ0FMQ": {
+   "gerekce": "süzgeçten geçti; 1 ayrımcı ifade metne alınmadı",
+   "iz": "5e46a8732f921165",
+   "karar": "yayinla",
+   "konusma": "t_1671014034686247",
+   "zaman": "2026-11-19T06:39:27+0000"
+  }
+ },
+ "li_bekleyen": [],
+ "son_kod": 1493,
+ "sosyal_bekleyen": {},
+ "tekrar": {
+  "elle-yeni-tasarim-A-1490": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1634319338742527&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DhPjBram3HF/",
+   "kod": "A-1490",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7541046289791381504/",
+   "zaman": "2026-12-22T10:45:41+03:00"
+  },
+  "m_BEopK0iA2gvLItt0c-IpZcFsh8HrkP1gt5DIGHmYjFMj7vUfbfN1MBp54SfAkUBS2EzaktSvoA9dl59sxekAHQ": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1629301465910981&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DhDicbwFBqw/",
+   "kod": "A-1485",
+   "zaman": "2026-12-17T18:49:35+03:00"
+  }
+ },
+ "tekrar_bekleyen": {},
+ "yayinlanan": {
+  "A-1485": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1602873221887139&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgHG-Ihl08W/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7539362980447207424/",
+   "mesaj": "m_qfcYm8Hxg7_ivCfjV3phUcFsh8HrkP1gt5DIGHmYjFMwmjOJ6nQXCrggHUjz5YWQeahHUONHSLJgLsLMdZ0FMQ",
+   "site": "https://ankaraisilani.com/ilan/tezgahtar-a-1485",
+   "zaman": "2026-11-24T07:35:01+03:00"
+  },
+  "A-1487": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1603850615122733&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgJWZ9MD1qI/",
+   "mesaj": "AII-MWV0IMER-9F9A",
+   "site": "https://ankaraisilani.com/ilan/barista-a-1487",
+   "zaman": "2026-11-25T04:28:25+03:00"
+  },
+  "A-1488": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1605347701639691&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgM3CEIFEDR/",
+   "mesaj": "m_Sh5YYdI8nvMBu4KayQzzrsFsh8HrkP1gt5DIGHmYjFO0H__cXe2koNzp-b4YNvvAh_vwwOL10J-1IrgHFheqPQ",
+   "site": "https://ankaraisilani.com/ilan/baklava-ve-kadayif-ustasi-a-1488",
+   "zaman": "2026-11-26T13:11:11+03:00"
+  },
+  "A-1489": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1606577988183329&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgPggw2pTco/",
+   "mesaj": "G-563639b6a888",
+   "site": "https://ankaraisilani.com/ilan/salon-gorevlisi-a-1489",
+   "zaman": "2026-11-27T13:52:09+03:00"
+  },
+  "A-1490": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1606578261516635&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgPgigqJdgK/",
+   "mesaj": "G-ae3b4c434ca6",
+   "site": "https://ankaraisilani.com/ilan/ofis-destek-personeli-a-1490",
+   "zaman": "2026-11-27T13:52:22+03:00"
+  },
+  "A-1491": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1606578541516607&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgPgkMVpXAb/",
+   "mesaj": "G-1482c317db66",
+   "site": "https://ankaraisilani.com/ilan/sihhi-tesisat-teknisyeni-a-1491",
+   "zaman": "2026-11-27T13:52:36+03:00"
+  },
+  "A-1492": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1606605441513917&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgPkCzzpWLz/",
+   "mesaj": "elle-A-1492",
+   "site": "https://ankaraisilani.com/ilan/host-hostes-a-1492",
+   "zaman": "2026-11-27T14:23:03+03:00"
+  },
+  "A-1493": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1616991763808618&set=a.469380725236400&type=3",
+   "instagram": "https://www.instagram.com/p/DgndgsjG_BR/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7539362986424053760/",
+   "mesaj": "elle-A-1493",
+   "site": "https://ankaraisilani.com/ilan/komi-a-1493",
+   "zaman": "2026-12-06T21:07:46+03:00"
+  }
+ }
 }
