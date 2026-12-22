@@ -19,7 +19,7 @@ const kac = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // kreatif üstü yazıda noktalama olmaz: iki nokta, parantez, virgül ve nokta temizlenir (rakam içi nokta kalır)
 const duz = s => String(s ?? '').replace(/[():;,!?]/g, ' ').replace(/(?<!\d)\.|\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim();
 const trBuyuk = s => s.toLocaleUpperCase('tr-TR');
-const baslikHarf = s => s.replace(/(^|\s)(\S)(\S*)/g, (t, b, a, r) => (/^[A-ZÇĞİÖŞÜ]{2,5}$/.test(a + r) ? t : b + a.toLocaleUpperCase('tr-TR') + r.toLocaleLowerCase('tr-TR')));
+const baslikHarf = s => s.replace(/(^|\s)(\S)(\S*)/g, (t, b, a, r) => (/^[A-ZÇĞİÖŞÜ]{2,5}$/.test(a + r) ? t : (b && (a + r).toLowerCase() === 've') ? b + 've' : b + a.toLocaleUpperCase('tr-TR') + r.toLocaleLowerCase('tr-TR')));
 
 const yer = (i.semt && i.semt !== i.ilce) ? `${i.ilce} ${i.semt}` : i.ilce;
 const ucretHam = (i.ucret || '').replace(/^İşveren beyanı:\s*/i, '');
@@ -57,7 +57,8 @@ const cagri = telVar
 const IK_TEL = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40.5 33.4v5.2a3.5 3.5 0 0 1-3.8 3.5 34.6 34.6 0 0 1-15.1-5.4 34.1 34.1 0 0 1-10.5-10.5A34.6 34.6 0 0 1 5.7 10.9 3.5 3.5 0 0 1 9.2 7.100h5.200a3.500 3.500 0 0 1 3.500 3c.2 1.600.600 3.100 1.200 4.700a3.500 3.500 0 0 1-.8 3.700L16.300 20.700a28 28 0 0 0 10.500 10.500l2.200-2.200a3.500 3.500 0 0 1 3.700-.8c1.500.6 3.100 1 4.700 1.200a3.500 3.500 0 0 1 3.100 3.500z" fill="#F5B921" stroke="none"/><path d="M30 8.500a12 12 0 0 1 9.500 9.500M30 15a6 6 0 0 1 3.500 3.500" stroke-width="3"/></svg>';
 const IK_FORM = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H12a4 4 0 0 0-4 4v30a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V17z"/><path d="M28 5v12h12M17 29l5 5 9-10"/></svg>';
 
-const fotoAd = FOTO[i.kategori] || 'genel';
+// 22.12.2026 Owner kararı: her ilan kartında standart personel figürü (erkek + kadın, düz illüstrasyon); sektör fotoğrafları kullanılmaz
+const fotoAd = 'personel';
 let fotoYol = `otomasyon/kart_foto/${fotoAd}.jpg`;
 if (!fs.existsSync(path.join(KOK, fotoYol))) fotoYol = 'otomasyon/kart_foto/genel.jpg';
 if (!fs.existsSync(path.join(KOK, fotoYol))) { console.error('HATA: sektör fotoğrafı yok:', fotoYol); process.exit(5); }
@@ -66,7 +67,7 @@ const UR_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+03
 const UR_LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 const font = (w) => ['latin-ext', 'latin'].map(k => `@font-face{font-family:'PoppinsKart';font-weight:${w};src:url(${dosya(`medya/yazi/poppins-${w}-${k}.woff2`)}) format('woff2');unicode-range:${k === 'latin' ? UR_LAT : UR_EXT}}`).join('');
 const NAVY = '#12284C', SARI = '#F5B400';
-const fotoYolu = path.join(KOK, fotoYol); // 22.12.2026: yol 'medya/kategori' idi, orada yalnız ofis.jpg vardı; öteki kartlar çanta simgesiyle çıkıyordu
+const fotoYolu = process.env.KART_FOTO || path.join(KOK, fotoYol); // KART_FOTO: deneme için fotoğraf yolu // 22.12.2026: yol 'medya/kategori' idi, orada yalnız ofis.jpg vardı; öteki kartlar çanta simgesiyle çıkıyordu
 const fotoVar = fs.existsSync(fotoYolu);
 const IKON = {
   konum: `<svg viewBox="0 0 48 48"><path d="M24 4c-7.7 0-14 6-14 13.6C10 28 24 42 24 42s14-14 14-24.4C38 10 31.700 4 24 4z" fill="${NAVY}"/><circle cx="24" cy="17.500" r="5.500" fill="#fff"/><ellipse cx="24" cy="43" rx="10" ry="3" fill="${SARI}"/></svg>`,
@@ -78,7 +79,7 @@ const IKON = {
 };
 const kutuIkon = { 'Konum': 'konum', 'Çalışma': 'calisma', 'İşveren beyanı': 'ucret', 'Tecrübe': 'tecrube', 'Sektör': 'sektor', 'Yayın tarihi': 'tarih' };
 const etiketYaz = (e) => e === 'İşveren beyanı' ? 'İşveren Beyanı' : e;
-const degerYaz = (d) => String(d).split(' ').map(k => k ? k[0].toLocaleUpperCase('tr') + k.slice(1) : k).join(' ');
+const degerYaz = (d) => String(d).split(' ').map((k, n) => k && !(n > 0 && k.toLowerCase() === 've') ? k[0].toLocaleUpperCase('tr') + k.slice(1) : k).join(' ');
 const tel = '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B400" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.5c.9.300 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/><path d="M15 5a6 6 0 0 1 4 4M15 1.500A9.500 9.500 0 0 1 22.500 9"/></svg>';
 const form = '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B400" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>';
 const kategoriIkonu = `<svg viewBox="0 0 48 48" fill="none" stroke="#F5B400" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="26" rx="4"/><path d="M17 14v-4h14v4M6 25h36"/></svg>`;
