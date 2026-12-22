@@ -435,6 +435,14 @@ html.menu-kilit{overflow:hidden}
 .cerez p{margin:0;font-size:.88rem;line-height:1.55}
 .cerez a{color:var(--sari)}
 .cerez-dugme{display:flex;flex-wrap:wrap;gap:.6rem}
+/* Mobilde bant formun gönder düğmesini örtmesin (22.12.2026): küçük yazı, yan yana düğme, bant açıkken sayfa altına pay */
+@media (max-width:699px){
+  .cerez{padding:.8rem 1rem;gap:.6rem;border-radius:16px;bottom:.5rem;left:.5rem;right:.5rem}
+  .cerez p{font-size:.74rem;line-height:1.4}
+  .cerez-dugme{flex-wrap:nowrap;gap:.45rem}
+  .cerez-dugme .dugme{flex:1 1 0;min-width:0;padding:.55rem .6rem;font-size:.78rem;white-space:normal;line-height:1.2}
+  body:has(.cerez.goster){padding-bottom:9.5rem}
+}
 @keyframes cerezGel{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ——— kaydırınca beliren ögeler (yalnız bilinçli yerlerde) ——— */
