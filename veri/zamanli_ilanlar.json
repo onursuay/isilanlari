@@ -1,26 +1,6 @@
 {
   "ilanlar": [
     {
-      "gun": "2026-12-23",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Aşçı / mutfak personeli",
-        "ilce": "Çankaya",
-        "semt": "Dikmen",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "yeme-icme",
-        "sigorta": false,
-        "yemek": false,
-        "servis": false,
-        "tecrube": true,
-        "ucret": "",
-        "iletisim_tel": [
-          "0536 685 70 94"
-        ]
-      }
-    },
-    {
       "gun": "2026-12-24",
       "saat": "10:00",
       "ilan": {
