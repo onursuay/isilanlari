@@ -35,8 +35,9 @@ SURUM = "v21.0"
 
 
 def jeton_oku():
-    """Bulutta META_SAYFA_TOKEN (yalnız sayfa jetonu); yerelde merkezi dosyadan sayfa jetonu türetilir."""
-    t = os.environ.get("META_SAYFA_TOKEN", "").strip()
+    """Bulutta META_SAYFA_TOKEN_MESAJ (gelen kutusu, DijiGrow uygulaması; 24.12.2026) ya da META_SAYFA_TOKEN
+    (yalnız sayfa jetonu); yerelde merkezi dosyadan sayfa jetonu türetilir."""
+    t = os.environ.get("META_SAYFA_TOKEN_MESAJ", "").strip() or os.environ.get("META_SAYFA_TOKEN", "").strip()
     if t:
         return t
     yol = os.path.expanduser("~/.claude/secrets/meta_credentials.json")
@@ -93,7 +94,16 @@ def yeni_mesajlar(jeton, baslangic):
         p = {"fields": "id,updated_time", "limit": 50}
         p.update(ek)
         try:
-            kons = al(f"{SAYFA_ID}/conversations", p, jeton)
+            try:
+                kons = al(f"{SAYFA_ID}/conversations", p, jeton)
+            except RuntimeError as e:
+                # gelen kutusu jetonu (DijiGrow) reddedilirse yayın jetonuyla (DijiMagic) yeniden dene
+                yedek = os.environ.get("META_SAYFA_TOKEN", "").strip()
+                if not yedek or yedek == jeton:
+                    raise
+                print(f"  ! {platform} gelen kutusu jetonu reddedildi ({e}); yedek jetona geçildi")
+                jeton = yedek
+                kons = al(f"{SAYFA_ID}/conversations", p, jeton)
         except RuntimeError as e:
             print(f"  ! {platform} konuşmaları okunamadı: {e}")
             KUTU_HATASI = f"{KUTU_HATASI + '; ' if KUTU_HATASI else ''}{platform} konuşmaları okunamadı"
