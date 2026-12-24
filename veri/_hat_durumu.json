@@ -13,6 +13,7 @@
   "A-1493": "baslangic",
   "A-1494": "2026-12-22T14:25:31+03:00",
   "A-1495": "2026-12-23T10:10:53+03:00",
+  "A-1496": "2026-12-24T10:01:20+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -604,6 +605,16 @@
    "mesaj": "elle-A-1495",
    "site": "https://ankaraisilani.com/ilan/asci-mutfak-personeli-a-1495",
    "zaman": "2026-12-23T10:10:52+03:00"
+  },
+  "A-1496": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1636395015201626&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4059043141247775985",
+   "instagram": "https://www.instagram.com/p/DhUniWXj5LO/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7541759857700401152/",
+   "mesaj": "elle-A-1496",
+   "site": "https://ankaraisilani.com/ilan/hemsire-a-1496",
+   "zaman": "2026-12-24T10:01:19+03:00"
   }
  }
 }
