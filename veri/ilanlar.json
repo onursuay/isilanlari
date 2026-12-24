@@ -1,6 +1,27 @@
 {
-  "guncelleme": "2026-12-23",
+  "guncelleme": "2026-12-24",
   "ilanlar": [
+    {
+      "baslik": "Hemşire",
+      "ilce": "Çankaya",
+      "semt": "Ümitköy",
+      "calisma": "Tam zamanlı",
+      "vardiya": "Vardiyalı",
+      "kategori": "hizmet",
+      "sigorta": false,
+      "yemek": false,
+      "servis": false,
+      "tecrube": null,
+      "ucret": "",
+      "iletisim_tel": [
+        "0532 282 46 31",
+        "0312 242 06 00"
+      ],
+      "kod": "A-1496",
+      "aciklama": "Çankaya (Ümitköy) bölgesindeki bir işletmede görev alacak hemşire aranıyor.",
+      "kaynak": "elle",
+      "tarih": "2026-12-24"
+    },
     {
       "baslik": "Aşçı / mutfak personeli",
       "ilce": "Çankaya",
