@@ -81,6 +81,7 @@ MEVKILER = [
     (r"kaynakçı\w*|boyacı\w*|tesisatçı\w*|marangoz\w*|montaj (eleman|usta|personel)\w*", "Usta / montaj elemanı", "teknik"),
     (r"çırak\w*", "Çırak", "teknik"),
     (r"bakıcı\w*|hasta bakıcı\w*", "Bakıcı", "hizmet"),
+    (r"oyun (abla|ablası|ablaları|görevli|arkadaş)\w*|çocuk (animatör|oyun)\w*|animatör\w*", "Oyun ablası", "hizmet"),  # 25.12.2026 izmir.sin ilanı
     (r"şube müdür\w*", "Şube müdürü", "yonetim"),
 ]
 
@@ -90,7 +91,7 @@ SEMTLER = {  # yalnız doğruluğundan emin olunan eşlemeler
     "Kızılay": "Çankaya", "Bahçelievler": "Çankaya", "Çukurambar": "Çankaya", "Balgat": "Çankaya",
     "Söğütözü": "Çankaya", "Dikmen": "Çankaya", "Sıhhiye": "Çankaya", "Tunalı": "Çankaya",
     "Çayyolu": "Çankaya", "Ümitköy": "Çankaya", "Yaşamkent": "Çankaya",
-    "Ostim": "Yenimahalle", "İvedik": "Yenimahalle", "Batıkent": "Yenimahalle", "Demetevler": "Yenimahalle",
+    "Çakırlar": "Yenimahalle", "Ostim": "Yenimahalle", "İvedik": "Yenimahalle", "Batıkent": "Yenimahalle", "Demetevler": "Yenimahalle",
     "Macunköy": "Yenimahalle", "Gimat": "Yenimahalle", "Yenikent": "Sincan", "Temelli": "Sincan",
     "Eryaman": "Etimesgut", "Bağlıca": "Etimesgut", "Etlik": "Keçiören", "Kalaba": "Keçiören",
     "Ulus": "Altındağ", "Siteler": "Altındağ", "Boğaziçi": "Mamak", "Zerdalitepe": "Mamak",
