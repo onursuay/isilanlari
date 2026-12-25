@@ -83,6 +83,7 @@ MEVKILER = [
     (r"çırak\w*", "Çırak", "teknik"),
     (r"bakıcı\w*|hasta bakıcı\w*", "Bakıcı", "hizmet"),
     (r"oyun (abla|ablası|ablaları|görevli|arkadaş)\w*|çocuk (animatör|oyun)\w*|animatör\w*", "Oyun ablası", "hizmet"),  # 25.12.2026 izmir.sin ilanı
+    (r"öğretmen\w*", "Öğretmen", "hizmet"),  # 25.12.2026 Owner: filtre tanımıyordu (anaokulu, etüt, özel ders dahil)
     (r"şube müdür\w*", "Şube müdürü", "yonetim"),
 ]
 
