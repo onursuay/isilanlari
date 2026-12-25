@@ -57,9 +57,22 @@ const cagri = telVar
 const IK_TEL = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40.5 33.4v5.2a3.5 3.5 0 0 1-3.8 3.5 34.6 34.6 0 0 1-15.1-5.4 34.1 34.1 0 0 1-10.5-10.5A34.6 34.6 0 0 1 5.7 10.9 3.5 3.5 0 0 1 9.2 7.100h5.200a3.500 3.500 0 0 1 3.500 3c.2 1.600.600 3.100 1.200 4.700a3.500 3.500 0 0 1-.8 3.700L16.300 20.700a28 28 0 0 0 10.500 10.500l2.200-2.200a3.500 3.500 0 0 1 3.700-.8c1.500.6 3.100 1 4.700 1.200a3.500 3.500 0 0 1 3.100 3.500z" fill="#F5B921" stroke="none"/><path d="M30 8.500a12 12 0 0 1 9.500 9.500M30 15a6 6 0 0 1 3.500 3.500" stroke-width="3"/></svg>';
 const IK_FORM = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H12a4 4 0 0 0-4 4v30a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V17z"/><path d="M28 5v12h12M17 29l5 5 9-10"/></svg>';
 
-// 22.12.2026 Owner kararı: her ilan kartında standart personel figürü (erkek + kadın, düz illüstrasyon); sektör fotoğrafları kullanılmaz
-const fotoAd = 'personel';
+// 25.12.2026 Owner kararı (22.12'yi değiştirir): pozisyona uygun fotoğraf; eşleşme ya da dosya yoksa STANDART figür (personel.jpg).
+// Eşleşme yalnız ilan başlığından yapılır (kategoriye güvenilmez: "yeme-icme" içinde garson da aşçı da var); sıra önemlidir.
+const POZISYON_FOTO = [
+  [/aşçı|mutfak|bulaşık/i, 'asci'], [/barista/i, 'barista'], [/baklava|kadayıf|tatlı|pasta/i, 'tatli-usta'],
+  [/garson|salon|komi|runner/i, 'yeme-icme'], [/kasiyer/i, 'kasiyer'],
+  [/host|hostes|ön büro|resepsiyon/i, 'hizmet'],
+  [/kuruyemiş|tezgâh|tezgah|satış|mağaza|market|reyon/i, 'satis'], [/temizlik|kat görevlisi/i, 'temizlik'],
+  [/kurye/i, 'kurye'], [/şoför|sürücü/i, 'sofor'], [/depo|forklift/i, 'lojistik'],
+  [/üretim|operatör|fabrika|kutulama|paketleme/i, 'uretim'], [/ofis|büro|muhasebe|müşteri temsilcisi|sekreter/i, 'ofis'],
+  [/tesisat|elektrik|asansör|teknisyen|montaj|çırak|kaynak|boyacı|usta/i, 'teknik'],
+  [/güvenlik/i, 'guvenlik'], [/bakıcı|hemşire|hasta/i, 'bakici'], [/oyun abla|animatör/i, 'oyun-ablasi'],
+];
+const fotoAd = (POZISYON_FOTO.find(([re]) => re.test(i.baslik || '')) || [null, 'personel'])[1];
 let fotoYol = `otomasyon/kart_foto/${fotoAd}.jpg`;
+if (!fs.existsSync(path.join(KOK, fotoYol))) fotoYol = 'otomasyon/kart_foto/personel.jpg';
+console.log('kart fotoğrafı:', path.basename(fotoYol));
 if (!fs.existsSync(path.join(KOK, fotoYol))) fotoYol = 'otomasyon/kart_foto/genel.jpg';
 if (!fs.existsSync(path.join(KOK, fotoYol))) { console.error('HATA: sektör fotoğrafı yok:', fotoYol); process.exit(5); }
 
