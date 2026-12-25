@@ -66,7 +66,7 @@ const POZISYON_FOTO = [
   [/kuruyemiş|tezgâh|tezgah|satış|mağaza|market|reyon/i, 'satis'], [/temizlik|kat görevlisi/i, 'temizlik'],
   [/kurye/i, 'kurye'], [/şoför|sürücü/i, 'sofor'], [/depo|forklift/i, 'lojistik'],
   [/üretim|operatör|fabrika|kutulama|paketleme/i, 'uretim'], [/ofis|büro|muhasebe|müşteri temsilcisi|sekreter/i, 'ofis'],
-  [/tesisat|elektrik|asansör|teknisyen|montaj|çırak|kaynak|boyacı|usta/i, 'teknik'],
+  [/tesisat|elektrik|asansör|teknisyen|montaj|kaynak|boyacı|tamir|onarım|bakım|sanayi|klima|sıvacı|alçı|doğrama|demirci|tornacı|kalıpçı|marangoz/i, 'teknik'],  // yalın 'usta'/'çırak' bilerek YOK: meslek belli değilse ortak figür
   [/güvenlik/i, 'guvenlik'], [/bakıcı|hemşire|hasta/i, 'bakici'], [/oyun abla|animatör/i, 'oyun-ablasi'],
 ];
 const fotoAd = (POZISYON_FOTO.find(([re]) => re.test(i.baslik || '')) || [null, 'personel'])[1];
