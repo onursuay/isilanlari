@@ -64,7 +64,7 @@ const POZISYON_FOTO = [
   [/garson|salon|komi|runner/i, 'yeme-icme'], [/kasiyer/i, 'kasiyer'],
   [/host|hostes|ön büro|resepsiyon/i, 'hizmet'],
   [/kuruyemiş|tezgâh|tezgah|satış|mağaza|market|reyon/i, 'satis'], [/temizlik|kat görevlisi/i, 'temizlik'],
-  [/kurye/i, 'kurye'], [/şoför|sürücü/i, 'sofor'], [/depo|forklift/i, 'lojistik'],
+  [/kurye/i, 'kurye'], [/şoför|şöför|sürücü/i, 'sofor'], [/depo|forklift|paketçi|peketçi/i, 'lojistik'],
   [/üretim|operatör|fabrika|kutulama|paketleme/i, 'uretim'], [/ofis|büro|muhasebe|müşteri temsilcisi|sekreter/i, 'ofis'],
   [/tesisat|elektrik|asansör|teknisyen|montaj|kaynak|boyacı|tamir|onarım|bakım|sanayi|klima|sıvacı|alçı|doğrama|demirci|tornacı|kalıpçı|marangoz/i, 'teknik'],  // yalın 'usta'/'çırak' bilerek YOK: meslek belli değilse ortak figür
   [/güvenlik/i, 'guvenlik'], [/bakıcı|hemşire|hasta/i, 'bakici'], [/oyun abla|animatör/i, 'oyun-ablasi'],
