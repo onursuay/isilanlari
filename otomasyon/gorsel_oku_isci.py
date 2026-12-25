@@ -34,12 +34,20 @@ def satirlara_diz(sonuc):
 
 
 def main(dosyalar):
+    import os
+    # sıkıştırma bombası: 10 MB'lık dosya çözülünce devasa piksel dizisi olmasın; OpenCV bu sınırı içe aktarımda okur
+    os.environ["OPENCV_IO_MAX_IMAGE_PIXELS"] = str(40_000_000)
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = 40_000_000
     import cv2
     import easyocr
     okuyucu = easyocr.Reader(["tr", "en"], gpu=False, verbose=False)
     cikti = {}
     for yol in dosyalar:
         try:
+            with Image.open(yol) as im:  # yalnız başlık okunur, çözülmeden boyut denetlenir
+                if im.size[0] * im.size[1] > 40_000_000:
+                    raise ValueError(f"görsel çok büyük ({im.size[0]}x{im.size[1]})")
             g = cv2.imread(yol)
             if g is None:
                 raise ValueError("görsel açılamadı")

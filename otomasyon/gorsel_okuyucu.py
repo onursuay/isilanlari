@@ -19,6 +19,7 @@ ONBELLEK = os.environ.get("ILAN_OCR_ONBELLEK") or os.path.expanduser("~/.cache/i
 AZAMI_BAYT = 10 * 1024 * 1024
 AZAMI_DENEME = 3     # indirme/okuma 3 kez düşerse bir daha denenmez (her turda 5 dakikada bir boşuna çalışmasın)
 ISCI_SURE = 900      # saniye; turun toplam 1500 sn sınırına sığar
+TUR_AZAMI = 12       # bir turda okunacak en çok görsel (VPS'te görsel başına ~50 sn)
 
 
 def hazir():
@@ -56,10 +57,11 @@ def _indir(url):
     return b
 
 
-def guvenli_teller(okuma1, okuma2):
-    """İki okumada da aynı çıkan telefonlar (biçim: 0532 574 50 28)."""
+def guvenli_iletisim(okuma1, okuma2):
+    """İki okumada da birebir aynı çıkan telefonlar (0532 574 50 28) ve e-postalar."""
     import suzgec
-    return sorted(set(suzgec.iletisim_bul(okuma1 or "")[0]) & set(suzgec.iletisim_bul(okuma2 or "")[0]))
+    a, b = suzgec.iletisim_bul(okuma1 or ""), suzgec.iletisim_bul(okuma2 or "")
+    return sorted(set(a[0]) & set(b[0])), sorted(set(a[1]) & set(b[1]))
 
 
 def toplu_oku(isler):
@@ -74,7 +76,7 @@ def toplu_oku(isler):
         k = onb.get(a)
         if k and ("metin" in k or k.get("deneme", 0) >= AZAMI_DENEME):
             sonuc[kimlik] = k
-        else:
+        elif len(bekleyen) < TUR_AZAMI:  # fazlası sonraki tura kalır (tur 25 dk sınırına sığsın)
             bekleyen.append((kimlik, kaynak, a))
     if not bekleyen:
         return sonuc
@@ -108,7 +110,8 @@ def toplu_oku(isler):
                     k["hata"] = o["hata"]
                 else:
                     k.clear()
-                    k.update(metin=o["okuma1"], teller=guvenli_teller(o["okuma1"], o["okuma2"]))
+                    teller, epostalar = guvenli_iletisim(o["okuma1"], o["okuma2"])
+                    k.update(metin=o["okuma1"], teller=teller, epostalar=epostalar)
                 sonuc[kimlik] = k
     _yaz(onb)
     return sonuc

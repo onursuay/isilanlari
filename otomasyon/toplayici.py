@@ -148,12 +148,13 @@ def gorselleri_oku(mesajlar):
     okunan = gorselleri_oku_isle(isler)
     for r in mesajlar:
         r["yazili_metin"] = r["metin"]
-        parcalar, teller, hata = [], set(), []
+        parcalar, teller, epostalar, hata = [], set(), set(), []
         for n, _ in enumerate(r.get("gorseller") or []):
             o = okunan.get(f"{r['id']}|{n}") or {}
             if o.get("metin"):
                 parcalar.append(o["metin"])
                 teller.update(o.get("teller") or [])
+                epostalar.update(o.get("epostalar") or [])
             else:
                 hata.append(o.get("hata") or "görsel okuma ortamı yok")
         r.pop("gorseller", None)
@@ -161,6 +162,7 @@ def gorselleri_oku(mesajlar):
             r["metin"] = "\n".join([r["metin"]] + parcalar).strip()
             r["gorsel_okundu"] = True
             r["gorsel_teller"] = sorted(teller)
+            r["gorsel_epostalar"] = sorted(epostalar)
         if hata:
             r["gorsel_hata"] = "; ".join(sorted(set(hata)))
     return mesajlar
@@ -267,6 +269,7 @@ def birlestir(mesajlar, islenen):
                                           yazili_metin="\n".join(r.get("yazili_metin", r["metin"]) for r in z),
                                           gorsel_okundu=any(r.get("gorsel_okundu") for r in z),
                                           gorsel_teller=sorted({t for r in z for t in r.get("gorsel_teller") or []}),
+                                          gorsel_epostalar=sorted({e for r in z for e in r.get("gorsel_epostalar") or []}),
                                           gorsel_hata="; ".join(r["gorsel_hata"] for r in z if r.get("gorsel_hata")),
                                           ek_idler=[r["id"] for r in z if r["id"] != ana["id"]])
                 atilan.update(degisen[ana["id"]]["ek_idler"])
@@ -290,12 +293,16 @@ def gorsel_karari(r, s):
             s = degerlendir(r["platform"], "iş ilanı\n" + r["metin"], katla=True)
     if r.get("gorsel_okundu"):
         if s["karar"] == "yayinla":
-            guvenli = set(r.get("gorsel_teller") or []) | set(suzgec.iletisim_bul(r.get("yazili_metin") or "")[0])
-            supheli = [t for t in (s.get("ilan") or {}).get("iletisim_tel") or [] if t not in guvenli]
+            yazili_tel, yazili_eposta = suzgec.iletisim_bul(r.get("yazili_metin") or "")
+            ilan = s.get("ilan") or {}
+            supheli = ([t for t in ilan.get("iletisim_tel") or [] if t not in set(r.get("gorsel_teller") or []) | set(yazili_tel)]
+                       + [e for e in ilan.get("iletisim_eposta") or []
+                          if e not in set(r.get("gorsel_epostalar") or []) | set(yazili_eposta)])
             if not supheli:
                 s["gerekce"] += "; ilan görselden okundu"
                 return s
-            gerekce = "görseldeki telefon iki okumada aynı çıkmadı (" + ", ".join(supheli) + "); ekip numarayı kontrol etmeli"
+            # numara/adres gerekçeye YAZILMAZ: gerekçe herkese açık depodaki durum dosyasına girer (okunan yazı bildirimde)
+            gerekce = "görseldeki telefon ya da e-posta iki okumada aynı çıkmadı; ekip iletişim bilgisini kontrol etmeli"
         elif s["karar"] == "reddet" and not s["gerekce"].startswith("ilan metni değil"):
             s["gerekce"] += " (görselden okundu)"
             return s
