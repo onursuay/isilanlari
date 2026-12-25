@@ -90,7 +90,11 @@ def yeni_mesajlar(jeton, baslangic):
     global KUTU_HATASI
     KUTU_HATASI = None
     sonuc = []
-    for platform, ek in (("messenger", {}), ("instagram", {"platform": "instagram"})):
+    gorulen = set()
+    # 25.12.2026: Messenger "İstekler" (folder=other) ve spam klasörleri de okunur (eskiden yalnız ana kutu).
+    # Instagram'da folder parametresi API'de yok sayılıyor (aynı liste döner), bu yüzden tek sorgu.
+    for platform, ek in (("messenger", {}), ("messenger", {"folder": "other"}), ("messenger", {"folder": "spam"}),
+                         ("instagram", {"platform": "instagram"})):
         p = {"fields": "id,updated_time", "limit": 50}
         p.update(ek)
         try:
@@ -109,8 +113,9 @@ def yeni_mesajlar(jeton, baslangic):
             KUTU_HATASI = f"{KUTU_HATASI + '; ' if KUTU_HATASI else ''}{platform} konuşmaları okunamadı"
             continue
         for k in kons.get("data", []):
-            if iso(k["updated_time"]) <= baslangic:
+            if iso(k["updated_time"]) <= baslangic or k["id"] in gorulen:
                 continue
+            gorulen.add(k["id"])
             # 50: koşular arası bir konuşmaya çok mesaj gelirse eskiler okunmadan kalmasın (önce 20'ydi)
             # 25.12.2026: Instagram ekleri yalnız "mime_type" istenince BOŞ döner (alan IG'de yok); görselli IG
             # mesajı bu yüzden "boş öğe" sayılıp sessizce atlanıyordu (28.11 izmir.sin vakası). image_data istenir.
