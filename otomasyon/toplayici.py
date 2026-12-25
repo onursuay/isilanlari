@@ -284,6 +284,11 @@ def gorsel_karari(r, s):
     - Dolandırıcılık, yasak kategori ve tarihi geçmiş ilan görselden okunsa da reddedilir.
     - Okunamadıysa (PDF, okuma ortamı yok, indirilemedi) eski yol: bekletilir, ekip elle girer."""
     ekler = ", ".join(sorted(set(r["ekler"])))
+    if r.get("gorsel_okundu") and r.get("gorsel_hata"):
+        # görsellerden biri okunamadı ya da bu turun sınırına takıldı: eksik okumayla yayınlanmaz, bir sonraki tur yeniden dener
+        s.update(karar="beklet", gerekce="mesajdaki görsellerin hepsi okunamadı (" + r["gorsel_hata"] + "); sonraki turda yeniden denenecek",
+                 ilan=None, ilanlar=None)
+        return s
     if r.get("gorsel_okundu"):
         # OCR büyük harfli afişte "İ" noktasını düşürür ("KASIYER"): görsel metni ı/i katlanarak değerlendirilir.
         s = degerlendir(r["platform"], r["metin"], katla=True)
