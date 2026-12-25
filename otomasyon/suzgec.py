@@ -138,9 +138,24 @@ def iletisim_bul(ham):
     return tel[:2], eposta[:2]
 
 
-def ucret_bul(d):
+class _Katli:
+    """re yerine geçer; kalıptaki ı → i (metin de katlanmış olarak gelir)."""
+    @staticmethod
+    def search(p, s, f=0):
+        return re.search(p.replace("ı", "i"), s, f)
+
+    @staticmethod
+    def finditer(p, s, f=0):
+        return re.finditer(p.replace("ı", "i"), s, f)
+
+    @staticmethod
+    def findall(p, s, f=0):
+        return re.findall(p.replace("ı", "i"), s, f)
+
+
+def ucret_bul(d, rx=re):
     """Yalnız 'maaş/ücret' yakınında TEK ve makul aylık tutar varsa yazar; aralık ya da birden çok tutar varsa boş."""
-    m = re.search(r"(maaş|maas|ücret(?!siz)|net|brüt)", d)  # "ücretsiz ilan" (reklam karşılaması) ücret değildir
+    m = rx.search(r"(maaş|maas|ücret(?!siz)|net|brüt)", d)  # "ücretsiz ilan" (reklam karşılaması) ücret değildir
     if not m:
         return ""
     pencere = d[m.end(): m.end() + 70]
@@ -150,30 +165,35 @@ def ucret_bul(d):
         ham = t.replace(" ", "")
         sayilar.add(int(re.sub(r"\D", "", ham)) * (1000 if ham.endswith("bin") else 1))
     sayilar = {n for n in sayilar if 15000 <= n <= 250000}
-    if len(sayilar) != 1 or re.search(r"\bila\b|arası|arasında|\d\s*[-–]\s*\d", pencere):
+    if len(sayilar) != 1 or rx.search(r"\bila\b|arası|arasında|\d\s*[-–]\s*\d", pencere):
         return ""
     n = sayilar.pop()
     return f"İşveren beyanı: {n:,}".replace(",", ".") + " TL"
 
 
-def degerlendir(metin):
-    """Serbest metni değerlendirir. Dönüş: dict(karar, gerekce, ilan, ayrimci_sayisi, parmak_izi)."""
+def degerlendir(metin, katla=False):
+    """Serbest metni değerlendirir. Dönüş: dict(karar, gerekce, ilan, ayrimci_sayisi, parmak_izi).
+    katla=True (25.12.2026, yalnız görselden okunan metin): OCR büyük harfli afişte "İ" noktasını düşürür
+    ("KASIYER"); ı/i ayrımı hem metinde hem kalıplarda yok sayılır. Yazılı mesajda kullanılmaz."""
     ham = temizle(metin)
     d = kucuk(ham)
+    rx = _Katli if katla else re
+    if katla:
+        d = d.replace("ı", "i")
     sonuc = {"karar": "reddet", "gerekce": "", "ilan": None, "ayrimci_sayisi": 0, "parmak_izi": parmak_izi(ham)}
-    if len(ham) < 40 or not ILAN_NIYETI.search(d):
+    if len(ham) < 40 or not rx.search(ILAN_NIYETI.pattern, d, re.I):
         sonuc["gerekce"] = "ilan metni değil (kısa ya da ilan ifadesi yok)"
         return sonuc
     for kalip, gerekce in RED:
-        if re.search(kalip, d):
+        if rx.search(kalip, d):
             sonuc["gerekce"] = gerekce
             return sonuc
-    sonuc["ayrimci_sayisi"] = len(AYRIMCI.findall(d))
+    sonuc["ayrimci_sayisi"] = len(rx.findall(AYRIMCI.pattern, d, re.I))
 
     # — pozisyon: birden fazla farklı pozisyon ya da hiç yok → beklet (tahmin yok) —
     bulunan, kapali = [], []
     for kalip, ad, kat in MEVKILER:
-        for m in re.finditer(kalip, d):
+        for m in rx.finditer(kalip, d):
             if any(m.start() < b and a < m.end() for a, b in kapali):
                 continue  # daha özgül kalıp aynı yeri zaten aldı
             kapali.append((m.start(), m.end()))
@@ -190,10 +210,10 @@ def degerlendir(metin):
     ek = r"(?:['’]?(?:n?d[ae]n?|t[ae]n?|n?daki|n?deki|[ae]|[ıiuü]|y[ıi]|n[ıi]n|[ıi]n|[uü]n|daki|deki|taki|teki))?"
     semt_hit, ilce_hit = [], []
     for sm, il in SEMTLER.items():
-        if re.search(r"(?<![a-zçğıöşü])" + kucuk(sm) + ek + r"(?![a-zçğıöşü])", d):
+        if rx.search(r"(?<![a-zçğıöşü])" + kucuk(sm) + ek + r"(?![a-zçğıöşü])", d):
             semt_hit.append(sm); ilce_hit.append(il)
     for il in ILCELER:
-        if re.search(r"(?<![a-zçğıöşü])" + kucuk(il) + ek + r"(?![a-zçğıöşü])", d):
+        if rx.search(r"(?<![a-zçğıöşü])" + kucuk(il) + ek + r"(?![a-zçğıöşü])", d):
             ilce_hit.append(il)
     farkli_ilce = sorted(set(ilce_hit))
     if len(farkli_ilce) > 1:
@@ -209,19 +229,19 @@ def degerlendir(metin):
 
     calisma = "Tam zamanlı"
     for kalip, ad in CALISMA:
-        if re.search(kalip, d):
+        if rx.search(kalip, d):
             calisma = ad
             break
     ilan = {
         "baslik": mevki, "ilce": ilce, "semt": semt or ilce, "calisma": calisma,
         "vardiya": "Vardiyalı" if "vardiya" in d else "",
         "kategori": kategori,
-        "sigorta": bool(re.search(r"\bsgk\b|\bssk\b|sigortalı|sigorta (yapılır|var|işveren)|bağkur", d)),
-        "yemek": bool(re.search(r"yemek", d)),
-        "servis": bool(re.search(r"servis", d)),
-        "tecrube": (False if re.search(r"tecrübe (şart )?değil|tecrübesiz|deneyim (şart )?değil|yetiştirilmek", d)
-                    else True if re.search(r"tecrübeli|deneyimli|tecrübe (şart|aranır|gerekli)", d) else None),
-        "ucret": ucret_bul(d),
+        "sigorta": bool(rx.search(r"\bsgk\b|\bssk\b|sigortalı|sigorta (yapılır|var|işveren)|bağkur", d)),
+        "yemek": bool(rx.search(r"yemek", d)),
+        "servis": bool(rx.search(r"servis", d)),
+        "tecrube": (False if rx.search(r"tecrübe (şart )?değil|tecrübesiz|deneyim (şart )?değil|yetiştirilmek", d)
+                    else True if rx.search(r"tecrübeli|deneyimli|tecrübe (şart|aranır|gerekli)", d) else None),
+        "ucret": ucret_bul(d, rx),
     }
     tel, eposta = iletisim_bul(ham)
     if tel:

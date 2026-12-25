@@ -37,7 +37,7 @@ def _baslik(h):
 
 def _govde(msg):
     """Düz metin; yoksa HTML'den etiketleri ayıklanmış metin. Ekler ayrı listelenir."""
-    duz, html, ekler = [], [], []
+    duz, html, ekler, gorseller = [], [], [], []
     for p in msg.walk():
         if p.is_multipart():
             continue
@@ -46,6 +46,13 @@ def _govde(msg):
         yer = (p.get("Content-Disposition") or "").lower()
         if dosya or "attachment" in yer or tur.startswith(("image/", "application/")):
             ekler.append(tur)
+            if tur.startswith("image/") and len(gorseller) < 3:  # 25.12.2026: görsel ilan okunur (imza logosu değil)
+                try:
+                    b = p.get_payload(decode=True) or b""
+                    if 30_000 <= len(b) <= 10 * 1024 * 1024:
+                        gorseller.append(b)
+                except Exception:
+                    pass
             continue
         try:
             metin = p.get_payload(decode=True).decode(p.get_content_charset() or "utf-8", "replace")
@@ -68,7 +75,7 @@ def _govde(msg):
         if t == "--" or (t.startswith("On ") and t.endswith("wrote:")) or (" tarihinde " in t and t.endswith("yazdı:")):
             break
         satirlar.append(satir)
-    return "\n".join(satirlar).strip(), ekler
+    return "\n".join(satirlar).strip(), ekler, gorseller
 
 
 def yeni_epostalar(baslangic):
@@ -135,8 +142,8 @@ def _ileti_isle(M, i, baslangic, gorulen):
     if kid in gorulen:
         return None  # aynı ileti iki klasörde
     gorulen.add(kid)
-    govde, ekler = _govde(msg)
+    govde, ekler, gorseller = _govde(msg)
     konu = _baslik(str(msg.get("Subject") or ""))[:300]
     return {"id": kid, "platform": "eposta", "konusma": "eposta",
             "zaman": an.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000"),
-            "metin": (konu + "\n" + govde).strip(), "ekler": ekler}
+            "metin": (konu + "\n" + govde).strip(), "ekler": ekler, "gorseller": gorseller}

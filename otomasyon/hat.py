@@ -240,7 +240,8 @@ def bildir(durum, dusen):
         bas = f"{k['platform']} · {str(k.get('zaman', ''))[:10]}\nNeden: {gerekce}"
         bekleyen[k["id"]] = bas
         ek = [f"Gönderen: {k['gonderen']}"] if k.get("gonderen") else []
-        ek += [f"Mesaj: {k['metin'][:400]}"] if k.get("metin") else []
+        etiket = "Mesaj (görselden okunan yazı dahil)" if k.get("gorsel") else "Mesaj"
+        ek += [f"{etiket}: {k['metin'][:600]}"] if k.get("metin") else []
         tam[k["id"]] = "\n".join([bas] + ek)
     for kimlik, ozet in list(bekleyen.items()):
         try:

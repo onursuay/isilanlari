@@ -16,7 +16,7 @@ import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import eposta_kaynagi, grup_kaynagi, suzgec  # noqa: E402
+import eposta_kaynagi, gorsel_okuyucu, grup_kaynagi, suzgec  # noqa: E402
 
 EPOSTA_NIYET = re.compile(r"eleman|personel|aran[ıi]yor|al[ıi]nacak|alınacaktır|iş ilan|işe al|kadro|usta|çalışma arkadaş|garson|kasiyer|şoför|kurye")
 EPOSTA_HATASI = None  # e-posta kutusuna girilemezse dolar; hat tur sonunda bildirir
@@ -112,29 +112,100 @@ def yeni_mesajlar(jeton, baslangic):
             if iso(k["updated_time"]) <= baslangic:
                 continue
             # 50: koşular arası bir konuşmaya çok mesaj gelirse eskiler okunmadan kalmasın (önce 20'ydi)
-            m = al(f"{k['id']}/messages", {"fields": "id,message,created_time,from,attachments{mime_type}", "limit": 50}, jeton)
+            # 25.12.2026: Instagram ekleri yalnız "mime_type" istenince BOŞ döner (alan IG'de yok); görselli IG
+            # mesajı bu yüzden "boş öğe" sayılıp sessizce atlanıyordu (28.11 izmir.sin vakası). image_data istenir.
+            m = al(f"{k['id']}/messages", {"fields": "id,message,created_time,from,attachments{mime_type,image_data,name}",
+                                           "limit": 50}, jeton)
             for x in m.get("data", []):
                 gonderen = (x.get("from") or {}).get("id", "")
                 if gonderen in (SAYFA_ID, IG_ID):
                     continue  # kendi yanıtımız
                 if iso(x["created_time"]) <= baslangic:
                     continue
-                ekler = [a.get("mime_type", "") for a in (x.get("attachments") or {}).get("data", [])]
+                ekler, gorseller = [], []
+                for a in (x.get("attachments") or {}).get("data", []):
+                    url = (a.get("image_data") or {}).get("url")
+                    ekler.append(a.get("mime_type") or ("image/jpeg" if url else "dosya"))
+                    if url:
+                        gorseller.append(url)
                 if not x.get("message") and not ekler:
                     continue  # sticker/beğeni gibi boş öğe
-                # 26.11.2026: işverenler ilanı görsel olarak da gönderiyor; metinsiz mesaj eskiden sessizce
-                # atlanıyordu. Artık "beklet" kararı alır ve yayın denetçisi Telegram'a bildirir.
                 sonuc.append({"id": x["id"], "platform": platform, "konusma": k["id"],
                               "zaman": x["created_time"], "metin": x.get("message") or "", "ekler": ekler,
+                              "gorseller": gorseller,
                               "gonderen": x["from"].get("name") or x["from"].get("username") or ""})
     sonuc.sort(key=lambda r: r["zaman"])
     return sonuc
 
 
-def degerlendir(platform, metin):
+def gorselleri_oku(mesajlar):
+    """Görselli mesajların yazısını okur (25.12.2026) ve mesaj metnine ekler. Yazan metin 'yazili_metin'de kalır;
+    telefon güvenliği için iki okumada aynı çıkan numaralar 'gorsel_teller'e yazılır."""
+    isler = []
+    for r in mesajlar:
+        for n, g in enumerate(r.get("gorseller") or []):
+            isler.append((f"{r['id']}|{n}", g))
+    okunan = gorselleri_oku_isle(isler)
+    for r in mesajlar:
+        r["yazili_metin"] = r["metin"]
+        parcalar, teller, hata = [], set(), []
+        for n, _ in enumerate(r.get("gorseller") or []):
+            o = okunan.get(f"{r['id']}|{n}") or {}
+            if o.get("metin"):
+                parcalar.append(o["metin"])
+                teller.update(o.get("teller") or [])
+            else:
+                hata.append(o.get("hata") or "görsel okuma ortamı yok")
+        r.pop("gorseller", None)
+        if parcalar:
+            r["metin"] = "\n".join([r["metin"]] + parcalar).strip()
+            r["gorsel_okundu"] = True
+            r["gorsel_teller"] = sorted(teller)
+        if hata:
+            r["gorsel_hata"] = "; ".join(sorted(set(hata)))
+    return mesajlar
+
+
+def gorselleri_oku_isle(isler):
+    try:
+        return gorsel_okuyucu.toplu_oku(isler)
+    except Exception as e:  # noqa: BLE001 — okuma düşerse mesaj eski yoldan bekletilip bildirilir
+        print(f"  ! görsel okuma çalışmadı: {type(e).__name__}: {str(e)[:150]}")
+        return {}
+
+
+AYLAR = {"ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "mayis": 5, "haziran": 6,
+         "temmuz": 7, "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9, "ekim": 10, "kasım": 11, "kasim": 11,
+         "aralık": 12, "aralik": 12, "aralk": 12}
+TARIH = re.compile(r"(?<!\d)(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*(" + "|".join(AYLAR) + r")(?![a-zçğıöşü])")
+
+
+def tarihi_gecmis(metin, simdi=None):
+    """İlanda gün + ay yazıyor ve hepsi geçmişse tarihi döner (ör. '5-6 Aralık' etkinlik ilanı). 60 günden eski
+    görünen tarih gelecek yıl sayılır ('5 Ocak' Aralık'ta gelecek demektir). Tarih yoksa None."""
+    simdi = (simdi or datetime.now(TR)).date()
+    tarihler = []
+    for g1, g2, ay in TARIH.findall(suzgec.kucuk(metin)):
+        try:
+            t = datetime(simdi.year, AYLAR[ay], int(g2 or g1)).date()
+        except ValueError:
+            continue
+        if (simdi - t).days > 60:
+            t = t.replace(year=simdi.year + 1)
+        tarihler.append(t)
+    if tarihler and max(tarihler) < simdi:
+        return max(tarihler).strftime("%d.%m.%Y")
+    return None
+
+
+def degerlendir(platform, metin, katla=False):
     """Süzgeç + mesaj kutusu kuralı (17.12.2026): telefonu ya da e-postası yazılmamış ilana aday ulaşamaz;
     yayınlanmaz, bekletilip bildirilir. İşveren sonradan numarayı yazarsa parçalar birleşip yayınlanır."""
-    s = suzgec.degerlendir(metin)
+    s = suzgec.degerlendir(metin, katla=katla)
+    gecmis = tarihi_gecmis(metin) if s["karar"] != "reddet" else None
+    if gecmis:  # 25.12.2026: görsel ilanlarda sık görülen tarihli (etkinlik) ilan, tarihi geçince yayınlanmaz
+        s.update(karar="reddet", gerekce=f"ilandaki tarih geçmiş ({gecmis})", ilan=None, ilanlar=None)
+        return s
     ilan = s.get("ilan") or {}
     if (platform in ("messenger", "instagram") and s["karar"] == "yayinla"
             and not (ilan.get("iletisim_tel") or ilan.get("iletisim_eposta"))):
@@ -193,9 +264,52 @@ def birlestir(mesajlar, islenen):
                 ana = yeni[0]
                 degisen[ana["id"]] = dict(ana, metin=metin, zaman=z[-1]["zaman"],
                                           ekler=[e for r in z for e in r.get("ekler") or []],
+                                          yazili_metin="\n".join(r.get("yazili_metin", r["metin"]) for r in z),
+                                          gorsel_okundu=any(r.get("gorsel_okundu") for r in z),
+                                          gorsel_teller=sorted({t for r in z for t in r.get("gorsel_teller") or []}),
+                                          gorsel_hata="; ".join(r["gorsel_hata"] for r in z if r.get("gorsel_hata")),
                                           ek_idler=[r["id"] for r in z if r["id"] != ana["id"]])
                 atilan.update(degisen[ana["id"]]["ek_idler"])
     return [degisen.get(r["id"], r) for r in mesajlar if r["id"] not in atilan]
+
+
+def gorsel_karari(r, s):
+    """Görsel ya da dosya ekli mesajın kararı (25.12.2026).
+    - Yazısı okunup süzgeçten geçtiyse YAYINLANIR; ama ilandaki her telefon ya işverenin yazdığı metinde geçmeli ya da
+      görselin iki okumasında birebir aynı çıkmalı (yanlış numaralı ilan yayınlanmaz), değilse bekletilir.
+    - Okundu ama süzgeç tamamlayamadıysa bekletilir (OCR yanlış okumuş olabilir); gerekçe ve okunan yazı bildirime gider.
+    - Dolandırıcılık, yasak kategori ve tarihi geçmiş ilan görselden okunsa da reddedilir.
+    - Okunamadıysa (PDF, okuma ortamı yok, indirilemedi) eski yol: bekletilir, ekip elle girer."""
+    ekler = ", ".join(sorted(set(r["ekler"])))
+    if r.get("gorsel_okundu"):
+        # OCR büyük harfli afişte "İ" noktasını düşürür ("KASIYER"): görsel metni ı/i katlanarak değerlendirilir.
+        s = degerlendir(r["platform"], r["metin"], katla=True)
+        if s["karar"] == "reddet" and s["gerekce"].startswith("ilan metni değil"):
+            # afişte "aranıyor" tek kelimesi bozuk okunabilir; niyet kapısı görselde aranmaz. Pozisyon, ilçe,
+            # telefon, dolandırıcılık ve tarih denetimleri aynen işler.
+            s = degerlendir(r["platform"], "iş ilanı\n" + r["metin"], katla=True)
+    if r.get("gorsel_okundu"):
+        if s["karar"] == "yayinla":
+            guvenli = set(r.get("gorsel_teller") or []) | set(suzgec.iletisim_bul(r.get("yazili_metin") or "")[0])
+            supheli = [t for t in (s.get("ilan") or {}).get("iletisim_tel") or [] if t not in guvenli]
+            if not supheli:
+                s["gerekce"] += "; ilan görselden okundu"
+                return s
+            gerekce = "görseldeki telefon iki okumada aynı çıkmadı (" + ", ".join(supheli) + "); ekip numarayı kontrol etmeli"
+        elif s["karar"] == "reddet" and not s["gerekce"].startswith("ilan metni değil"):
+            s["gerekce"] += " (görselden okundu)"
+            return s
+        else:
+            gerekce = "görseldeki yazı okundu ama ilan tamamlanamadı: " + s["gerekce"] + "; ekip kontrol etmeli"
+    elif s["karar"] == "yayinla":
+        return s  # metin kendi başına ilan; ek yalnız süs (ör. logo)
+    else:
+        neden = f" ({r['gorsel_hata']})" if r.get("gorsel_hata") else ""
+        gerekce = f"ilan görsel veya dosya olarak gönderilmiş ({ekler}), yazısı otomatik okunamadı{neden}; ekip ilanı elle girmeli"
+    s.update(karar="beklet", gerekce=gerekce, ilan=None, ilanlar=None)
+    if not (r.get("yazili_metin", r["metin"]) or "").strip() and not r.get("gorsel_okundu"):
+        s["parmak_izi"] = suzgec.parmak_izi(r["id"])  # boş metnin izi herkes için aynı olurdu
+    return s
 
 
 def calistir(kuru=False, geriye_gun=None):
@@ -243,6 +357,11 @@ def calistir(kuru=False, geriye_gun=None):
         except Exception as e:  # noqa: BLE001 — öteki kaynaklar yine işlenir
             GRUP_HATASI = f"Facebook grubu sekmesi okunamadı: {type(e).__name__}: {str(e)[:150]}"
             print(f"  ! {GRUP_HATASI}")
+    # görselli ilan (25.12.2026): yazısı okunur; kesin kararı verilmiş eski mesajın görseli yeniden okunmaz
+    def _okunacak(r):
+        o = durum["islenen"].get(r["id"])
+        return not o or o.get("karar") == "beklet" or str(o.get("gerekce", "")).startswith("ilan metni değil")
+    gorselleri_oku([r for r in mesajlar if r.get("gorseller") and _okunacak(r)])
     gorulen_izler = {v.get("iz") for v in durum["islenen"].values()
                      if v.get("iz") and v.get("karar") == "yayinla" and v.get("zaman")
                      and (simdi - iso(v["zaman"])).days < MUKERRER_GUN}
@@ -261,13 +380,8 @@ def calistir(kuru=False, geriye_gun=None):
         if r["platform"] == "eposta" and not EPOSTA_NIYET.search(re.sub(r"ankara iş ilan\w*", " ", suzgec.kucuk(r["metin"]))):
             # kutuya düşen SEO/dolandırıcılık iletileri (İngilizce, ekli) her turda boş uyarı üretmesin
             s.update(karar="reddet", gerekce="e-posta iş ilanı ifadesi taşımıyor", ilan=None, ilanlar=None)
-        elif r.get("ekler") and s["karar"] != "yayinla" and not r.get("on_karar"):
-            # ilan metin yerine görselde/dosyada olabilir: reddetmek ya da yanlış gerekçeyle bekletmek ilanı kaçırır
-            s["karar"] = "beklet"
-            s["gerekce"] = "ilan görsel veya dosya olarak gönderilmiş (" + ", ".join(sorted(set(r["ekler"]))) + "); ekip ilanı elle girmeli"
-            s["ilan"], s["ilanlar"] = None, None
-            if not r["metin"].strip():
-                s["parmak_izi"] = suzgec.parmak_izi(r["id"])  # boş metnin izi herkes için aynı olurdu
+        elif r.get("ekler") and not r.get("on_karar"):
+            s = gorsel_karari(r, s)
         iz = s["parmak_izi"]
         if iz in gorulen_izler and s["karar"] == "yayinla":
             s["karar"], s["gerekce"] = "reddet", "aynı ilan daha önce işlendi (mükerrer)"
@@ -279,7 +393,7 @@ def calistir(kuru=False, geriye_gun=None):
             kid = r["id"] if n == 1 else f"{r['id']}#{n}"
             kayit = {"id": kid, "platform": r["platform"], "konusma": r["konusma"], "zaman": r["zaman"], "satir": r.get("satir"),
                      "karar": s["karar"], "gerekce": s["gerekce"], "iz": iz if n == 1 else f"{iz}#{n}", "ilan": ilan,
-                     "metin": r.get("metin", ""), "gonderen": r.get("gonderen", "")}
+                     "metin": r.get("metin", ""), "gonderen": r.get("gonderen", ""), "gorsel": bool(r.get("gorsel_okundu"))}
             kararlar.append(kayit)
             if not kuru:
                 # depoya yalnız kimlik + karar + gerekçe + parmak izi yazılır
