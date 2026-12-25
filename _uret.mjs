@@ -219,6 +219,9 @@ const alt = (k='') => `<footer class="alt">
         <ul>
           <li><a href="${k}ek-is-ilanlari.html">Ek İş İlanları</a></li>
           <li><a href="${k}evde-paketleme-isi.html">Evde Paketleme İşi</a></li>
+          <li><a href="${k}yazi/ankara-part-time-is-ilanlari-rehberi.html">Part Time İş Rehberi</a></li>
+          <li><a href="${k}yazi/sahte-is-ilani-nasil-anlasilir.html">Sahte İş İlanı Uyarıları</a></li>
+          <li><a href="${k}yazi/ek-is-fikirleri.html">Ek İş Fikirleri</a></li>
         </ul>
       </div>
       <div>
