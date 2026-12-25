@@ -14,6 +14,7 @@
   "A-1494": "2026-12-22T14:25:31+03:00",
   "A-1495": "2026-12-23T10:10:53+03:00",
   "A-1496": "2026-12-24T10:01:20+03:00",
+  "A-1497": "2026-12-25T10:01:45+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -629,6 +630,16 @@
    "mesaj": "elle-A-1496",
    "site": "https://ankaraisilani.com/ilan/hemsire-a-1496",
    "zaman": "2026-12-24T10:01:19+03:00"
+  },
+  "A-1497": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1637514481756346&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4059768123649266802",
+   "instagram": "https://www.instagram.com/p/DhXMYbVDMrl/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7542122349416939520/",
+   "mesaj": "elle-A-1497",
+   "site": "https://ankaraisilani.com/ilan/garson-a-1497",
+   "zaman": "2026-12-25T10:01:44+03:00"
   }
  }
 }
