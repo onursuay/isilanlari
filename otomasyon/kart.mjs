@@ -60,7 +60,7 @@ const IK_FORM = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-wi
 // 25.12.2026 Owner kararı (22.12'yi değiştirir): pozisyona uygun fotoğraf; eşleşme ya da dosya yoksa STANDART figür (personel.jpg).
 // Eşleşme yalnız ilan başlığından yapılır (kategoriye güvenilmez: "yeme-icme" içinde garson da aşçı da var); sıra önemlidir.
 const POZISYON_FOTO = [
-  [/aşçı|mutfak|bulaşık/i, 'asci'], [/barista/i, 'barista'], [/baklava|kadayıf|tatlı|pasta/i, 'tatli-usta'],
+  [/bulaşık/i, 'bulasikci'], [/aşçı|mutfak|kebap|döner|pide|lahmacun|pizza|izgara/i, 'asci'], [/barista/i, 'barista'], [/baklava|kadayıf|tatlı|pasta/i, 'tatli-usta'],
   [/garson|salon|komi|runner/i, 'yeme-icme'], [/kasiyer/i, 'kasiyer'],
   [/host|hostes|ön büro|resepsiyon/i, 'hizmet'],
   [/kuruyemiş|tezgâh|tezgah|satış|mağaza|market|reyon/i, 'satis'], [/temizlik|kat görevlisi/i, 'temizlik'],
