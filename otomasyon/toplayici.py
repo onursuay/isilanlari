@@ -137,7 +137,7 @@ def yeni_mesajlar(jeton, baslangic):
                     continue  # sticker/beğeni gibi boş öğe
                 sonuc.append({"id": x["id"], "platform": platform, "konusma": k["id"],
                               "zaman": x["created_time"], "metin": x.get("message") or "", "ekler": ekler,
-                              "gorseller": gorseller,
+                              "gorseller": gorseller, "klasor": ek.get("folder", "inbox"),
                               "gonderen": x["from"].get("name") or x["from"].get("username") or ""})
     sonuc.sort(key=lambda r: r["zaman"])
     return sonuc
@@ -399,6 +399,9 @@ def calistir(kuru=False, geriye_gun=None):
             s.update(karar="reddet", gerekce="e-posta iş ilanı ifadesi taşımıyor", ilan=None, ilanlar=None)
         elif r.get("ekler") and not r.get("on_karar"):
             s = gorsel_karari(r, s)
+        if r.get("klasor") == "spam" and s["karar"] == "yayinla":
+            # spam klasörü (25.12.2026): Meta'nın spam saydığı gönderenin ilanı otomatik yayınlanmaz, ekip onaylar (hat.py elle)
+            s.update(karar="beklet", gerekce="mesaj Meta spam klasöründen geldi; ekip kontrol etmeli", ilan=None, ilanlar=None)
         iz = s["parmak_izi"]
         if iz in gorulen_izler and s["karar"] == "yayinla":
             s["karar"], s["gerekce"] = "reddet", "aynı ilan daha önce işlendi (mükerrer)"
