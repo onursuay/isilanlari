@@ -11,7 +11,7 @@ gönderilmişse "beklet" olur ve yayın denetçisi bildirir.
 Ortam: ILAN_IMAP_SUNUCU, ILAN_IMAP_ADRES, ILAN_IMAP_PAROLA (yoksa kaynak atlanır ve günlüğe yazılır).
 Gizlilik: depo herkese açık; durum dosyasına yalnız ileti kimliğinin özeti yazılır, adres ya da metin yazılmaz.
 """
-import email, hashlib, imaplib, os, re
+import email, hashlib, imaplib, os, re, ssl
 from datetime import timezone
 from email.header import decode_header, make_header
 from email.utils import parsedate_to_datetime
@@ -93,7 +93,7 @@ def yeni_epostalar(baslangic):
     sonuc, gorulen = [], set()
     tarih = baslangic.astimezone(timezone.utc).strftime("%d-%b-%Y")
     try:
-        M = imaplib.IMAP4_SSL(os.environ["ILAN_IMAP_SUNUCU"], 993, timeout=60)
+        M = imaplib.IMAP4_SSL(os.environ["ILAN_IMAP_SUNUCU"], 993, ssl_context=ssl.create_default_context(), timeout=60)
         M.login(os.environ["ILAN_IMAP_ADRES"], os.environ["ILAN_IMAP_PAROLA"])
     except Exception as e:
         raise RuntimeError(f"e-posta kutusuna girilemedi: {type(e).__name__}") from None
