@@ -107,27 +107,6 @@
       "gun": "2027-01-01",
       "saat": "10:00",
       "ilan": {
-        "baslik": "Paramedik",
-        "ilce": "Kahramankazan",
-        "semt": "Kahramankazan",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "hizmet",
-        "sigorta": false,
-        "yemek": false,
-        "servis": false,
-        "tecrube": null,
-        "ucret": "",
-        "iletisim_tel": [
-          "0552 236 52 78"
-        ],
-        "aciklama": "Kahramankazan bölgesindeki bir ambulans hizmetinde görev alacak paramedik aranıyor. Aynı işveren için paramedik, acil tıp teknisyeni ve ambulans sürücüsü ilanları ayrı ayrı yayınlanıyor."
-      }
-    },
-    {
-      "gun": "2027-01-02",
-      "saat": "10:00",
-      "ilan": {
         "baslik": "Tatil paketi tanıtım danışmanı",
         "ilce": "Beypazarı",
         "semt": "Beypazarı",
@@ -146,7 +125,7 @@
       }
     },
     {
-      "gun": "2027-01-03",
+      "gun": "2027-01-02",
       "saat": "10:00",
       "ilan": {
         "baslik": "Yemek ve temizlik görevlisi",
@@ -168,28 +147,7 @@
       }
     },
     {
-      "gun": "2027-01-04",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Ambulans sürücüsü",
-        "ilce": "Kahramankazan",
-        "semt": "Kahramankazan",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "lojistik",
-        "sigorta": false,
-        "yemek": false,
-        "servis": false,
-        "tecrube": null,
-        "ucret": "",
-        "iletisim_tel": [
-          "0552 236 52 78"
-        ],
-        "aciklama": "Kahramankazan bölgesindeki bir ambulans hizmetinde görev alacak ambulans sürücüsü aranıyor. Aynı işveren için paramedik, acil tıp teknisyeni ve ambulans sürücüsü ilanları ayrı ayrı yayınlanıyor."
-      }
-    },
-    {
-      "gun": "2027-01-05",
+      "gun": "2027-01-03",
       "saat": "10:00",
       "ilan": {
         "baslik": "Çay ve temizlik görevlisi",
@@ -210,7 +168,7 @@
       }
     },
     {
-      "gun": "2027-01-06",
+      "gun": "2027-01-04",
       "saat": "10:00",
       "ilan": {
         "baslik": "Paketleme personeli",
@@ -228,27 +186,6 @@
           "0530 684 76 38"
         ],
         "aciklama": "Kahramankazan bölgesindeki bir ambalaj ve paketleme firmasında görev alacak paketleme personeli aranıyor. Çalışma saatleri 07.30 - 17.30, cumartesi ve pazar tatil. İşveren; Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe güzergâhlarında servis imkânı sunduğunu belirtiyor. Sorumluluk sahibi, ekip çalışmasına uyumlu ve uzun süreli çalışmayı düşünen adaylar tercih ediliyor. Tecrübeli ve tecrübesiz adaylar değerlendiriliyor."
-      }
-    },
-    {
-      "gun": "2027-01-07",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Acil tıp teknisyeni",
-        "ilce": "Kahramankazan",
-        "semt": "Kahramankazan",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "hizmet",
-        "sigorta": false,
-        "yemek": false,
-        "servis": false,
-        "tecrube": null,
-        "ucret": "",
-        "iletisim_tel": [
-          "0552 236 52 78"
-        ],
-        "aciklama": "Kahramankazan bölgesindeki bir ambulans hizmetinde görev alacak acil tıp teknisyeni (ATT) aranıyor. Aynı işveren için paramedik, acil tıp teknisyeni ve ambulans sürücüsü ilanları ayrı ayrı yayınlanıyor."
       }
     }
   ]
