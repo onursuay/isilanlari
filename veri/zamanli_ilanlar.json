@@ -1,26 +1,6 @@
 {
   "ilanlar": [
     {
-      "gun": "2026-12-26",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Barista",
-        "ilce": "Çankaya",
-        "semt": "Balgat",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "yeme-icme",
-        "sigorta": true,
-        "yemek": true,
-        "servis": true,
-        "tecrube": null,
-        "ucret": "",
-        "iletisim_tel": [
-          "0506 263 49 12"
-        ]
-      }
-    },
-    {
       "gun": "2026-12-27",
       "saat": "10:00",
       "ilan": {
