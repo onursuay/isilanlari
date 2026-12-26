@@ -413,7 +413,8 @@ def calistir(kuru=False, geriye_gun=None):
             kid = r["id"] if n == 1 else f"{r['id']}#{n}"
             kayit = {"id": kid, "platform": r["platform"], "konusma": r["konusma"], "zaman": r["zaman"], "satir": r.get("satir"),
                      "karar": s["karar"], "gerekce": s["gerekce"], "iz": iz if n == 1 else f"{iz}#{n}", "ilan": ilan,
-                     "metin": r.get("metin", ""), "gonderen": r.get("gonderen", ""), "gorsel": bool(r.get("gorsel_okundu"))}
+                     "metin": r.get("metin", ""), "gonderen": r.get("gonderen", ""), "gorsel": bool(r.get("gorsel_okundu")),
+                     "duyuru_cevabi": bool(r.get("duyuru_cevabi"))}
             kararlar.append(kayit)
             if not kuru:
                 # depoya yalnız kimlik + karar + gerekçe + parmak izi yazılır

@@ -22,6 +22,11 @@ AZAMI_ILETI = 15 * 1024 * 1024  # bayt; daha büyük ileti indirilmeden atlanır
 KENDI_ALAN = "ankaraisilani.com"
 # yalnız adresin kullanıcı kısmına bakılır: işverenler Gmail/Hotmail/Outlook kullanır, alan adıyla süzülmez
 OTOMATIK = re.compile(r"^(no-?reply|do-?not-?reply|mailer-daemon|postmaster|bounces?|dmarc\w*|notifications?)([+._-].*)?$", re.I)
+# 26.12.2026 e-posta duyurusu: kutu ısındırma havuzunda ve firmalara ücretsiz ilan duyurusu buradan çıkıyor.
+# Isındırma yazışmaları (konusu gizli etiketle biter, etiket yalnız sunucu ortamında) hiç okunmaz.
+# Duyuruya gelen cevap (Message-ID alan adı aşağıda) işaretlenir: ilan taşıyorsa yayınlanır, taşımıyorsa bildirim üretmez.
+ATLA_ETIKET = os.environ.get("ILAN_ATLA_ETIKET", "").strip()
+DUYURU_KIMLIK = "@duyuru.ankaraisilani.com"
 
 
 def yapilandirildi():
@@ -142,8 +147,12 @@ def _ileti_isle(M, i, baslangic, gorulen):
     if kid in gorulen:
         return None  # aynı ileti iki klasörde
     gorulen.add(kid)
-    govde, ekler, gorseller = _govde(msg)
     konu = _baslik(str(msg.get("Subject") or ""))[:300]
+    if ATLA_ETIKET and f"({ATLA_ETIKET})" in konu:
+        return None  # ısındırma yazışması
+    govde, ekler, gorseller = _govde(msg)
+    bag = (str(msg.get("In-Reply-To") or "") + " " + str(msg.get("References") or ""))[:5000].lower()
     return {"id": kid, "platform": "eposta", "konusma": "eposta",
             "zaman": an.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000"),
-            "metin": (konu + "\n" + govde).strip(), "ekler": ekler, "gorseller": gorseller}
+            "metin": (konu + "\n" + govde).strip(), "ekler": ekler, "gorseller": gorseller,
+            "duyuru_cevabi": DUYURU_KIMLIK in bag}

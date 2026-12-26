@@ -237,6 +237,8 @@ def bildir(durum, dusen):
     for k, gerekce in dusen:
         if k["platform"] == "eposta" and gerekce == "e-posta iş ilanı ifadesi taşımıyor":
             continue  # kutuya düşen İngilizce reklam iletileri
+        if k.get("duyuru_cevabi") and k.get("karar") == "reddet":
+            continue  # e-posta duyurusuna gelen ilansız cevap (teşekkür, otomatik yanıt): duyuru tarafında izlenir
         bas = f"{k['platform']} · {str(k.get('zaman', ''))[:10]}\nNeden: {gerekce}"
         bekleyen[k["id"]] = bas
         ek = [f"Gönderen: {k['gonderen']}"] if k.get("gonderen") else []
