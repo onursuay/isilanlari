@@ -39,6 +39,217 @@
           "0555 396 11 28"
         ]
       }
+    },
+    {
+      "gun": "2026-12-29",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Klima montaj teknisyeni",
+        "ilce": "Etimesgut",
+        "semt": "Yeşilova",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "teknik",
+        "sigorta": false,
+        "yemek": true,
+        "servis": true,
+        "tecrube": null,
+        "ucret": "İşveren beyanı: En az 38.000 TL",
+        "iletisim_tel": [
+          "0507 490 31 28"
+        ],
+        "aciklama": "Etimesgut (Yeşilova) bölgesindeki bir işletmede görev alacak klima montaj teknisyeni aranıyor. İşveren; yemek, yol ve prim imkânı sunduğunu, en az 38.000 TL maaş verileceğini ve tutarın tecrübeye göre değişeceğini belirtiyor. Eryaman, Sincan ve Yenikent'te oturanlar için servis bulunuyor."
+      }
+    },
+    {
+      "gun": "2026-12-30",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Aşçı",
+        "ilce": "Kahramankazan",
+        "semt": "Saray",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "yeme-icme",
+        "sigorta": true,
+        "yemek": false,
+        "servis": true,
+        "tecrube": true,
+        "ucret": "İşveren beyanı: 50.000 TL",
+        "iletisim_tel": [
+          "0535 799 38 06"
+        ],
+        "aciklama": "Kahramankazan (Saray) bölgesindeki bir işletmede görev alacak aşçı aranıyor. Görev; yemek hazırlığı, yemek ve çay servisini kapsıyor. İşveren; sigorta ve servis imkânı sunduğunu, servisin Batıkent veya İstanbul Yolu metrosu üzerinden sağlanacağını belirtiyor. Ev yemekleri konusunda tecrübeli adaylar tercih ediliyor."
+      }
+    },
+    {
+      "gun": "2026-12-31",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Ev yardımcısı",
+        "ilce": "Çankaya",
+        "semt": "Beytepe",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "temizlik",
+        "sigorta": false,
+        "yemek": false,
+        "servis": false,
+        "tecrube": true,
+        "ucret": "İşveren beyanı: 40.000 TL",
+        "iletisim_tel": [
+          "0544 547 79 05"
+        ],
+        "aciklama": "Çankaya (Beytepe) bölgesindeki bir evde görev alacak ev yardımcısı aranıyor. Görev; temizlik, ütü ve çeşitli yemek yapımını kapsıyor. Çalışma saatleri 08.30 - 17.30, haftada 5 gün. Hijyenik, titiz, hızlı ve pratik, güler yüzlü adaylar tercih ediliyor. Başvurular yalnızca WhatsApp üzerinden alınıyor."
+      }
+    },
+    {
+      "gun": "2027-01-01",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Paramedik",
+        "ilce": "Kahramankazan",
+        "semt": "Kahramankazan",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "hizmet",
+        "sigorta": false,
+        "yemek": false,
+        "servis": false,
+        "tecrube": null,
+        "ucret": "",
+        "iletisim_tel": [
+          "0552 236 52 78"
+        ],
+        "aciklama": "Kahramankazan bölgesindeki bir ambulans hizmetinde görev alacak paramedik aranıyor. Aynı işveren için paramedik, acil tıp teknisyeni ve ambulans sürücüsü ilanları ayrı ayrı yayınlanıyor."
+      }
+    },
+    {
+      "gun": "2027-01-02",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Tatil paketi tanıtım danışmanı",
+        "ilce": "Beypazarı",
+        "semt": "Beypazarı",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "hizmet",
+        "sigorta": false,
+        "yemek": false,
+        "servis": false,
+        "tecrube": false,
+        "ucret": "",
+        "iletisim_tel": [
+          "0552 499 73 07"
+        ],
+        "aciklama": "Beypazarı bölgesindeki bir otelde görev alacak tatil paketi tanıtım danışmanı aranıyor. Görev, konaklayan ailelere rehberlik etmek ve tatil paketlerini tanıtmaktır; çalışma prim sistemiyle yürütülüyor. İşveren; konaklamalı çalışma imkânı ile ücretsiz havuz, termal havuz ve spor salonu kullanımı sunduğunu belirtiyor. Tecrübe şartı yok."
+      }
+    },
+    {
+      "gun": "2027-01-03",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Yemek ve temizlik görevlisi",
+        "ilce": "Çankaya",
+        "semt": "Çayyolu",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "temizlik",
+        "sigorta": true,
+        "yemek": false,
+        "servis": false,
+        "tecrube": true,
+        "ucret": "İşveren beyanı: 40.000 TL",
+        "iletisim_tel": [
+          "0533 021 42 21",
+          "0312 241 32 41"
+        ],
+        "aciklama": "Çankaya (Çayyolu) bölgesindeki bir ofiste görev alacak yemek ve temizlik görevlisi aranıyor. Görev, ofisin yemek ve genel temizlik işlerini kapsıyor. İşveren; sigorta ve yol desteği sunduğunu belirtiyor. Benzer pozisyonlarda tecrübeli, protokol ve makam hizmetlerini bilen adaylar tercih ediliyor."
+      }
+    },
+    {
+      "gun": "2027-01-04",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Ambulans sürücüsü",
+        "ilce": "Kahramankazan",
+        "semt": "Kahramankazan",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "lojistik",
+        "sigorta": false,
+        "yemek": false,
+        "servis": false,
+        "tecrube": null,
+        "ucret": "",
+        "iletisim_tel": [
+          "0552 236 52 78"
+        ],
+        "aciklama": "Kahramankazan bölgesindeki bir ambulans hizmetinde görev alacak ambulans sürücüsü aranıyor. Aynı işveren için paramedik, acil tıp teknisyeni ve ambulans sürücüsü ilanları ayrı ayrı yayınlanıyor."
+      }
+    },
+    {
+      "gun": "2027-01-05",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Çay ve temizlik görevlisi",
+        "ilce": "Çankaya",
+        "semt": "Mutlukent",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "temizlik",
+        "sigorta": true,
+        "yemek": false,
+        "servis": false,
+        "tecrube": null,
+        "ucret": "",
+        "iletisim_tel": [
+          "0533 164 05 37"
+        ],
+        "aciklama": "Çankaya (Mutlukent) bölgesindeki bir ofiste görev alacak çay ve temizlik görevlisi aranıyor. Görev; çay ve kahve servisi ile iki katlı ofisin temizliğini kapsıyor. Çalışma saatleri 08.00 - 17.30, cumartesi tam gün, pazar tatil. İşveren; sigorta ve yol desteği sunduğunu belirtiyor. İşyeri, Beytepe Metro İstasyonu'na 5 dakikalık mesafede."
+      }
+    },
+    {
+      "gun": "2027-01-06",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Paketleme personeli",
+        "ilce": "Kahramankazan",
+        "semt": "Kahramankazan",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "uretim",
+        "sigorta": false,
+        "yemek": false,
+        "servis": true,
+        "tecrube": false,
+        "ucret": "",
+        "iletisim_tel": [
+          "0530 684 76 38"
+        ],
+        "aciklama": "Kahramankazan bölgesindeki bir ambalaj ve paketleme firmasında görev alacak paketleme personeli aranıyor. Çalışma saatleri 07.30 - 17.30, cumartesi ve pazar tatil. İşveren; Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe güzergâhlarında servis imkânı sunduğunu belirtiyor. Sorumluluk sahibi, ekip çalışmasına uyumlu ve uzun süreli çalışmayı düşünen adaylar tercih ediliyor. Tecrübeli ve tecrübesiz adaylar değerlendiriliyor."
+      }
+    },
+    {
+      "gun": "2027-01-07",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Acil tıp teknisyeni",
+        "ilce": "Kahramankazan",
+        "semt": "Kahramankazan",
+        "calisma": "Tam zamanlı",
+        "vardiya": "",
+        "kategori": "hizmet",
+        "sigorta": false,
+        "yemek": false,
+        "servis": false,
+        "tecrube": null,
+        "ucret": "",
+        "iletisim_tel": [
+          "0552 236 52 78"
+        ],
+        "aciklama": "Kahramankazan bölgesindeki bir ambulans hizmetinde görev alacak acil tıp teknisyeni (ATT) aranıyor. Aynı işveren için paramedik, acil tıp teknisyeni ve ambulans sürücüsü ilanları ayrı ayrı yayınlanıyor."
+      }
     }
   ]
 }

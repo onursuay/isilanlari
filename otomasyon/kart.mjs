@@ -60,6 +60,7 @@ const IK_FORM = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-wi
 // 25.12.2026 Owner kararı (22.12'yi değiştirir): pozisyona uygun fotoğraf; eşleşme ya da dosya yoksa STANDART figür (personel.jpg).
 // Eşleşme yalnız ilan başlığından yapılır (kategoriye güvenilmez: "yeme-icme" içinde garson da aşçı da var); sıra önemlidir.
 const POZISYON_FOTO = [
+  [/acil tıp|paramedik|ambulans/i, 'personel'],  // 26.12.2026: 'teknisyen' kalıbı ATT ilanına tesisatçı fotoğrafı veriyordu; sağlık pozisyonu için uygun kütüphane fotoğrafı yok, ortak figür
   [/bulaşık/i, 'bulasikci'], [/aşçı|mutfak|kebap|döner|pide|lahmacun|pizza|izgara/i, 'asci'], [/barista/i, 'barista'], [/baklava|kadayıf|tatlı|pasta/i, 'tatli-usta'],
   [/garson|salon|komi|runner/i, 'yeme-icme'], [/kasiyer/i, 'kasiyer'],
   [/host|hostes|ön büro|resepsiyon/i, 'hizmet'],
