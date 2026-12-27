@@ -1,6 +1,26 @@
 {
-  "guncelleme": "2026-12-26",
+  "guncelleme": "2026-12-27",
   "ilanlar": [
+    {
+      "baslik": "Üretim işçisi",
+      "ilce": "Kahramankazan",
+      "semt": "Kahramankazan",
+      "calisma": "Tam zamanlı",
+      "vardiya": "Vardiyalı",
+      "kategori": "uretim",
+      "sigorta": true,
+      "yemek": true,
+      "servis": true,
+      "tecrube": null,
+      "ucret": "İşveren beyanı: 30.000 TL",
+      "iletisim_tel": [
+        "0535 015 01 01"
+      ],
+      "kod": "A-1499",
+      "aciklama": "Kahramankazan bölgesindeki bir işletmede görev alacak üretim işçisi aranıyor. İşveren; sigorta, yemek ve servis imkânı sunduğunu belirtiyor.",
+      "kaynak": "elle",
+      "tarih": "2026-12-27"
+    },
     {
       "baslik": "Barista",
       "ilce": "Çankaya",
