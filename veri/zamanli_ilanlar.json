@@ -1,26 +1,6 @@
 {
   "ilanlar": [
     {
-      "gun": "2026-12-27",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Üretim işçisi",
-        "ilce": "Kahramankazan",
-        "semt": "Kahramankazan",
-        "calisma": "Tam zamanlı",
-        "vardiya": "Vardiyalı",
-        "kategori": "uretim",
-        "sigorta": true,
-        "yemek": true,
-        "servis": true,
-        "tecrube": null,
-        "ucret": "İşveren beyanı: 30.000 TL",
-        "iletisim_tel": [
-          "0535 015 01 01"
-        ]
-      }
-    },
-    {
       "gun": "2026-12-28",
       "saat": "10:00",
       "ilan": {
