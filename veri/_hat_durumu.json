@@ -595,6 +595,13 @@
    "konusma": "t_1393945759383666",
    "zaman": "2026-12-20T17:42:35+0000"
   },
+  "m_oKXHgdbQVnA9y1Kz4mERTndhzFwKcbnec8VkSIGL7FFHhDtrnR3Am3HKyzG16lE54qk2exS9ySJDCDJ439tV4A": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "ace9df5db26829b3",
+   "karar": "reddet",
+   "konusma": "t_1229498073058521",
+   "zaman": "2026-12-28T08:10:06+0000"
+  },
   "m_pDejIUGt9dOmJEyQSTWr6LCjXASn0MIusUpulfrtyGdrekX48NFAXtunnl4mi7oowgjUNkxFpGqvCD9OoUPcwQ": {
    "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
    "iz": "8af22540a3ae8c4a",
@@ -608,6 +615,13 @@
    "karar": "yayinla",
    "konusma": "t_1671014034686247",
    "zaman": "2026-11-19T06:39:27+0000"
+  },
+  "m_tmMDfiMlnFKLJhWkTlLKX3dhzFwKcbnec8VkSIGL7FFbF_d6XCJti5PAoIjS49nQoo58jWYivuMkMmIMW4c5OQ": {
+   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
+   "iz": "b1ff2ddebf976e89",
+   "karar": "reddet",
+   "konusma": "t_1229498073058521",
+   "zaman": "2026-12-28T08:10:07+0000"
   }
  },
  "li_bekleyen": [],
