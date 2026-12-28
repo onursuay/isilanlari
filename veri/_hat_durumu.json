@@ -18,6 +18,7 @@
   "A-1498": "2026-12-26T10:01:25+03:00",
   "A-1499": "2026-12-27T10:01:43+03:00",
   "A-1500": "2026-12-28T10:01:39+03:00",
+  "A-1501": "2026-12-28T11:23:43+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -771,6 +772,16 @@
    "mesaj": "elle-A-1500",
    "site": "https://ankaraisilani.com/ilan/vale-otopark-gorevlisi-a-1500",
    "zaman": "2026-12-28T10:01:38+03:00"
+  },
+  "A-1501": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1640805851427209&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4061983677697280736",
+   "instagram": "https://www.instagram.com/p/DhfEIQMlLzT/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7543230125199409155/",
+   "mesaj": "elle-A-1501",
+   "site": "https://ankaraisilani.com/ilan/doner-restorani-personeli-a-1501",
+   "zaman": "2026-12-28T11:23:42+03:00"
   }
  }
 }
