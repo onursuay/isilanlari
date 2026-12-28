@@ -1,26 +1,6 @@
 {
   "ilanlar": [
     {
-      "gun": "2026-12-28",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Vale / otopark görevlisi",
-        "ilce": "Ankara geneli",
-        "semt": "Ankara geneli",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "hizmet",
-        "sigorta": false,
-        "yemek": false,
-        "servis": false,
-        "tecrube": true,
-        "ucret": "",
-        "iletisim_tel": [
-          "0555 396 11 28"
-        ]
-      }
-    },
-    {
       "gun": "2026-12-29",
       "saat": "10:00",
       "ilan": {
