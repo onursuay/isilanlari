@@ -2,6 +2,26 @@
   "guncelleme": "2026-12-28",
   "ilanlar": [
     {
+      "baslik": "Döner restoranı personeli",
+      "ilce": "Çankaya",
+      "semt": "Birlik",
+      "calisma": "Tam / yarı zamanlı",
+      "vardiya": "",
+      "kategori": "yeme-icme",
+      "sigorta": false,
+      "yemek": false,
+      "servis": false,
+      "tecrube": null,
+      "ucret": "İşveren beyanı: 40.000 TL'ye kadar",
+      "iletisim_tel": [
+        "0543 499 36 98"
+      ],
+      "aciklama": "Çankaya (Birlik Mahallesi, 365 AVM) bölgesindeki bir döner restoranında görev alacak personel aranıyor. Tam zamanlı ya da yarı zamanlı çalışılabilir. İşveren, asgari ücret ve mesaiyle toplam kazancın 40.000 TL'ye ulaşabildiğini, ekibini yeniden kurduğunu ve 5 kişi alacağını belirtiyor.",
+      "kod": "A-1501",
+      "kaynak": "elle",
+      "tarih": "2026-12-28"
+    },
+    {
       "baslik": "Vale / otopark görevlisi",
       "ilce": "Ankara geneli",
       "semt": "Ankara geneli",
