@@ -19,6 +19,7 @@
   "A-1499": "2026-12-27T10:01:43+03:00",
   "A-1500": "2026-12-28T10:01:39+03:00",
   "A-1501": "2026-12-28T11:23:43+03:00",
+  "A-1502": "2026-12-29T10:01:42+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -796,6 +797,16 @@
    "mesaj": "elle-A-1501",
    "site": "https://ankaraisilani.com/ilan/doner-restorani-personeli-a-1501",
    "zaman": "2026-12-28T11:23:42+03:00"
+  },
+  "A-1502": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1641883524652775&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4062667158853047262",
+   "instagram": "https://www.instagram.com/p/DhhfijeFAGT/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7543571866947416064/",
+   "mesaj": "elle-A-1502",
+   "site": "https://ankaraisilani.com/ilan/klima-montaj-teknisyeni-a-1502",
+   "zaman": "2026-12-29T10:01:41+03:00"
   }
  }
 }
