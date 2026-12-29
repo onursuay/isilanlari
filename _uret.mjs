@@ -666,7 +666,7 @@ ${cagri()}`;
 
 /* ——— 7. GİZLİLİK VE KVKK ——— */
 {
-  const govde=`${sayfaBas({yol:yolBas('', 'Gizlilik ve KVKK'),baslik:'Gizlilik, KVKK ve çerez bildirimi',lead:'Hangi bilgileri neden işlediğimizi açıkça yazıyoruz. Son güncelleme: 13 Kasım 2026.'})}
+  const govde=`${sayfaBas({yol:yolBas('', 'Gizlilik ve KVKK'),baslik:'Gizlilik, KVKK ve çerez bildirimi',lead:'Hangi bilgileri neden işlediğimizi açıkça yazıyoruz. Son güncelleme: 29 Aralık 2026.'})}
 <section class="bolum">
   <div class="kap yazi">
     <h2>Veri sorumlusu</h2>
@@ -701,6 +701,10 @@ ${cagri()}`;
     <p>İlan bilgilerini ilan yayında olduğu sürece ve amacın gerektirdiği süre kadar saklarız. Sonrasında siler ya da anonim hâle getiririz. Makale yorumlarını yayında kaldıkları sürece saklarız; yorumunuzun kaldırılmasını <a href="iletisim.html">iletişim</a> sayfamızdan bize yazarak isteyebilirsiniz.</p>
     <h2>Reklamlar</h2>
     <p>Reklamlarımızın kimlere, hangi ölçütlerle gösterildiğini <a href="reklam-aydinlatmasi.html">hedefli reklam aydınlatması</a> sayfasında açıkladık.</p>
+    <h2>Yer sağlayıcı olarak sorumluluğumuz</h2>
+    <p>Ankara İş İlanı, iş ilanlarının yayınlandığı bir yer sağlayıcıdır. Kimseyi işe almayız, kimseye iş vermeyiz ve iş imkânı sunmayız. İlan yayınlamak ve ilana başvurmak için ne işverenden ne de adaydan ücret alırız.</p>
+    <p>İlanlarda yer alan ücret, çalışma koşulları, yan haklar ve iletişim bilgileri işverenin kendi beyanıdır. Bu bilgileri yalnızca yazım ve sayfa düzeni açısından düzenleyerek paylaşırız. Bilgilerin doğruluğunu garanti etmez, bu bilgilerden doğan sorumluluğu kabul etmeyiz. İşveren ile aday arasındaki görüşmenin, anlaşmanın ve çalışma ilişkisinin tarafı değiliz.</p>
+    <p>Yanlış ya da yanıltıcı olduğunu düşündüğünüz bir ilanı ${EPOSTA} adresine bildirebilirsiniz.</p>
     <h2>Haklarınız</h2>
     <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi kapsamındaki haklarınızı kullanmak için ${EPOSTA} adresine yazabilirsiniz.</p>
   </div>
