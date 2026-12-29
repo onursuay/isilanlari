@@ -133,7 +133,7 @@ def paylasim_metni(i, ilan_adresi, kanal="facebook"):
     satirlar.append(f"• Çalışma: {i['calisma']}" + (f" · {i['vardiya']}" if i.get("vardiya") else ""))
     satirlar += [f"• {m}" for m in suzgec.maddeler(i)]
     cagri = "İletişim ve başvuru için" if i.get("iletisim_tel") else "Başvuru ve ayrıntılar için"
-    satirlar += ["", f"{cagri}: {ilan_adresi}", "", ""]
+    satirlar += ["", "Maaş ve çalışma koşulları işverene aittir.", "", f"{cagri}: {ilan_adresi}", "", ""]
     etiketler = ["#ankaraişilanı", "#ankara", "#işilanı", "#elemanaranıyor", "#işarayanlar"]
     if not i["ilce"].startswith("Ankara"):  # "Ankara geneli" ilanında ilçe etiketi kurulmaz (27.11.2026)
         etiketler.append("#" + re.sub(r"\s+", "", i["ilce"].lower().replace("İ", "i").replace("I", "ı")) + "işilanları")

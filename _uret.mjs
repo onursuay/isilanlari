@@ -907,6 +907,7 @@ ${tels.map(t=>`        <li style="grid-template-columns:1fr"><span><strong>İşv
 ${epostalar.map(e=>`        <li style="grid-template-columns:1fr"><span><strong>İşveren e-postası:</strong> <a href="mailto:${kac(e)}" data-yer="ilan_bilgi_eposta">${kac(e)}</a></span></li>`).join('\n')}
         <li style="grid-template-columns:1fr"><span><strong>İlan kodu:</strong> ${kac(i.kod)} · ${trTarih(i.tarih)}</span></li>
       </ul>
+      <p class="not">İlandaki maaş ve çalışma koşulları işverene aittir. Ankara İş İlanı bu koşulları garanti etmez.</p>
     </div>
     <div class="panel panel-yuzey">
       <h2 style="font-size:1.35rem">Başvuru güvenliği</h2>
