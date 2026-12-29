@@ -162,6 +162,34 @@
           "Tecrübeli ve tecrübesiz adaylar değerlendiriliyor"
         ]
       }
+    },
+    {
+      "gun": "2027-01-05",
+      "saat": "10:00",
+      "ilan": {
+        "baslik": "Restoran personeli",
+        "ilce": "Gölbaşı",
+        "semt": "İncek",
+        "calisma": "Tam ve yarı zamanlı",
+        "vardiya": "",
+        "kategori": "yeme-icme",
+        "sigorta": false,
+        "yemek": false,
+        "servis": true,
+        "tecrube": null,
+        "ucret": "41.000 TL (tam zamanlı)",
+        "iletisim_tel": [
+          "0530 353 20 64"
+        ],
+        "aciklama": "Gölbaşı İncek'te yeni açılacak restoran şubesine personel alınıyor! Her vardiya için servis var. Yarı zamanlı ve tam zamanlı çalışma. Öğrenci dostu, esnek çalışma saatleri. Adres: Kızılcaşar, Bağlar Caddesi No:9, Gölbaşı/Ankara.",
+        "maddeler": [
+          "Yeni açılacak şubeye personel alımı",
+          "Her vardiya için servis var",
+          "Yarı zamanlı: esnek çalışma saatleri, öğrenci dostu, müsaitlik durumuna göre planlama",
+          "Tam zamanlı: takım çalışmasına yatkın, esnek çalışma saatlerine uyum sağlayabilen",
+          "Adres: Kızılcaşar, Bağlar Caddesi No:9, Gölbaşı/Ankara"
+        ]
+      }
     }
   ]
 }
