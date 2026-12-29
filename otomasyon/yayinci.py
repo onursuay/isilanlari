@@ -7,6 +7,7 @@ Her yayın geri okunur (permalink / durum); "gönderildi" ≠ "yayında". Jeton 
 Bulutta (GitHub Actions) çalışır; yerel Claude oturumunun reklam kapısı bu dosyayı çalıştırmaz.
 """
 import json, os, re, time, urllib.parse, urllib.request
+import suzgec
 from datetime import datetime, timedelta, timezone
 
 SAYFA_ID = "106370611224653"
@@ -118,21 +119,21 @@ def url_bekle(adres, deneme=40, aralik=6, tur="image"):
     return False
 
 
-IG_TAKIP = "Güncel iş ilanlarından anında haberdar olmak için Instagram hesabımızı takip edin."  # Owner metni, 27.11.2026
+TAKIP = "Güncel iş ilanlarından anında haberdar olmak için beğenmeyi ve takip etmeyi unutmayın! ❤️👍"  # Owner, 29.12.2026
 
 
 def paylasim_metni(i, ilan_adresi, kanal="facebook"):
-    """Facebook/Instagram metni. Telefon, e-posta ve işveren adı YOK (iletişim yalnız ilan sayfasında); iş vaadi YOK.
-    Instagram'da takip çağrısı 2. satırdadır (Owner 27.11.2026: izlenme çok, takip az; IG açıklamanın yalnız ilk
-    satırları 'devamı' olmadan görünür)."""
+    """Facebook/Instagram/LinkedIn metni, KALICI Owner kalıbı (29.12.2026): başlık · takip çağrısı · tek cümle giriş ·
+    maddeler · bağlantı · etiketler · yapay zekâ ibaresi. Aktarma dili YOK. Telefon, e-posta ve işveren adı YOK
+    (iletişim yalnız ilan sayfasında); iş vaadi YOK."""
     yer = f"{i['ilce']}" + (f" ({i['semt']})" if i.get("semt") and i["semt"] != i["ilce"] else "")
-    satirlar = [f"{i['baslik']} · {yer}"] + ([IG_TAKIP] if kanal == "instagram" else []) + ["", i["aciklama"], "",
-                f"• Çalışma: {i['calisma']}" + (f" · {i['vardiya']}" if i.get("vardiya") else "")]
+    satirlar = [f"{i['baslik']} · {yer}", TAKIP, "", suzgec.giris(i), ""]
     if i.get("ucret"):
-        satirlar.append(f"• Ücret: {i['ucret']}")
-    cagri = "İşverenin telefonu ve başvuru" if i.get("iletisim_tel") else "Başvuru ve ayrıntılar"
-    satirlar += ["", f"{cagri}: {ilan_adresi}", "",
-                 f"Ankara'da eleman arıyorsanız ilanınızı ücretsiz yayınlayalım: {SITE}/ilan-ver", ""]
+        satirlar.append(f"• Maaş: {suzgec.ucret_yalin(i['ucret'])}")
+    satirlar.append(f"• Çalışma: {i['calisma']}" + (f" · {i['vardiya']}" if i.get("vardiya") else ""))
+    satirlar += [f"• {m}" for m in suzgec.maddeler(i)]
+    cagri = "İletişim ve başvuru için" if i.get("iletisim_tel") else "Başvuru ve ayrıntılar için"
+    satirlar += ["", f"{cagri}: {ilan_adresi}", "", ""]
     etiketler = ["#ankaraişilanı", "#ankara", "#işilanı", "#elemanaranıyor", "#işarayanlar"]
     if not i["ilce"].startswith("Ankara"):  # "Ankara geneli" ilanında ilçe etiketi kurulmaz (27.11.2026)
         etiketler.append("#" + re.sub(r"\s+", "", i["ilce"].lower().replace("İ", "i").replace("I", "ı")) + "işilanları")

@@ -12,14 +12,18 @@
       "yemek": true,
       "servis": true,
       "tecrube": null,
-      "ucret": "İşveren beyanı: En az 38.000 TL",
+      "ucret": "En az 38.000 TL (tecrübeye göre değişir)",
       "iletisim_tel": [
         "0507 490 31 28"
       ],
-      "aciklama": "Etimesgut (Yeşilova) bölgesindeki bir işletmede görev alacak klima montaj teknisyeni aranıyor. İşveren; yemek, yol ve prim imkânı sunduğunu, en az 38.000 TL maaş verileceğini ve tutarın tecrübeye göre değişeceğini belirtiyor. Eryaman, Sincan ve Yenikent'te oturanlar için servis bulunuyor.",
+      "aciklama": "Etimesgut Yeşilova'da klima montaj teknisyeni aranıyor! Yemek, yol ve prim var. Servis: Eryaman, Sincan ve Yenikent.",
       "kod": "A-1502",
       "kaynak": "elle",
-      "tarih": "2026-12-29"
+      "tarih": "2026-12-29",
+      "maddeler": [
+        "Yemek, yol ve prim var",
+        "Servis: Eryaman, Sincan ve Yenikent"
+      ]
     },
     {
       "baslik": "Döner restoranı personeli",

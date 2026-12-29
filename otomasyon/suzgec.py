@@ -171,7 +171,7 @@ def ucret_bul(d, rx=re):
     if len(sayilar) != 1 or rx.search(r"\bila\b|arası|arasında|\d\s*[-–]\s*\d", pencere):
         return ""
     n = sayilar.pop()
-    return f"İşveren beyanı: {n:,}".replace(",", ".") + " TL"
+    return f"{n:,}".replace(",", ".") + " TL"
 
 
 def degerlendir(metin, katla=False):
@@ -261,24 +261,54 @@ def degerlendir(metin, katla=False):
     return sonuc
 
 
-def aciklama_kur(i):
-    """Yayın metnini ayıklanan alanlardan kurar (ham metin kopyalanmaz). Dilbilgisi sabit şablondur."""
-    yer = i["semt"] if i["semt"] and i["semt"] != i["ilce"] else ""
-    konum = f"{i['ilce']}" + (f" ({yer})" if yer else "")
-    cumleler = [f"{konum} bölgesindeki bir işletmede görev alacak {i['baslik'][0].lower() + i['baslik'][1:]} aranıyor."]
-    imkan = []
-    if i.get("sigorta"):
-        imkan.append("sigorta")
-    if i.get("yemek"):
-        imkan.append("yemek")
-    if i.get("servis"):
-        imkan.append("servis")
+# KALICI KURAL (Owner 29.12.2026): ilan bilgiyi DOĞRUDAN söyler. Aktarma dili yok ("İşveren … belirtiyor",
+# "sunduğunu", "İşveren beyanı"). Yayın metni, ilan sayfası ve kart için geçerlidir.
+AKTARMA = re.compile(r"[İi]şveren\s*[;,]|[İi]şveren beyanı|belirt(iyor|mekte|ildi)|sunduğunu|verileceğini", re.I)
+
+
+def ucret_yalin(u):
+    """Eski kayıtlardaki 'İşveren beyanı:' ön ekini atar."""
+    return re.sub(r"^İşveren beyanı:\s*", "", u or "")
+
+
+def bulunma(yer):
+    """Yer adına bulunma eki: Yeşilova'da, Mamak'ta, Çayyolu'nda, Ankara genelinde."""
+    if yer.endswith("geneli"):
+        return yer + "nde"
+    if yer.endswith(("Gölbaşı", "Beypazarı", "Çayyolu", "Yolu")):
+        return yer + "'nda"
+    if yer.endswith("Boğaziçi"):
+        return yer + "'nde"
+    if yer.endswith("OSB"):
+        return yer + "'de"
+    unlu = [c for c in yer.lower() if c in "aeıioöuüâ"]
+    ek = ("t" if yer[-1].lower() in "fstkçşhp" else "d") + ("a" if unlu and unlu[-1] in "aıouâ" else "e")
+    return f"{yer}'{ek}"
+
+
+def giris(i):
+    """Tek cümlelik giriş: 'Etimesgut Yeşilova'da klima montaj teknisyeni aranıyor!'"""
+    semt = i.get("semt")
+    yer = f"{i['ilce']} {semt}" if semt and semt != i["ilce"] else i["ilce"]
+    return f"{bulunma(yer)} {i['baslik'][0].lower() + i['baslik'][1:]} aranıyor!"
+
+
+def maddeler(i):
+    """Maaş ve çalışma dışındaki maddeler. Elle girilen "maddeler" listesi varsa otomatik olanların yerine geçer."""
+    if i.get("maddeler"):
+        return list(i["maddeler"])
+    sonuc = []
+    imkan = [a for a in ("sigorta", "yemek", "servis") if i.get(a)]
     if imkan:
-        son = imkan[-1]
-        liste = ", ".join(imkan[:-1]) + (" ve " if len(imkan) > 1 else "") + son
-        cumleler.append(f"İşveren; {liste} imkânı sunduğunu belirtiyor.")
+        liste = ", ".join(imkan[:-1]) + (" ve " if len(imkan) > 1 else "") + imkan[-1]
+        sonuc.append(liste[0].upper() + liste[1:] + " var")
     if i.get("tecrube") is True:
-        cumleler.append("Tecrübeli adaylar tercih ediliyor.")
+        sonuc.append("Tecrübeli adaylar tercih ediliyor")
     elif i.get("tecrube") is False:
-        cumleler.append("Tecrübe şartı yok.")
-    return " ".join(cumleler)
+        sonuc.append("Tecrübe şartı yok")
+    return sonuc
+
+
+def aciklama_kur(i):
+    """İlan sayfasının metni, ayıklanan alanlardan kurulur (ham metin kopyalanmaz)."""
+    return " ".join([giris(i)] + [m + "." for m in maddeler(i)])

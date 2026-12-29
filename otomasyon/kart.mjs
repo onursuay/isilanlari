@@ -44,7 +44,7 @@ const IK = {
 const kutular = [
   ['Konum', baslikHarf(yer), IK.konum],
   ['Çalışma', baslikHarf(i.calisma + (i.vardiya ? ' ' + i.vardiya : '')), IK.calisma],
-  ...(ucretHam ? [['İşveren Beyanı', baslikHarf(ucretHam).replace(/\bTl\b/, 'TL'), IK.ucret]] : []),
+  ...(ucretHam ? [['Maaş', baslikHarf(ucretHam.replace(/\s*\(.*\)$/, '')).replace(/\bTl\b/, 'TL'), IK.ucret]] : []),
   ...(i.tecrube === false ? [['Tecrübe', 'Şart Değil', IK.tecrube]] : i.tecrube === true ? [['Tecrübe', 'Tercih Edilir', IK.tecrube]] : []),
 ];
 // kutu sayısı dörde, sektör ve yayın tarihi ile tamamlanır (eksik alan olsa da kart boş kalmaz)
@@ -91,8 +91,8 @@ const IKON = {
   sektor: `<svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="4" fill="${NAVY}"/><path d="M17 14v-4h14v4" fill="none" stroke="${NAVY}" stroke-width="4"/><rect x="6" y="24" width="36" height="4" fill="${SARI}"/></svg>`,
   tarih: `<svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="5" fill="${NAVY}"/><rect x="6" y="9" width="36" height="9" rx="4" fill="${SARI}"/><rect x="13" y="25" width="7" height="6" fill="#fff"/><rect x="25" y="25" width="7" height="6" fill="#fff"/></svg>`,
 };
-const kutuIkon = { 'Konum': 'konum', 'Çalışma': 'calisma', 'İşveren beyanı': 'ucret', 'Tecrübe': 'tecrube', 'Sektör': 'sektor', 'Yayın tarihi': 'tarih' };
-const etiketYaz = (e) => e === 'İşveren beyanı' ? 'İşveren Beyanı' : e;
+const kutuIkon = { 'Konum': 'konum', 'Çalışma': 'calisma', 'Maaş': 'ucret', 'Tecrübe': 'tecrube', 'Sektör': 'sektor', 'Yayın tarihi': 'tarih' };
+const etiketYaz = (e) => e;
 const degerYaz = (d) => String(d).split(' ').map((k, n) => k && !(n > 0 && k.toLowerCase() === 've') ? k[0].toLocaleUpperCase('tr') + k.slice(1) : k).join(' ');
 const tel = '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B400" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.5c.9.300 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/><path d="M15 5a6 6 0 0 1 4 4M15 1.500A9.500 9.500 0 0 1 22.500 9"/></svg>';
 const form = '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B400" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>';

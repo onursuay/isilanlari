@@ -902,7 +902,7 @@ ${ilanLead(i.aciklama).kalan?`      <p>${kac(ilanLead(i.aciklama).kalan)}</p>
 ${i.vardiya?`        <li style="grid-template-columns:1fr"><span><strong>Vardiya:</strong> ${kac(i.vardiya)}</span></li>`:''}
         <li style="grid-template-columns:1fr"><span><strong>Sigorta:</strong> ${i.sigorta?'İşveren tarafından yapılır':'İlanda belirtilmemiş'}</span></li>
 ${(i.tecrube===true||i.tecrube===false)?`        <li style="grid-template-columns:1fr"><span><strong>Tecrübe:</strong> ${i.tecrube?'Tecrübeli aday aranıyor':'Şart değil'}</span></li>`:''}
-${i.ucret?`        <li style="grid-template-columns:1fr"><span><strong>Ücret:</strong> ${kac(i.ucret)}</span></li>`:''}
+${i.ucret?`        <li style="grid-template-columns:1fr"><span><strong>Ücret:</strong> ${kac(i.ucret.replace(/^İşveren beyanı:\s*/,''))}</span></li>`:''}
 ${tels.map(t=>`        <li style="grid-template-columns:1fr"><span><strong>İşveren telefonu:</strong> <a href="tel:${telAdres(t)}" data-yer="ilan_bilgi_ara" data-ilan-kodu="${kac(i.kod)}">${kac(t)}</a></span></li>`).join('\n')}
 ${epostalar.map(e=>`        <li style="grid-template-columns:1fr"><span><strong>İşveren e-postası:</strong> <a href="mailto:${kac(e)}" data-yer="ilan_bilgi_eposta">${kac(e)}</a></span></li>`).join('\n')}
         <li style="grid-template-columns:1fr"><span><strong>İlan kodu:</strong> ${kac(i.kod)} · ${trTarih(i.tarih)}</span></li>

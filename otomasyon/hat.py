@@ -205,7 +205,7 @@ TEKRAR_ALANLARI = ("baslik", "ilce", "semt", "kategori", "ucret", "calisma", "va
 
 
 def _imza(i):
-    return tuple(re.sub(r"\s+", " ", str(i.get(a) or "")).strip().casefold() for a in TEKRAR_ALANLARI)
+    return tuple(re.sub(r"\s+", " ", suzgec.ucret_yalin(str(i.get(a) or ""))).strip().casefold() for a in TEKRAR_ALANLARI)
 
 
 def _gun_farki(tarih, bugun):
@@ -428,6 +428,9 @@ def elle_ilan(girdi):
     veri = json.load(open(ILANLAR, encoding="utf-8"))
     bugun = datetime.now(toplayici.TR).strftime("%Y-%m-%d")
     i = dict(girdi["ilan"])
+    aktarma = suzgec.AKTARMA.search(" ".join([i.get("aciklama") or "", i.get("ucret") or ""] + list(i.get("maddeler") or [])))
+    if aktarma:  # Owner kuralı 29.12.2026: aktarma dili yayına çıkmaz
+        raise SystemExit(f"aktarma dili var, yayınlanmadı ({i['baslik']}): {aktarma.group(0)}")
     for v in veri["ilanlar"]:
         if _imza(v) == _imza(i) and _gun_farki(v.get("tarih"), bugun) <= TEKRAR_GUN:
             raise SystemExit(f"aynı ilan zaten yayında ({v['kod']})")

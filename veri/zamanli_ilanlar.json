@@ -14,11 +14,17 @@
         "yemek": false,
         "servis": true,
         "tecrube": true,
-        "ucret": "İşveren beyanı: 50.000 TL",
+        "ucret": "50.000 TL",
         "iletisim_tel": [
           "0535 799 38 06"
         ],
-        "aciklama": "Kahramankazan (Saray) bölgesindeki bir işletmede görev alacak aşçı aranıyor. Görev; yemek hazırlığı, yemek ve çay servisini kapsıyor. İşveren; sigorta ve servis imkânı sunduğunu, servisin Batıkent veya İstanbul Yolu metrosu üzerinden sağlanacağını belirtiyor. Ev yemekleri konusunda tecrübeli adaylar tercih ediliyor."
+        "aciklama": "Kahramankazan Saray'da aşçı aranıyor! Sigorta ve servis var. Servis güzergâhı: Batıkent veya İstanbul Yolu metrosu. Görev: Yemek hazırlığı, yemek ve çay servisi. Ev yemeklerinde tecrübeli adaylar tercih ediliyor.",
+        "maddeler": [
+          "Sigorta ve servis var",
+          "Servis güzergâhı: Batıkent veya İstanbul Yolu metrosu",
+          "Görev: Yemek hazırlığı, yemek ve çay servisi",
+          "Ev yemeklerinde tecrübeli adaylar tercih ediliyor"
+        ]
       }
     },
     {
@@ -35,11 +41,17 @@
         "yemek": false,
         "servis": false,
         "tecrube": true,
-        "ucret": "İşveren beyanı: 40.000 TL",
+        "ucret": "40.000 TL",
         "iletisim_tel": [
           "0544 547 79 05"
         ],
-        "aciklama": "Çankaya (Beytepe) bölgesindeki bir evde görev alacak ev yardımcısı aranıyor. Görev; temizlik, ütü ve çeşitli yemek yapımını kapsıyor. Çalışma saatleri 08.30 - 17.30, haftada 5 gün. Hijyenik, titiz, hızlı ve pratik, güler yüzlü adaylar tercih ediliyor. Başvurular yalnızca WhatsApp üzerinden alınıyor."
+        "aciklama": "Çankaya Beytepe'de ev yardımcısı aranıyor! Haftada 5 gün, 08.30 - 17.30. Görev: Temizlik, ütü ve çeşitli yemekler. Hijyenik, titiz, pratik ve güler yüzlü adaylar tercih ediliyor. Başvurular yalnızca WhatsApp üzerinden.",
+        "maddeler": [
+          "Haftada 5 gün, 08.30 - 17.30",
+          "Görev: Temizlik, ütü ve çeşitli yemekler",
+          "Hijyenik, titiz, pratik ve güler yüzlü adaylar tercih ediliyor",
+          "Başvurular yalnızca WhatsApp üzerinden"
+        ]
       }
     },
     {
@@ -60,7 +72,14 @@
         "iletisim_tel": [
           "0552 499 73 07"
         ],
-        "aciklama": "Beypazarı bölgesindeki bir otelde görev alacak tatil paketi tanıtım danışmanı aranıyor. Görev, konaklayan ailelere rehberlik etmek ve tatil paketlerini tanıtmaktır; çalışma prim sistemiyle yürütülüyor. İşveren; konaklamalı çalışma imkânı ile ücretsiz havuz, termal havuz ve spor salonu kullanımı sunduğunu belirtiyor. Tecrübe şartı yok."
+        "aciklama": "Beypazarı'nda tatil paketi tanıtım danışmanı aranıyor! Prim sistemiyle çalışma. Konaklama imkânı var. Havuz, termal havuz ve spor salonu ücretsiz. Görev: Konaklayan ailelere rehberlik ve tatil paketi tanıtımı. Tecrübe şartı yok.",
+        "maddeler": [
+          "Prim sistemiyle çalışma",
+          "Konaklama imkânı var",
+          "Havuz, termal havuz ve spor salonu ücretsiz",
+          "Görev: Konaklayan ailelere rehberlik ve tatil paketi tanıtımı",
+          "Tecrübe şartı yok"
+        ]
       }
     },
     {
@@ -77,12 +96,17 @@
         "yemek": false,
         "servis": false,
         "tecrube": true,
-        "ucret": "İşveren beyanı: 40.000 TL",
+        "ucret": "40.000 TL",
         "iletisim_tel": [
           "0533 021 42 21",
           "0312 241 32 41"
         ],
-        "aciklama": "Çankaya (Çayyolu) bölgesindeki bir ofiste görev alacak yemek ve temizlik görevlisi aranıyor. Görev, ofisin yemek ve genel temizlik işlerini kapsıyor. İşveren; sigorta ve yol desteği sunduğunu belirtiyor. Benzer pozisyonlarda tecrübeli, protokol ve makam hizmetlerini bilen adaylar tercih ediliyor."
+        "aciklama": "Çankaya Çayyolu'nda yemek ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Görev: Ofisin yemek ve genel temizlik işleri. Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor.",
+        "maddeler": [
+          "Sigorta ve yol desteği var",
+          "Görev: Ofisin yemek ve genel temizlik işleri",
+          "Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor"
+        ]
       }
     },
     {
@@ -103,7 +127,13 @@
         "iletisim_tel": [
           "0533 164 05 37"
         ],
-        "aciklama": "Çankaya (Mutlukent) bölgesindeki bir ofiste görev alacak çay ve temizlik görevlisi aranıyor. Görev; çay ve kahve servisi ile iki katlı ofisin temizliğini kapsıyor. Çalışma saatleri 08.00 - 17.30, cumartesi tam gün, pazar tatil. İşveren; sigorta ve yol desteği sunduğunu belirtiyor. İşyeri, Beytepe Metro İstasyonu'na 5 dakikalık mesafede."
+        "aciklama": "Çankaya Mutlukent'te çay ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Saatler: 08.00 - 17.30, cumartesi tam gün, pazar tatil. Görev: Çay ve kahve servisi, iki katlı ofisin temizliği. Beytepe Metro İstasyonu'na 5 dakika.",
+        "maddeler": [
+          "Sigorta ve yol desteği var",
+          "Saatler: 08.00 - 17.30, cumartesi tam gün, pazar tatil",
+          "Görev: Çay ve kahve servisi, iki katlı ofisin temizliği",
+          "Beytepe Metro İstasyonu'na 5 dakika"
+        ]
       }
     },
     {
@@ -124,7 +154,13 @@
         "iletisim_tel": [
           "0530 684 76 38"
         ],
-        "aciklama": "Kahramankazan bölgesindeki bir ambalaj ve paketleme firmasında görev alacak paketleme personeli aranıyor. Çalışma saatleri 07.30 - 17.30, cumartesi ve pazar tatil. İşveren; Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe güzergâhlarında servis imkânı sunduğunu belirtiyor. Sorumluluk sahibi, ekip çalışmasına uyumlu ve uzun süreli çalışmayı düşünen adaylar tercih ediliyor. Tecrübeli ve tecrübesiz adaylar değerlendiriliyor."
+        "aciklama": "Kahramankazan'da paketleme personeli aranıyor! Saatler: 07.30 - 17.30, cumartesi ve pazar tatil. Servis: Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe. Sorumluluk sahibi ve ekip çalışmasına uyumlu adaylar tercih ediliyor. Tecrübeli ve tecrübesiz adaylar değerlendiriliyor.",
+        "maddeler": [
+          "Saatler: 07.30 - 17.30, cumartesi ve pazar tatil",
+          "Servis: Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe",
+          "Sorumluluk sahibi ve ekip çalışmasına uyumlu adaylar tercih ediliyor",
+          "Tecrübeli ve tecrübesiz adaylar değerlendiriliyor"
+        ]
       }
     }
   ]
