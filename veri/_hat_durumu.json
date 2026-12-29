@@ -248,18 +248,32 @@
    "zaman": "2026-11-28T09:12:19+0000"
   },
   "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE2OTk1NzkyMjk5MjMxNTg3MzY1ODgwOTYxNDMzNgZDZD": {
-   "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
-   "iz": "dd4acb49a9584f8d",
-   "karar": "reddet",
+   "ana": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE4MzUzMTAxMDI1NzI3MTI5Mzc1MzM2OTI5Njg5NgZDZD",
+   "gerekce": "aynı konuşmadaki ilanla birlikte okundu",
+   "karar": "birlesti",
    "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NjQ0MDM4NzQ1ODEzOTg3",
-   "zaman": "2026-12-29T09:53:07+0000"
+   "zaman": "2026-12-29T10:07:41+0000"
   },
   "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE3MDA3MjEzMTk4Njg1ODAzODI3ODk1NzgyNjA0OAZDZD": {
+   "ana": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE4MzUzMTAxMDI1NzI3MTI5Mzc1MzM2OTI5Njg5NgZDZD",
+   "gerekce": "aynı konuşmadaki ilanla birlikte okundu",
+   "karar": "birlesti",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NjQ0MDM4NzQ1ODEzOTg3",
+   "zaman": "2026-12-29T10:07:41+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE4MzUzMTAxMDI1NzI3MTI5Mzc1MzM2OTI5Njg5NgZDZD": {
    "gerekce": "görseldeki yazı okundu ama ilan tamamlanamadı: eksik veya belirsiz: pozisyon, ilçe/semt; ekip kontrol etmeli",
-   "iz": "05cf3e80077427e0",
+   "iz": "f3a8aadc088c8d4c",
    "karar": "beklet",
    "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NjQ0MDM4NzQ1ODEzOTg3",
-   "zaman": "2026-12-29T09:53:13+0000"
+   "zaman": "2026-12-29T10:07:41+0000"
+  },
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE4NjA4OTU1ODE4MzQ3NjUzMDcyMDE5NDY5MTA3MgZDZD": {
+   "ana": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY0NDAzODc0NTgxMzk4NzozMzE3NzE4MzUzMTAxMDI1NzI3MTI5Mzc1MzM2OTI5Njg5NgZDZD",
+   "gerekce": "aynı konuşmadaki ilanla birlikte okundu",
+   "karar": "birlesti",
+   "konusma": "aWdfZAG06MTpJR01lc3NhZA2VUaHJlYWQ6MTc4NDE0NDk2MTI5MDEzOTY6MzQwMjgyMzY2ODQxNzEwMzAxMjQ0MjU5NjQ0MDM4NzQ1ODEzOTg3",
+   "zaman": "2026-12-29T10:07:41+0000"
   },
   "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQ5NjEyOTAxMzk2OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg3NTg4NzgwMTkyMzgyOTozMzE3MTM1MjcyMzkwMTA3NDM5MzQ1ODA3ODMzMTY5OTIwMAZDZD": {
    "gerekce": "ilan metni değil (kısa ya da ilan ifadesi yok)",
