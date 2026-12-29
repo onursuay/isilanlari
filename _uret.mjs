@@ -50,7 +50,21 @@ const slug = s => s.split('').map(c=>TR[c]??c).join('').toLowerCase().replace(/[
 
 const veri  = JSON.parse(oku('veri/ilanlar.json'));
 const yazi  = JSON.parse(oku('veri/yazilar.json')).yazilar;
-const ilanlar = [...veri.ilanlar].sort((a,b)=>b.tarih.localeCompare(a.tarih));
+const tumIlanlar = [...veri.ilanlar].sort((a,b)=>b.tarih.localeCompare(a.tarih));
+/* İlan süresi (29.12.2026): son yayın ya da son paylaşım üzerinden 30 gün geçen ilan kapanır. Sayfası sosyal medya bağlantıları
+   için durur ama listede, site haritasında ve JobPosting'de yer almaz (Google: süresi dolan ilan yayında tutulmaz). Süre hat.py TEKRAR_GUN ile aynıdır. */
+const ILAN_GUN = 30;
+const sonPaylasim = {};
+try { for (const t of Object.values(JSON.parse(fs.readFileSync(path.join(KOK,'veri/_hat_durumu.json'),'utf8')).tekrar||{}))
+  if (t.zaman) sonPaylasim[t.kod] = [sonPaylasim[t.kod]||'', t.zaman.slice(0,10)].sort().pop(); } catch { /* durum dosyası yoksa yalnız ilan tarihi esas alınır */ }
+const ilanSon = i => { const t=new Date([i.tarih,sonPaylasim[i.kod]||''].sort().pop()+'T00:00:00+03:00'); t.setUTCDate(t.getUTCDate()+ILAN_GUN+1); return t; };
+const acikMi = i => Date.now() < ilanSon(i).getTime();
+const ilanlar = tumIlanlar.filter(acikMi);
+const MESLEKLER = JSON.parse(oku('veri/meslekler.json')).meslekler;
+const meslekBul = i => { const b=i.baslik.toLocaleLowerCase('tr-TR'); return MESLEKLER.find(m=>new RegExp(m.kalip,'u').test(b)); };
+/* "Çankaya, Çankaya" ve "Ankara geneli, Ankara geneli" yazılmasın */
+const ilanYer = i => [...new Set([i.semt,i.ilce,'Ankara'])].filter(x=>x && !(x==='Ankara' && /^Ankara geneli$/.test(i.ilce))).join(', ');
+const ilanIlce = i => /^Ankara( geneli)?$/.test(i.ilce) ? 'Ankara' : `${i.ilce}, Ankara`;
 const bugun = veri.guncelleme;
 // saat dilimi sabit: bulut (UTC) üretimi 13 Kasım'ı 12 Kasım yazıyor, her koşuda 38 makale değişiyordu (24.11.2026)
 const trTarih = t => new Date(t+'T00:00:00+03:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Istanbul'});
@@ -62,7 +76,7 @@ const kisalt = (t,n) => { t=String(t).trim(); if(t.length<=n) return t;
   const kes=t.slice(0,n); const bos=kes.lastIndexOf(' '); return (bos>n*0.6?kes.slice(0,bos):kes).replace(/[.,;:]$/,'')+'…'; };
 
 const ILCELER = ['Akyurt','Altındağ','Ayaş','Bala','Beypazarı','Çamlıdere','Çankaya','Çubuk','Elmadağ','Etimesgut','Evren','Gölbaşı','Güdül','Haymana','Kahramankazan','Kalecik','Keçiören','Kızılcahamam','Mamak','Nallıhan','Polatlı','Pursaklar','Sincan','Şereflikoçhisar','Yenimahalle'];
-const SEKTOR = {satis:'Satış',uretim:'Üretim',temizlik:'Temizlik',kurye:'Kurye',servis:'Servis',buro:'Ön büro'};
+const SEKTOR = {satis:'Satış',uretim:'Üretim',temizlik:'Temizlik',kurye:'Kurye',servis:'Servis',buro:'Ön büro','yeme-icme':'Yeme içme',teknik:'Teknik',hizmet:'Hizmet',lojistik:'Lojistik',ofis:'Ofis',yonetim:'Yönetim'};
 
 /* İlan açıklamasının ilk cümlesi başlık altına, kalanı İş tanımı olarak gövdeye */
 const ilanLead = t => { const m=t.match(/^(.+?[.!?])\s+(?=[A-ZÇĞİÖŞÜ])/); return m?{ilk:m[1],kalan:t.slice(m[0].length)}:{ilk:t,kalan:''}; };
@@ -104,7 +118,7 @@ const IK = {
 
 /* ——— ortak iskelet ——— */
 const GOM = {baslik:'', ld:[]};
-const sayfa = ({baslik,aciklama,yol,ld=[],k='',aktif='',govde,og=null,robots='index,follow,max-image-preview:large,max-snippet:-1'}) => `<!doctype html>
+const sayfa = ({baslik,aciklama,yol,ld=[],k='',aktif='',govde,og=null,kanonik=null,robots='index,follow,max-image-preview:large,max-snippet:-1'}) => `<!doctype html>
 <html lang="tr" class="js-yok">
 <head>
 <meta charset="utf-8">
@@ -112,7 +126,7 @@ const sayfa = ({baslik,aciklama,yol,ld=[],k='',aktif='',govde,og=null,robots='in
 <meta name="facebook-domain-verification" content="ccf1vws8myjes894n4wv6keb534k4x">
 <title>${kac(baslik)}</title>
 <meta name="description" content="${kac(kisalt(aciklama,155))}">
-<link rel="canonical" href="${SITE}/${yol}">
+<link rel="canonical" href="${SITE}/${kanonik??yol}">
 <meta name="robots" content="${robots}">
 <meta name="theme-color" content="#3B46F2">
 <meta property="og:site_name" content="Ankara İş İlanı">
@@ -522,7 +536,7 @@ ${ilanlar.map(i=>satir(i)).join('\n')}
 ${cagri()}`;
   yaz('genel-ilanlar.html', sayfa({baslik:'Genel İş İlanları | Ankara İş İlanı',
     aciklama:"Ankara iş ilanlarını sektöre ve ilçeye göre süzün: satış, üretim, temizlik, kurye, servis ve ön büro ilanları tek sayfada.",
-    yol:'genel-ilanlar.html',ld:[yolIzi([{ad:'Ana Sayfa',yol:''},{ad:'Genel İlanlar',yol:'genel-ilanlar.html'}])],aktif:'genel',govde}));
+    yol:'genel-ilanlar.html',kanonik:'guncel-ilanlar.html',ld:[yolIzi([{ad:'Ana Sayfa',yol:''},{ad:'Genel İlanlar',yol:'genel-ilanlar.html'}])],aktif:'genel',govde}));
 }
 
 /* ——— 4. HAKKIMIZDA ——— */
@@ -571,6 +585,10 @@ ${cagri()}`;
   <div class="kap yazi">
     <h2>Neyi yapmıyoruz?</h2>
     <p>İş bulma vaadinde bulunmuyoruz. İşverenlerden bize ulaşan ilanları yayınlıyor, başvuruların ulaşmasına aracılık ediyoruz. İşe alım kararı her zaman işverene aittir.</p>
+    <h2>İlanlar ne kadar yayında kalır?</h2>
+    <p>Her ilan ${ILAN_GUN} gün yayında kalır. Süresi dolan ilan listeden kalkar ve başvuruya kapanır. İşveren aynı ilanı yeniden gönderirse ilan tekrar yayınlanır.</p>
+    <h2>Rehber yazılarını nasıl hazırlıyoruz?</h2>
+    <p>Çalışma haklarını, ek işi ve başvuru sürecini anlatırken kanun metinlerini ve resmî kurum sayfalarını esas alıyoruz. Yararlandığımız kaynakları yazının sonunda bağlantısıyla gösteriyoruz. Bir yazıyı değiştirdiğimizde güncelleme tarihini de yeniliyoruz. Hatalı ya da eskimiş bir bilgi görürseniz <a href="mailto:${EPOSTA}">${EPOSTA}</a> adresine yazın.</p>
   </div>
 </section>
 ${cagri()}`;
@@ -879,15 +897,62 @@ ${cagri('../')}`;
 
 /* ——— 10. İLAN SAYFALARI ——— */
 const telAdres = t => '+90' + String(t).replace(/\D/g,'').replace(/^0/,'');
-for (const i of ilanlar) {
+const kapaliIlan = i => {
+  const benzer = [...ilanlar.filter(x=>x.kategori===i.kategori),...ilanlar.filter(x=>x.kategori!==i.kategori)].slice(0,3);
+  yaz(ilanYol(i), sayfa({baslik:`${i.baslik}: ${ilanIlce(i)} (ilan kapandı)`,aciklama:`${i.baslik} ilanının süresi doldu. Ankara'daki güncel iş ilanlarına bakabilirsiniz.`,
+    yol:ilanYol(i),k:'../',robots:'noindex,follow',
+    govde:`${sayfaBas({yol:yolBas('../', `<a href="../guncel-ilanlar.html">Güncel İlanlar</a>`),baslik:kac(i.baslik),lead:'Bu ilanın süresi doldu, başvuru alınmıyor.',
+      eylem:`<a class="dugme dugme-sari" href="../guncel-ilanlar.html">Güncel ilanlar ${IK.ok}</a>`})}
+${benzer.length?`<section class="bolum">
+  <div class="kap">
+    <div class="bolum-bas"><h2>Yayındaki ilanlar</h2></div>
+    <div class="ilan-liste">
+${benzer.map(b=>satir(b,'../')).join('\n')}
+    </div>
+  </div>
+</section>`:''}
+${cagri('../')}`}));
+};
+/* İlanda yazmayan bilgi adayın sorusuna döner; ardından mesleğe özel sorular gelir */
+const ilanSorulari = (i,m) => [
+  !i.ucret && 'Net ücret ne kadar, ayın hangi günü ödeniyor?',
+  !i.sigorta && 'Sigorta girişi işe başlamadan önce yapılıyor mu?',
+  /geneli$/.test(i.ilce) && 'Çalışma yeri hangi ilçede?',
+  i.servis && 'Servis evinize en yakın hangi noktadan geçiyor?',
+  ...m.sor].filter(Boolean).slice(0,5);
+const meslekBolumu = i => { const m=meslekBul(i);
+  if(!m){ console.warn(`! ${i.kod} ${i.baslik}: veri/meslekler.json içinde karşılığı yok, meslek bölümü boş kaldı`); return ''; }
+  return `<section class="bolum bolum-yuzey">
+  <div class="kap ikili ikili-esit">
+    <div class="panel">
+      <h2>${kac(m.ad)} ne iş yapar?</h2>
+      <p>${kac(m.ne)}</p>
+      <ul class="kontrol">
+${m.gorev.map(g=>`        <li><span class="im im-evet" aria-hidden="true">✓</span><span>${kac(g)}</span></li>`).join('\n')}
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>Görüşmede ne sorulur?</h2>
+      <ul class="yazi-liste ilan-soru">
+${ilanSorulari(i,m).map(q=>`        <li>${kac(q)}</li>`).join('\n')}
+      </ul>
+      <h3>Kimler için uygun?</h3>
+      <p>${kac(m.uygun)}</p>
+      <p><a href="../yazi/${m.yazi||'is-basvuru-mesaji-ornekleri'}.html">${m.yazi?'Paketleme işi rehberini okuyun':'Başvuru mesajı örneklerine bakın'}</a></p>
+    </div>
+  </div>
+</section>
+`; };
+for (const i of tumIlanlar) {
+  if (!acikMi(i)) { kapaliIlan(i); continue; }
   // işverenin ilan metnine kendisinin yazdığı iletişim (yalnız gelen kutusu ilanları; site formunda telefon yayınlanmaz)
   const tels = Array.isArray(i.iletisim_tel) ? i.iletisim_tel : [];
   const epostalar = Array.isArray(i.iletisim_eposta) ? i.iletisim_eposta : [];
   const benzer = ilanlar.filter(x=>x.kod!==i.kod && (x.ilce===i.ilce||x.kategori===i.kategori)).slice(0,3);
   const ld=[{'@context':'https://schema.org','@type':'JobPosting',title:i.baslik,description:i.aciklama,
-      datePosted:i.tarih,employmentType:i.calisma==='Tam zamanlı'?'FULL_TIME':'PART_TIME',
-      hiringOrganization:{'@type':'Organization',name:'Ankara İş İlanı',sameAs:SITE},
-      jobLocation:{'@type':'Place',address:{'@type':'PostalAddress',addressLocality:i.ilce,addressRegion:'Ankara',addressCountry:'TR',streetAddress:i.semt}},
+      datePosted:i.tarih,validThrough:ilanSon(i).toISOString(),employmentType:/yarı/i.test(i.calisma)&&/tam/i.test(i.calisma)?['FULL_TIME','PART_TIME']:i.calisma==='Tam zamanlı'?'FULL_TIME':'PART_TIME',
+      hiringOrganization:{'@type':'Organization',name:'confidential'},  /* işveren adı yayınlanmıyor; Google'ın istediği değer */
+      jobLocation:{'@type':'Place',address:{'@type':'PostalAddress',addressLocality:/^Ankara/.test(i.ilce)?'Ankara':i.ilce,addressRegion:'Ankara',addressCountry:'TR',...(i.semt&&i.semt!==i.ilce?{streetAddress:i.semt}:{})}},
       directApply:false,inLanguage:'tr-TR',
       identifier:{'@type':'PropertyValue',name:'Ankara İş İlanı',value:i.kod}},
     yolIzi([{ad:'Ana Sayfa',yol:''},{ad:'Güncel İlanlar',yol:'guncel-ilanlar.html'},{ad:i.baslik,yol:ilanYol(i)}])];
@@ -896,12 +961,12 @@ for (const i of ilanlar) {
       ?`<a class="dugme dugme-sari" href="tel:${telAdres(tels[0])}" data-yer="ilan_ust_ara" data-ilan-kodu="${kac(i.kod)}">İşvereni arayın ${IK.ok}</a><a class="dugme dugme-hat" href="#basvuru-formu" data-yer="basvuru_forma_git">Formla başvurun</a>`
       :`<a class="dugme dugme-sari" href="#basvuru-formu" data-yer="basvuru_forma_git">Bu ilana başvurun ${IK.ok}</a><a class="dugme dugme-hat" href="../guncel-ilanlar.html">Diğer ilanlar</a>`)})}
 <section class="bolum">
-  <div class="kap ikili">
+  <div class="kap ikili ikili-esit">
     <div class="panel">
       <h2 style="font-size:1.35rem">İlan bilgileri</h2>
 ${ilanLead(i.aciklama).kalan?`      <p>${kac(ilanLead(i.aciklama).kalan)}</p>
 `:''}      <ul class="kontrol" style="gap:.7rem;grid-template-columns:1fr">
-        <li style="grid-template-columns:1fr"><span><strong>Konum:</strong> ${kac(i.semt)}, ${kac(i.ilce)} / Ankara</span></li>
+        <li style="grid-template-columns:1fr"><span><strong>Konum:</strong> ${kac(ilanYer(i))}</span></li>
         <li style="grid-template-columns:1fr"><span><strong>Çalışma şekli:</strong> ${kac(i.calisma)}</span></li>
 ${i.vardiya?`        <li style="grid-template-columns:1fr"><span><strong>Vardiya:</strong> ${kac(i.vardiya)}</span></li>`:''}
         <li style="grid-template-columns:1fr"><span><strong>Sigorta:</strong> ${i.sigorta?'İşveren tarafından yapılır':'İlanda belirtilmemiş'}</span></li>
@@ -922,7 +987,7 @@ ${epostalar.map(e=>`        <li style="grid-template-columns:1fr"><span><strong>
     </div>
   </div>
 </section>
-<section class="bolum" id="basvuru-formu">
+${meslekBolumu(i)}<section class="bolum" id="basvuru-formu">
   <div class="kap">
     <div class="panel panel-form basvuru-panel">
       <form class="form" id="basvuru-form" data-ilan-kodu="${kac(i.kod)}" data-ilan-baslik="${kac(i.baslik)}" novalidate>
@@ -951,8 +1016,8 @@ ${benzer.map(b=>satir(b,'../')).join('\n')}
   </div>
 </section>`:''}
 ${cagri('../')}`;
-  yaz(ilanYol(i), sayfa({baslik:`${i.baslik}: ${i.ilce}, Ankara`,
-    aciklama:`${i.ilce} ${i.semt} bölgesinde ${i.calisma.toLowerCase()} ${i.baslik.toLowerCase()} ilanı. ${i.sigorta?'Sigortalı çalışma. ':''}Aday para ödemez.`,
+  yaz(ilanYol(i), sayfa({baslik:`${i.baslik}: ${ilanIlce(i)}`,
+    aciklama:`${i.aciklama} Aday para ödemez.`,
     yol:ilanYol(i),ld,k:'../',govde}));
 }
 
@@ -966,7 +1031,7 @@ yaz('404.html', sayfa({baslik:'Sayfa bulunamadı | Ankara İş İlanı',aciklama
 
 /* ——— 11. SITEMAP ——— */
 const sayfalar=[
-  ['',1.0,'daily'],['guncel-ilanlar.html',0.95,'daily'],['genel-ilanlar.html',0.9,'daily'],['ilan-ver.html',0.9,'monthly'],
+  ['',1.0,'daily'],['guncel-ilanlar.html',0.95,'daily'],['ilan-ver.html',0.9,'monthly'],
   ['hakkimizda.html',0.6,'monthly'],['iletisim.html',0.6,'monthly'],['ek-is-ilanlari.html',0.8,'weekly'],['evde-paketleme-isi.html',0.8,'weekly'],['gizlilik.html',0.3,'yearly'],['reklam-aydinlatmasi.html',0.3,'yearly'],
   ...yazi.map(y=>[yaziYol(y),0.7,'monthly']),
   ...ilanlar.map(i=>[ilanYol(i),0.7,'weekly'])];
@@ -976,4 +1041,4 @@ ${sayfalar.map(([s,p,f])=>{ const y=yazi.find(x=>yaziYol(x)===s); const g=y&&yaz
   return `  <url><loc>${SITE}/${s.replace(/\.html$/,'')}</loc><lastmod>${y?(y.guncelleme||y.tarih):bugun}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority>${g?`<image:image><image:loc>${SITE}/${g.jpg.replace(/&/g,'&amp;')}</image:loc></image:image>`:''}</url>`; }).join('\n')}
 </urlset>`);
 
-console.log(`✓ üretildi: ana sayfa · güncel · genel · hakkımızda · iletişim · ilan ver · gizlilik · 2 rehber kategorisi · ${yazi.length} yazı · ${ilanlar.length} ilan sayfası · sitemap (${sayfalar.length} adres)`);
+console.log(`✓ üretildi: ana sayfa · güncel · genel · hakkımızda · iletişim · ilan ver · gizlilik · 2 rehber kategorisi · ${yazi.length} yazı · ${ilanlar.length} açık + ${tumIlanlar.length-ilanlar.length} kapalı ilan sayfası · sitemap (${sayfalar.length} adres)`);
