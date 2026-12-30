@@ -20,6 +20,7 @@
   "A-1500": "2026-12-28T10:01:39+03:00",
   "A-1501": "2026-12-28T11:23:43+03:00",
   "A-1502": "2026-12-29T10:01:42+03:00",
+  "A-1503": "2026-12-30T10:01:50+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -842,6 +843,16 @@
    "mesaj": "elle-A-1502",
    "site": "https://ankaraisilani.com/ilan/klima-montaj-teknisyeni-a-1502",
    "zaman": "2026-12-29T10:01:41+03:00"
+  },
+  "A-1503": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1642926191215175&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4063392004872798590",
+   "instagram": "https://www.instagram.com/p/DhkEVpsm3eh/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7543934288375738369/",
+   "mesaj": "elle-A-1503",
+   "site": "https://ankaraisilani.com/ilan/asci-a-1503",
+   "zaman": "2026-12-30T10:01:49+03:00"
   }
  }
 }
