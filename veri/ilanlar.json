@@ -1,6 +1,32 @@
 {
-  "guncelleme": "2026-12-29",
+  "guncelleme": "2026-12-30",
   "ilanlar": [
+    {
+      "baslik": "Aşçı",
+      "ilce": "Kahramankazan",
+      "semt": "Saray",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "yeme-icme",
+      "sigorta": true,
+      "yemek": false,
+      "servis": true,
+      "tecrube": true,
+      "ucret": "50.000 TL",
+      "iletisim_tel": [
+        "0535 799 38 06"
+      ],
+      "aciklama": "Kahramankazan Saray'da aşçı aranıyor! Sigorta ve servis var. Servis güzergâhı: Batıkent veya İstanbul Yolu metrosu. Görev: Yemek hazırlığı, yemek ve çay servisi. Ev yemeklerinde tecrübeli adaylar tercih ediliyor.",
+      "maddeler": [
+        "Sigorta ve servis var",
+        "Servis güzergâhı: Batıkent veya İstanbul Yolu metrosu",
+        "Görev: Yemek hazırlığı, yemek ve çay servisi",
+        "Ev yemeklerinde tecrübeli adaylar tercih ediliyor"
+      ],
+      "kod": "A-1503",
+      "kaynak": "elle",
+      "tarih": "2026-12-30"
+    },
     {
       "baslik": "Klima montaj teknisyeni",
       "ilce": "Etimesgut",
