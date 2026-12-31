@@ -21,6 +21,7 @@
   "A-1501": "2026-12-28T11:23:43+03:00",
   "A-1502": "2026-12-29T10:01:42+03:00",
   "A-1503": "2026-12-30T10:01:50+03:00",
+  "A-1504": "2026-12-31T10:01:45+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -860,6 +861,16 @@
    "mesaj": "elle-A-1503",
    "site": "https://ankaraisilani.com/ilan/asci-a-1503",
    "zaman": "2026-12-30T10:01:49+03:00"
+  },
+  "A-1504": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1644059074435220&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4064116754514513130",
+   "instagram": "https://www.instagram.com/p/DhmpJLFjnJl/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7544296665751670784/",
+   "mesaj": "elle-A-1504",
+   "site": "https://ankaraisilani.com/ilan/ev-yardimcisi-a-1504",
+   "zaman": "2026-12-31T10:01:44+03:00"
   }
  }
 }
