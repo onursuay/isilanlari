@@ -2976,6 +2976,135 @@
     "alt": "Atölyede deneyimli bir çalışanla birlikte iş başında öğrenen genç",
     "baslik": "İş başında deneyim kazanan genç bir çalışan"
    }
+  },
+  {
+   "slug": "iskur-kurslari-ankara",
+   "kategori": "ek-is-ilanlari",
+   "baslik": "İŞKUR Kursları Ankara: Şartlar, Süre Ve Günlük Ödenek",
+   "ozet": "İŞKUR mesleki eğitim kurslarına kimler katılabilir? Katılım şartları, kurs süresi, günlük ödenek tutarları, sigorta, belge ve Ankara'da başvuru yolları.",
+   "lead": "İŞKUR kursları ücretsizdir; katılımcıya fiilen katıldığı gün için günlük ödenek verilir.",
+   "tarih": "2027-01-01",
+   "okuma": 6,
+   "bolumler": [
+    {
+     "h": "İŞKUR Mesleki Eğitim Kursu Nedir?",
+     "p": [
+      "İŞKUR'un resmî sayfasına göre mesleki eğitim kursları, mesleği olmayanlara meslek kazandırmak ve mesleği olanların becerilerini geliştirmek için düzenlenir. Amaç, katılımcının iş bulma şansını artırmaktır.",
+      "Kurs, kendiliğinden bir iş garantisi sayılmaz. İŞKUR sayfasında engelli kursiyerler için hem istihdam garantili hem de istihdam garantisiz kurslardan söz edilir ve ödenek tutarı bu ayrıma göre değişir."
+     ]
+    },
+    {
+     "h": "Kimler Katılabilir?",
+     "p": [
+      "İŞKUR sayfasında yazılı şartların özeti aşağıdadır. Her mesleğin ayrıca kendine özgü şartı olabilir; başvurmadan önce kursun duyurusunu okuyun."
+     ],
+     "liste": [
+      "İŞKUR'a işsiz olarak kayıtlı olmak ve en az 15 yaşında olmak.",
+      "Mesleğin özel şartlarını taşımak.",
+      "Daha önce aynı kursu ya da programı tamamlamamış olmak.",
+      "İŞKUR'un iş ve meslek danışmanlığı hizmetinden yararlanmak.",
+      "Emekli olmamak.",
+      "Kursu yürüten yüklenicinin birinci ya da ikinci derece kan hısmı ya da eşi olmamak.",
+      "Kursa katılımı engelleyen bir yaptırım altında olmamak."
+     ]
+    },
+    {
+     "h": "Süre Ve Katılım Sınırı",
+     "liste": [
+      "<strong>Günlük süre:</strong> günde en az beş, en fazla sekiz saat.",
+      "<strong>Haftalık süre:</strong> haftada altı günü geçmez.",
+      "<strong>Toplam süre:</strong> bir kursun toplam süresi 160 fiili günü geçemez.",
+      "<strong>Katılım sınırı:</strong> aynı mesleki eğitim kursundan ya da işbaşı eğitim programından bir kişi en fazla ikişer kez yararlanabilir; kurs ve programlardan toplam yararlanma sayısı üçü geçemez."
+     ]
+    },
+    {
+     "h": "Günlük Ödenek Ne Kadar?",
+     "p": [
+      "İŞKUR sayfasında kursiyere fiilen katıldığı gün için günlük ödenek verildiği yazılıdır. Tutarlar sayfada aşağıdaki gibidir (1 Ocak 2027'de okundu; sayfada güncelleme tarihi yoktur, bu yüzden başvuru öncesinde güncel tutarı kontrol edin)."
+     ],
+     "liste": [
+      "<strong>İş arayan statüsündeki kursiyer:</strong> günlük 1.079,83 TL.",
+      "<strong>İşsizlik ödeneği alan kursiyer:</strong> günlük 539,91 TL.",
+      "<strong>Her Meslekte Kadın Eli Projesi kapsamındaki kadın kursiyer:</strong> iş arayan statüsünde günlük 1.403,78 TL, işsizlik ödeneği alanlarda günlük 701,89 TL.",
+      "<strong>Engelli kursiyer:</strong> istihdam garantisiz kurslarda günlük 323,95 TL, istihdam garantili kurslarda günlük 431,93 TL."
+     ]
+    },
+    {
+     "h": "Sigorta, Ücret Ve Belge",
+     "liste": [
+      "<strong>Ücret:</strong> katılımcı kurs için ücret ödemez.",
+      "<strong>Sigorta:</strong> İŞKUR, kurs süresince genel sağlık sigortası ile iş kazası ve meslek hastalığı sigortası primlerini karşılar.",
+      "<strong>Belge:</strong> kursu tamamlayanlara Milli Eğitim Bakanlığı ya da bir üniversite tarafından onaylı kurs bitirme belgesi verilir."
+     ]
+    },
+    {
+     "h": "Ankara'da Nasıl Başvurulur?",
+     "p": [
+      "İŞKUR sayfasına göre başvuru, 81 ildeki İl Müdürlüklerinden, hizmet merkezlerinden ya da İŞKUR e-Şube üzerinden yapılır. Ankara'da hangi birime gideceğinizi, adres ve telefonlarıyla birlikte <a href=\"/yazi/iskur-kayit-ankara\">İŞKUR kaydı ve Ankara hizmet merkezleri</a> yazısında bulabilirsiniz. İŞKUR iletişim hattı 444 75 87'dir.",
+      "Sıra şöyledir: önce İŞKUR kaydınızın aktif olduğunu kontrol edin, danışmanınızla görüşün, ardından kurs duyurularından size uygun mesleği seçip başvurun. Kursu beklerken ilan aramaya devam etmek isterseniz <a href=\"/guncel-ilanlar\">güncel ilanlar</a> sayfasına bakabilirsiniz."
+     ]
+    },
+    {
+     "h": "Kurs Mu, İşbaşı Eğitimi Mi?",
+     "p": [
+      "Hangi program size uyar sorusunun cevabı, bir mesleği yeni öğrenmek mi yoksa çalışarak deneyim kazanmak mı istediğinize bağlıdır. İşbaşı eğitim programının şartları, süresi ve ödeneği için <a href=\"/yazi/iskur-isbasi-egitim-programi\">İŞKUR işbaşı eğitim programı</a> yazısına bakın. Geçici gelir sağlayan başka bir program için <a href=\"/yazi/typ-basvuru-ankara\">TYP başvurusu</a> yazısı var."
+     ]
+    }
+   ],
+   "sss": [
+    {
+     "s": "İŞKUR kursları ücretli mi?",
+     "c": "Hayır. İŞKUR sayfasına göre katılımcı kurs için ücret ödemez; kursiyere katıldığı gün için günlük ödenek verilir."
+    },
+    {
+     "s": "İŞKUR kursuna kaç yaşında katılınır?",
+     "c": "İŞKUR sayfasına göre İŞKUR'a işsiz olarak kayıtlı ve en az 15 yaşında olmak gerekir."
+    },
+    {
+     "s": "İŞKUR kursu en fazla kaç gün sürer?",
+     "c": "Bir mesleki eğitim kursunun toplam süresi 160 fiili günü geçemez. Günlük süre en az beş, en fazla sekiz saattir."
+    },
+    {
+     "s": "Aynı kursa kaç kez katılabilirim?",
+     "c": "Aynı mesleki eğitim kursundan ya da işbaşı eğitim programından en fazla ikişer kez yararlanılabilir. Kurs ve programlardan toplam yararlanma sayısı üçü geçemez."
+    },
+    {
+     "s": "İŞKUR kursu bitince belge verilir mi?",
+     "c": "Evet. Kursu tamamlayanlara Milli Eğitim Bakanlığı ya da bir üniversite tarafından onaylı kurs bitirme belgesi verilir."
+    }
+   ],
+   "kisa": "İŞKUR mesleki eğitim kursları, İŞKUR'a işsiz olarak kayıtlı ve en az 15 yaşında olanlara ücretsiz meslek kazandırma ya da beceri geliştirme imkânı sunar. Başvuru, Ankara İl Müdürlüğünden, hizmet merkezlerinden ya da İŞKUR e-Şube üzerinden yapılır. Kursiyere, katıldığı gün için günlük ödenek verilir; İŞKUR, kurs süresince genel sağlık sigortası ile iş kazası ve meslek hastalığı sigortası primlerini karşılar.",
+   "uyari": "Bu yazı İŞKUR'un resmî sayfalarından 1 Ocak 2027'de derlenmiştir. Ödenek tutarları ve şartlar değişebilir; başvurudan önce İŞKUR'un güncel sayfasını kontrol edin.",
+   "anahtar": [
+    "işkur kursları",
+    "işkur mesleki eğitim kursu",
+    "işkur kurs başvurusu",
+    "işkur meslek edindirme kursları",
+    "işkur kursları ankara"
+   ],
+   "ilgili": [
+    "iskur-kayit-ankara",
+    "typ-basvuru-ankara",
+    "ankarada-ek-is-bulma-rehberi"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "İŞKUR: Mesleki Eğitim Kursları",
+     "url": "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/mesleki-egitim-kurslari/"
+    },
+    {
+     "ad": "İŞKUR: İş ve Meslek Danışmanlığı",
+     "url": "https://www.iskur.gov.tr/is-arayan/is-ve-meslek-danismanligi/"
+    },
+    {
+     "ad": "İŞKUR: Aktif İşgücü Programları",
+     "url": "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/"
+    }
+   ],
+   "gorsel": {
+    "alt": "Atölyede marangozluk uygulaması yapan kursiyerleri izleyen eğitmen",
+    "baslik": "Mesleki eğitim kursunda uygulamalı atölye çalışması"
+   }
   }
  ]
 }
