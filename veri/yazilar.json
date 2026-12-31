@@ -2858,6 +2858,124 @@
     "baslik": "TYP kapsamındaki işler çoğunlukla parklar gibi kamu alanlarında yürütülür."
    },
    "guncelleme": "2026-12-25"
+  },
+  {
+   "slug": "iskur-isbasi-egitim-programi",
+   "kategori": "ek-is-ilanlari",
+   "baslik": "İŞKUR İşbaşı Eğitim Programı: Şartlar, Süre Ve Ödenek",
+   "ozet": "İŞKUR işbaşı eğitim programı nedir? Katılım şartları, azami süreler, günlük cep harçlığı tutarları ve Ankara'da başvuru yolları.",
+   "lead": "İşbaşı eğitim programı, iş arayanlara mesleki deneyim kazandırır; katılımcıya günlük cep harçlığı ödenir.",
+   "tarih": "2027-01-01",
+   "okuma": 6,
+   "bolumler": [
+    {
+     "h": "İşbaşı Eğitim Programı Nedir?",
+     "p": [
+      "İŞKUR'un resmî sayfasında program, kayıtlı iş arayanlara mesleki deneyim kazandırmak ve iş bulma becerilerini artırmak için tanıtılır. Sayfanın sloganı \"Mesleki Deneyim Kazandırıyoruz\" cümlesidir.",
+      "Program bir iş garantisi vermez; deneyim kazandırma amacı taşır. Yeni bir mesleği derslerle öğrenmek isteyenler için <a href=\"/yazi/iskur-kurslari-ankara\">İŞKUR mesleki eğitim kursları</a> yazısındaki seçenek daha uygun olabilir."
+     ]
+    },
+    {
+     "h": "Kimler Katılabilir?",
+     "p": [
+      "İŞKUR sayfasında yazılı şartların özeti aşağıdadır. Şartlardan bazıları işverenle bağınıza ilişkin olduğu için programa başvurmadan önce hangi işverende deneyim kazanacağınızı bilmeniz gerekir."
+     ],
+     "liste": [
+      "İŞKUR'a işsiz olarak kayıtlı ve en az 15 yaşında olmak.",
+      "İşverenin birinci ya da ikinci derece kan hısmı ya da eşi olmamak.",
+      "Emekli olmamak.",
+      "Programın başlangıcından önceki bir yıl içinde, işverenin vergi numarasına kayıtlı iş yerlerinde sigortalı olmamak.",
+      "Aynı meslekte İŞKUR'dan daha önce kurs ya da program tamamlamamış olmak.",
+      "Katılımı engelleyen bir yaptırım altında olmamak.",
+      "Meslek danışmanlığı hizmeti almış olmak."
+     ]
+    },
+    {
+     "h": "Süre Ve Katılım Sınırı",
+     "liste": [
+      "<strong>Günlük ve haftalık süre:</strong> günde en az beş, en fazla sekiz saat; haftada altı günü ve 45 saati geçmez.",
+      "<strong>Azami süre:</strong> bilişim ve imalat iş yerlerinde ve sayfada listelenen mesleklerde en fazla 6 ay, diğer sektörlerde en fazla 3 ay.",
+      "<strong>Geleceğin meslekleri:</strong> siber güvenlik, bulut bilişim, oyun geliştirme ve kodlama gibi alanlarda 18-29 yaş arasındakiler en fazla 9 ay yararlanabilir.",
+      "<strong>Katılım sınırı:</strong> aynı kurs ya da programdan en fazla ikişer kez yararlanılabilir; toplam yararlanma sayısı üçü geçemez."
+     ]
+    },
+    {
+     "h": "Günlük Cep Harçlığı Ne Kadar?",
+     "p": [
+      "İŞKUR sayfasında katılımcıya katıldığı her gün için cep harçlığı ödendiği yazılıdır. Tutarlar sayfada aşağıdaki gibidir (1 Ocak 2027'de okundu; sayfada güncelleme tarihi yoktur, başvuru öncesinde güncel tutarı kontrol edin)."
+     ],
+     "liste": [
+      "<strong>Standart programlar:</strong> iş arayan günlük 1.079,83 TL; lise ve altı öğrenci günlük 809,87 TL; işsizlik ödeneği alan günlük 539,91 TL.",
+      "<strong>Geleceğin meslekleri programları:</strong> iş arayan günlük 1.403,78 TL; lise ve altı öğrenci günlük 1.052,83 TL; işsizlik ödeneği alan günlük 701,89 TL.",
+      "<strong>Artışlar:</strong> alanıyla uyumlu programa katılan meslek lisesi mezunlarına yüzde 30 artış uygulanır. Her Meslekte Kadın Eli Projesi kapsamında onaylı mesleklerde katılan kadınlara da yüzde 30 artış uygulanır."
+     ]
+    },
+    {
+     "h": "Ankara'da Nasıl Başvurulur?",
+     "p": [
+      "İŞKUR sayfasına göre başvuru, 81 ildeki İl Müdürlüklerinden, hizmet merkezlerinden ya da İŞKUR e-Şube üzerinden yapılır. Ankara birimlerinin adres ve telefonları için <a href=\"/yazi/iskur-kayit-ankara\">İŞKUR kaydı ve Ankara hizmet merkezleri</a> yazısına bakın. İŞKUR iletişim hattı 444 75 87'dir.",
+      "Başvuru sırası şöyle özetlenebilir: İŞKUR kaydınızı aktif tutun, danışmanınızla görüşün, şartlarınızı yukarıdaki listeyle karşılaştırın ve programı duyuran birimden başvuru bilgisini alın. İş ararken para isteyen aracılara karşı <a href=\"/yazi/sahte-is-ilani-nasil-anlasilir\">sahte iş ilanı</a> yazısındaki işaretlere bakın."
+     ]
+    },
+    {
+     "h": "Kurs, İşbaşı Ya Da TYP: Hangisi?",
+     "liste": [
+      "<strong>Mesleği derslerle öğrenmek isteyen:</strong> <a href=\"/yazi/iskur-kurslari-ankara\">mesleki eğitim kursu</a>.",
+      "<strong>Çalışarak deneyim kazanmak isteyen:</strong> işbaşı eğitim programı.",
+      "<strong>Kamu kurumlarında geçici çalışma isteyen:</strong> <a href=\"/yazi/typ-basvuru-ankara\">Toplum Yararına Program</a>."
+     ]
+    }
+   ],
+   "sss": [
+    {
+     "s": "İşbaşı eğitim programı kaç ay sürer?",
+     "c": "İŞKUR sayfasına göre bilişim ve imalat iş yerlerinde ve listelenen mesleklerde en fazla 6 ay, diğer sektörlerde en fazla 3 ay sürer. Geleceğin mesleklerinde 18-29 yaş arası katılımcılar 9 aya kadar yararlanabilir."
+    },
+    {
+     "s": "İşbaşı eğitim programında günlük ne kadar ödenir?",
+     "c": "Standart programlarda iş arayanlara günlük 1.079,83 TL, işsizlik ödeneği alanlara günlük 539,91 TL cep harçlığı ödenir. Tutarlar İŞKUR sayfasında 1 Ocak 2027'de bu şekildeydi."
+    },
+    {
+     "s": "İşbaşı eğitim programına kaç yaşında katılınır?",
+     "c": "İŞKUR'a işsiz olarak kayıtlı ve en az 15 yaşında olmak gerekir."
+    },
+    {
+     "s": "İşbaşı eğitim programı nereden başvurulur?",
+     "c": "İl Müdürlüklerinden, hizmet merkezlerinden ya da İŞKUR e-Şube üzerinden başvurulur. Ankara birimleri için İŞKUR kaydı yazımıza bakabilirsiniz."
+    }
+   ],
+   "kisa": "İŞKUR işbaşı eğitim programı, İŞKUR'a işsiz olarak kayıtlı ve en az 15 yaşında olanlara mesleki deneyim kazandırmayı amaçlar. Program çoğu sektörde en fazla 3 ay, bilişim ve imalat iş yerlerinde en fazla 6 ay sürer. Katılımcıya katıldığı gün için cep harçlığı ödenir; başvuru Ankara İl Müdürlüğünden, hizmet merkezlerinden ya da İŞKUR e-Şube üzerinden yapılır.",
+   "uyari": "Bu yazı İŞKUR'un resmî sayfalarından 1 Ocak 2027'de derlenmiştir. Şartlar ve tutarlar değişebilir; başvurudan önce İŞKUR'un güncel sayfasını kontrol edin.",
+   "anahtar": [
+    "işkur işbaşı eğitim programı",
+    "işbaşı eğitim programı şartları",
+    "işbaşı eğitim programı ödenek",
+    "işkur işbaşı ankara",
+    "işkur cep harçlığı"
+   ],
+   "ilgili": [
+    "iskur-kayit-ankara",
+    "typ-basvuru-ankara",
+    "sahte-is-ilani-nasil-anlasilir"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "İŞKUR: İşbaşı Eğitim Programları",
+     "url": "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/isbasi-egitim-programlari/"
+    },
+    {
+     "ad": "İŞKUR: Aktif İşgücü Programları",
+     "url": "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/"
+    },
+    {
+     "ad": "İŞKUR: İş ve Meslek Danışmanlığı",
+     "url": "https://www.iskur.gov.tr/is-arayan/is-ve-meslek-danismanligi/"
+    }
+   ],
+   "gorsel": {
+    "alt": "Atölyede deneyimli bir çalışanla birlikte iş başında öğrenen genç",
+    "baslik": "İş başında deneyim kazanan genç bir çalışan"
+   }
   }
  ]
 }
