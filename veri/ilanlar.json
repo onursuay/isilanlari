@@ -1,6 +1,32 @@
 {
-  "guncelleme": "2026-12-30",
+  "guncelleme": "2026-12-31",
   "ilanlar": [
+    {
+      "baslik": "Ev yardımcısı",
+      "ilce": "Çankaya",
+      "semt": "Beytepe",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "temizlik",
+      "sigorta": false,
+      "yemek": false,
+      "servis": false,
+      "tecrube": true,
+      "ucret": "40.000 TL",
+      "iletisim_tel": [
+        "0544 547 79 05"
+      ],
+      "aciklama": "Çankaya Beytepe'de ev yardımcısı aranıyor! Haftada 5 gün, 08.30 - 17.30. Görev: Temizlik, ütü ve çeşitli yemekler. Hijyenik, titiz, pratik ve güler yüzlü adaylar tercih ediliyor. Başvurular yalnızca WhatsApp üzerinden.",
+      "maddeler": [
+        "Haftada 5 gün, 08.30 - 17.30",
+        "Görev: Temizlik, ütü ve çeşitli yemekler",
+        "Hijyenik, titiz, pratik ve güler yüzlü adaylar tercih ediliyor",
+        "Başvurular yalnızca WhatsApp üzerinden"
+      ],
+      "kod": "A-1504",
+      "kaynak": "elle",
+      "tarih": "2026-12-31"
+    },
     {
       "baslik": "Aşçı",
       "ilce": "Kahramankazan",
