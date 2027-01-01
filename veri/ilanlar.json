@@ -1,6 +1,33 @@
 {
-  "guncelleme": "2026-12-31",
+  "guncelleme": "2027-01-01",
   "ilanlar": [
+    {
+      "baslik": "Tatil paketi tanıtım danışmanı",
+      "ilce": "Beypazarı",
+      "semt": "Beypazarı",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "hizmet",
+      "sigorta": false,
+      "yemek": false,
+      "servis": false,
+      "tecrube": false,
+      "ucret": "",
+      "iletisim_tel": [
+        "0552 499 73 07"
+      ],
+      "aciklama": "Beypazarı'nda tatil paketi tanıtım danışmanı aranıyor! Prim sistemiyle çalışma. Konaklama imkânı var. Havuz, termal havuz ve spor salonu ücretsiz. Görev: Konaklayan ailelere rehberlik ve tatil paketi tanıtımı. Tecrübe şartı yok.",
+      "maddeler": [
+        "Prim sistemiyle çalışma",
+        "Konaklama imkânı var",
+        "Havuz, termal havuz ve spor salonu ücretsiz",
+        "Görev: Konaklayan ailelere rehberlik ve tatil paketi tanıtımı",
+        "Tecrübe şartı yok"
+      ],
+      "kod": "A-1505",
+      "kaynak": "elle",
+      "tarih": "2027-01-01"
+    },
     {
       "baslik": "Ev yardımcısı",
       "ilce": "Çankaya",
