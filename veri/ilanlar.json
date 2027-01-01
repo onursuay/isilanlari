@@ -2,6 +2,26 @@
   "guncelleme": "2027-01-01",
   "ilanlar": [
     {
+      "baslik": "Aşçı / mutfak personeli",
+      "ilce": "Kahramankazan",
+      "semt": "Kahramankazan",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "yeme-icme",
+      "sigorta": false,
+      "yemek": true,
+      "servis": false,
+      "tecrube": true,
+      "ucret": "",
+      "iletisim_tel": [
+        "0541 395 85 00"
+      ],
+      "kod": "A-1506",
+      "aciklama": "Kahramankazan'da aşçı / mutfak personeli aranıyor! Yemek var. Tecrübeli adaylar tercih ediliyor.",
+      "kaynak": "kaynak-hesap",
+      "tarih": "2027-01-01"
+    },
+    {
       "baslik": "Tatil paketi tanıtım danışmanı",
       "ilce": "Beypazarı",
       "semt": "Beypazarı",
