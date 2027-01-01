@@ -60,9 +60,11 @@ const IK_FORM = '<svg viewBox="0 0 48 48" fill="none" stroke="#F5B921" stroke-wi
 // 25.12.2026 Owner kararı (22.12'yi değiştirir): pozisyona uygun fotoğraf; eşleşme ya da dosya yoksa STANDART figür (personel.jpg).
 // Eşleşme yalnız ilan başlığından yapılır (kategoriye güvenilmez: "yeme-icme" içinde garson da aşçı da var); sıra önemlidir.
 const POZISYON_FOTO = [
-  [/acil tıp|paramedik|ambulans/i, 'personel'],  // 26.12.2026: 'teknisyen' kalıbı ATT ilanına tesisatçı fotoğrafı veriyordu; sağlık pozisyonu için uygun kütüphane fotoğrafı yok, ortak figür
+  [/acil tıp|paramedik|ambulans/i, 'saglik'],  // 01.01.2027: sağlık fotoğrafı eklendi; 'teknisyen' kalıbından önce kalmalı
+  [/ev yardımcı|yatılı yardımcı|ev işleri/i, 'ev-yardimcisi'], [/vale|otopark/i, 'vale'], [/ürün çekim|\bmodel\b|manken/i, 'model'],
+  [/tanıtım|danışman/i, 'danisman'],
   [/bulaşık/i, 'bulasikci'], [/aşçı|mutfak|kebap|döner|pide|lahmacun|pizza|izgara/i, 'asci'], [/barista/i, 'barista'], [/baklava|kadayıf|tatlı|pasta/i, 'tatli-usta'],
-  [/garson|salon|komi|runner/i, 'yeme-icme'], [/kasiyer/i, 'kasiyer'],
+  [/garson|salon|komi|runner|restoran personeli/i, 'yeme-icme'], [/kasiyer/i, 'kasiyer'],
   [/host|hostes|ön büro|resepsiyon/i, 'hizmet'],
   [/kuruyemiş|tezgâh|tezgah|satış|mağaza|market|reyon/i, 'satis'], [/temizlik|kat görevlisi/i, 'temizlik'],
   [/kurye/i, 'kurye'], [/şoför|şöför|sürücü/i, 'sofor'], [/depo|forklift|paketçi|peketçi/i, 'lojistik'],
