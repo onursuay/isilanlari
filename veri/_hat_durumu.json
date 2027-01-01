@@ -869,7 +869,18 @@
  },
  "li_bekleyen": [],
  "son_kod": 1506,
- "sosyal_bekleyen": {},
+ "sosyal_bekleyen": {
+  "A-1506": {
+   "deneme": 0,
+   "facebook": "https://www.facebook.com/photo.php?fbid=1646127904228337&set=a.469380725236400&type=3",
+   "hikaye_deneme": 1,
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "instagram": "https://www.instagram.com/p/DhqOAEMH2uD/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7544799933476810752/",
+   "mesaj": "elle-A-1506",
+   "platform": "elle"
+  }
+ },
  "tekrar": {
   "elle-yeni-tasarim-A-1490": {
    "facebook": "https://www.facebook.com/photo.php?fbid=1634319338742527&set=a.469380725236400&type=3",
