@@ -23,6 +23,7 @@
   "A-1503": "2026-12-30T10:01:50+03:00",
   "A-1504": "2026-12-31T10:01:45+03:00",
   "A-1505": "2027-01-01T10:01:59+03:00",
+  "A-1506": "2027-01-01T19:25:48+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -869,18 +870,7 @@
  },
  "li_bekleyen": [],
  "son_kod": 1506,
- "sosyal_bekleyen": {
-  "A-1506": {
-   "deneme": 0,
-   "facebook": "https://www.facebook.com/photo.php?fbid=1646127904228337&set=a.469380725236400&type=3",
-   "hikaye_deneme": 1,
-   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
-   "instagram": "https://www.instagram.com/p/DhqOAEMH2uD/",
-   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7544799933476810752/",
-   "mesaj": "elle-A-1506",
-   "platform": "elle"
-  }
- },
+ "sosyal_bekleyen": {},
  "tekrar": {
   "elle-yeni-tasarim-A-1490": {
    "facebook": "https://www.facebook.com/photo.php?fbid=1634319338742527&set=a.469380725236400&type=3",
@@ -1075,6 +1065,16 @@
    "mesaj": "elle-A-1505",
    "site": "https://ankaraisilani.com/ilan/tatil-paketi-tanitim-danismani-a-1505",
    "zaman": "2027-01-01T10:01:58+03:00"
+  },
+  "A-1506": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1646127904228337&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4065125477102064906",
+   "instagram": "https://www.instagram.com/p/DhqOAEMH2uD/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7544799933476810752/",
+   "mesaj": "elle-A-1506",
+   "site": "https://ankaraisilani.com/ilan/asci-mutfak-personeli-a-1506",
+   "zaman": "2027-01-01T19:25:47+03:00"
   }
  }
 }
