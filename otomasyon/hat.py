@@ -13,10 +13,10 @@ Gizlilik: depo herkese açık. Durum dosyasına yalnız kimlik/karar/gerekçe ya
 Günlük çıktıda yalnız sayılar ve ilan kodları yer alır.
 """
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bildirim_eposta, form_kaynagi, grup_kaynagi, suzgec, toplayici  # noqa: E402
+import bildirim_eposta, form_kaynagi, grup_kaynagi, kaynak_hesap, suzgec, toplayici  # noqa: E402
 
 KOK = toplayici.KOK
 ILANLAR = os.path.join(KOK, "veri", "ilanlar.json")
@@ -397,7 +397,7 @@ def elle_ilan(girdi):
     if onceki:
         raise SystemExit(f"aynı ilan zaten yayında ({onceki})")
     son = max([int(re.sub(r"\D", "", v["kod"])) for v in veri["ilanlar"]] + [int(durum.get("son_kod", 0))]) + 1
-    i.update({"kod": f"A-{son}", "aciklama": i.get("aciklama") or suzgec.aciklama_kur(i), "kaynak": "elle", "tarih": bugun})
+    i.update({"kod": f"A-{son}", "aciklama": i.get("aciklama") or suzgec.aciklama_kur(i), "kaynak": girdi.get("kaynak") or "elle", "tarih": bugun})
     veri["ilanlar"] = [i] + veri["ilanlar"]
     veri["guncelleme"] = bugun
     json.dump(veri, open(ILANLAR, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -448,6 +448,68 @@ def zamanli():
         break
 
 
+KAYNAK_SAATLERI = ("12:00", "19:00")  # Owner 01.01.2027: günde 2 ilan, öğle ve akşam (kuyruk + kaynak hesaplar)
+KAYNAK_HATASI = []
+
+
+def yakin_ilan(i, ilanlar):
+    """Kaynak hesap ilanı için daha sıkı mükerrer denetimi: ortak telefon + ilçe + kategori ve unvan sözcüğünün
+    ek almış hâli ("Şoför" ile "Kurtarıcı şoförü"). Görselden okunan unvan kısalabildiği için gerekir."""
+    tel, sozcuk = _telefonlar(i), set(_sade(i.get("baslik")).split()) - GENEL_SOZCUK
+    for v in ilanlar:
+        diger = set(_sade(v.get("baslik")).split()) - GENEL_SOZCUK
+        if (tel & _telefonlar(v) and all(_sade(v.get(a)) == _sade(i.get(a)) for a in ("ilce", "kategori"))
+                and any(len(min(a, b, key=len)) >= 4 and (a.startswith(b) or b.startswith(a)) for a in sozcuk for b in diger)):
+            return v["kod"]
+    return None
+
+
+def kaynak_sec(havuz, ilanlar, kuyruk, simdi):
+    """Sırası gelen saatte yayınlanacak kaynak hesap adayını seçer: (gönderi kimliği, ilan) ya da None.
+    Günde en çok 2 ilan: kuyruktan ve kaynaktan o gün çıkanlar birlikte sayılır. Daha önce yayınlanmış ya da
+    kuyrukta bekleyen ilan elenir (havuz kaydı güncellenir). En yeni gönderi önce."""
+    bugun, saat = simdi.strftime("%Y-%m-%d"), simdi.strftime("%H:%M")
+    hedef = sum(saat >= s for s in KAYNAK_SAATLERI)
+    if sum(i.get("tarih") == bugun and i.get("kaynak") in ("elle", "kaynak-hesap") for i in ilanlar) >= hedef:
+        return None
+    sirada = [dict(k["ilan"], kod="kuyrukta") for k in kuyruk]
+    sinir = simdi - timedelta(days=kaynak_hesap.TAZE_GUN)
+    for kimlik, v in sorted(havuz.items(), key=lambda x: x[1]["zaman"], reverse=True):
+        if v["durum"] != "aday" or toplayici.iso(v["zaman"]) < sinir:
+            continue
+        while v["ilanlar"]:
+            onceki = ayni_ilan(v["ilanlar"][0], ilanlar + sirada) or yakin_ilan(v["ilanlar"][0], ilanlar + sirada)
+            if not onceki:
+                return kimlik, v["ilanlar"][0]
+            v.setdefault("elenen", []).append(f"{v['ilanlar'].pop(0)['baslik']}: aynı ilan ({onceki})")
+        v["durum"] = "bitti"
+    return None
+
+
+def kaynak_yayinla(simdi=None):
+    """Kaynak havuzundan en çok bir ilan yayınlar (elle yayınla aynı yol ve aynı kapılar). Hata veren aday bir daha
+    denenmez ve tur hata verir; öteki adaylar sonraki turda sırayla çıkar."""
+    simdi = simdi or datetime.now(toplayici.TR)
+    havuz = kaynak_hesap.havuz_oku()
+    if not havuz:
+        return
+    veri = json.load(open(ILANLAR, encoding="utf-8"))
+    kuyruk = json.load(open(ZAMANLI, encoding="utf-8")).get("ilanlar", []) if os.path.exists(ZAMANLI) else []
+    secim = kaynak_sec(havuz, veri["ilanlar"], kuyruk, simdi)
+    if not secim:
+        kaynak_hesap.havuz_yaz(havuz)
+        return
+    kimlik, ilan = secim
+    v = havuz[kimlik]
+    v["ilanlar"].pop(0)
+    v["durum"] = "aday" if v["ilanlar"] else "bitti"
+    kaynak_hesap.havuz_yaz(havuz)  # önce işaretle: yayın yarıda kalırsa aynı aday her turda yeniden denenmez
+    try:
+        elle_ilan({"ilan": ilan, "not": "kaynak hesap", "kaynak": "kaynak-hesap"})
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        KAYNAK_HATASI.append(f"{v['hesap']} · {ilan.get('baslik')}: {type(e).__name__}: {str(e)[:160]}")
+
+
 def bekleyen_paylasim(yayinci, durum, veri):
     bekleyen = durum.get("sosyal_bekleyen") or {}
     if not bekleyen:
@@ -490,6 +552,7 @@ if __name__ == "__main__":
         {"hazirlik": hazirlik, "yayinla": yayinla, "sinama": sinama}[mod]()
         if mod == "yayinla":
             zamanli()
+            kaynak_yayinla()
     # grup taraması (Mac) bayat ya da hatalıysa tur DÜŞMEZ (öteki kaynaklar çalışıyor); uyarı dosyası VPS
     # çalıştırıcısına bırakılır, o da günde en çok bir kez Telegram'a yazar (27.11.2026)
     uyari = os.environ.get("ILAN_GRUP_UYARI_DOSYA")
@@ -498,6 +561,8 @@ if __name__ == "__main__":
             open(uyari, "w", encoding="utf-8").write(toplayici.GRUP_HATASI)
         elif os.path.exists(uyari):
             os.remove(uyari)
+    if KAYNAK_HATASI:
+        raise SystemExit("KAYNAK İLANI YAYINLANAMADI: " + " | ".join(KAYNAK_HATASI))
     if SOSYAL_HATASI:  # paylaşılamayan kanal sonraki koşuda yeniden denenir; tur hata verir ki Telegram'a düşsün
         raise SystemExit("SOSYAL PAYLAŞIM: " + " | ".join(SOSYAL_HATASI))
     if toplayici.KUTU_HATASI:

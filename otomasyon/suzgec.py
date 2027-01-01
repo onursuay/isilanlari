@@ -68,6 +68,9 @@ MEVKILER = [
     (r"kurye\w*|motokurye\w*", "Kurye", "lojistik"),
     (r"paketçi\w*|peketçi\w*", "Paketçi", "lojistik"),
     # "şoförlüğü olan", "sürücü belgesi" şarttır, pozisyon değildir (27.11.2026: tesisat ilanı ikinci bir "Şoför" ilanı sanıldı)
+    (r"ambulans (şoför|sürücü)\w*", "Ambulans sürücüsü", "lojistik"),
+    (r"paramedik\w*", "Paramedik", "hizmet"),
+    (r"acil tıp teknisyen\w*", "Acil tıp teknisyeni", "hizmet"),
     (r"şoför(?!lü)\w*|şöför(?!lü)\w*|sürücü(?!\s*belge)\w*|servis şoför\w*", "Şoför", "lojistik"),
     (r"güvenlik (görevli|personel)\w*", "Güvenlik görevlisi", "hizmet"),
     (r"(ön büro|resepsiyon)\w*", "Ön büro / resepsiyon görevlisi", "ofis"),
@@ -93,6 +96,7 @@ SEMTLER = {  # yalnız doğruluğundan emin olunan eşlemeler
     "Kızılay": "Çankaya", "Bahçelievler": "Çankaya", "Çukurambar": "Çankaya", "Balgat": "Çankaya",
     "Söğütözü": "Çankaya", "Dikmen": "Çankaya", "Sıhhiye": "Çankaya", "Tunalı": "Çankaya",
     "Çayyolu": "Çankaya", "Ümitköy": "Çankaya", "Yaşamkent": "Çankaya",
+    "Beysukent": "Çankaya", "İncek": "Gölbaşı", "Akdere": "Mamak",
     "Çakırlar": "Yenimahalle", "Ostim": "Yenimahalle", "İvedik": "Yenimahalle", "Batıkent": "Yenimahalle", "Demetevler": "Yenimahalle",
     "Macunköy": "Yenimahalle", "Gimat": "Yenimahalle", "Yenikent": "Sincan", "Temelli": "Sincan",
     "Eryaman": "Etimesgut", "Bağlıca": "Etimesgut", "Etlik": "Keçiören", "Kalaba": "Keçiören",
