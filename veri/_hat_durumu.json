@@ -432,6 +432,13 @@
    "konusma": "eposta",
    "zaman": "2026-11-27T11:05:12+0000"
   },
+  "eposta_01ebad5209b41e76ad79": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "c86f6901bb3df266",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T11:00:32+0000"
+  },
   "eposta_0350e9ffea54e430a530": {
    "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
    "iz": "0276a2094736099e",
@@ -452,6 +459,27 @@
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-22T12:58:52+0000"
+  },
+  "eposta_1c9a02190cd6751faf09": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "6b7ea0a1f7ad47c7",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T08:40:04+0000"
+  },
+  "eposta_1cdfc9c108b513893e3f": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "eddbac0452395699",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T14:20:02+0000"
+  },
+  "eposta_1e5712c0bfaca799a213": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "4e5f6b5ff5020746",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-30T13:00:10+0000"
   },
   "eposta_2b9b66c7ff403fdfdeaa": {
    "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
@@ -474,6 +502,13 @@
    "konusma": "eposta",
    "zaman": "2026-12-22T13:25:59+0000"
   },
+  "eposta_389b5f862169ee79d353": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "410e528cc05b26b5",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T12:40:22+0000"
+  },
   "eposta_39bd483e3f83decbc8ab": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "507179d03411d469",
@@ -487,6 +522,13 @@
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-17T04:56:18+0000"
+  },
+  "eposta_3ed7bdfee8c929ecf821": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "68b977ebfce3113f",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T11:20:27+0000"
   },
   "eposta_42eb8704a4cef2f480d6": {
    "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
@@ -502,6 +544,20 @@
    "konusma": "eposta",
    "zaman": "2026-12-07T04:07:05+0000"
   },
+  "eposta_4bfc07fb8bd8705f0eed": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "9f76953f19d7c63b",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T08:00:04+0000"
+  },
+  "eposta_531b4ac25a1c0c508f04": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "532a8a5f34fa8bc1",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T07:20:03+0000"
+  },
   "eposta_5338c863b0d1ff259f3d": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "2a0c859b7b54eec3",
@@ -509,12 +565,47 @@
    "konusma": "eposta",
    "zaman": "2026-12-08T10:24:23+0000"
   },
+  "eposta_53fc30f1c7d73d313d8a": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "61f832dbdbea9991",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T08:00:02+0000"
+  },
+  "eposta_57b5c798b638a37a8e63": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "701f8f4166a00511",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T06:00:24+0000"
+  },
+  "eposta_5c879c9fc8c9cbbfea7d": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "8e2e5532d6e9c122",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T06:00:26+0000"
+  },
+  "eposta_68b210ef60b55557b0ac": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "60ba6bca55957f36",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T11:00:04+0000"
+  },
   "eposta_6ab1272020bea67b6f11": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "5b679f854ab99fbc",
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-23T01:06:08+0000"
+  },
+  "eposta_6e18367a38b24a16a277": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "408eb8a52ef93ae2",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-30T13:20:05+0000"
   },
   "eposta_7217041b036d925e1178": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
@@ -537,6 +628,27 @@
    "konusma": "eposta",
    "zaman": "2026-12-22T11:01:29+0000"
   },
+  "eposta_75c131b8897d862f3631": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "e8ea6503fb0b0591",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T12:40:05+0000"
+  },
+  "eposta_768c8879c5a1dbe03508": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "6bca96a312b7f8b5",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T13:41:30+0000"
+  },
+  "eposta_77e61b75780a73fbd704": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "a5670cae54e69454",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T10:00:27+0000"
+  },
   "eposta_84ab4a069fa1d927cefe": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "52da8f20ccb10294",
@@ -558,6 +670,13 @@
    "konusma": "eposta",
    "zaman": "2026-12-11T16:16:37+0000"
   },
+  "eposta_933dd14c8d6fe2ea5cf5": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "56c1e2ed1a7205d7",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T10:00:04+0000"
+  },
   "eposta_9682b2b8dae966e73293": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "23fc451a76c8c7c1",
@@ -571,6 +690,13 @@
    "karar": "reddet",
    "konusma": "eposta",
    "zaman": "2026-12-28T11:22:04+0000"
+  },
+  "eposta_9c975086254c5528e7b1": {
+   "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
+   "iz": "ec6c883b81234df0",
+   "karar": "beklet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T13:40:31+0000"
   },
   "eposta_9ec62027ec428df6500b": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
@@ -600,6 +726,13 @@
    "konusma": "eposta",
    "zaman": "2026-12-22T19:48:27+0000"
   },
+  "eposta_b2a20e6bc6cc239de6fd": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "b9031730d4908810",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-29T08:00:05+0000"
+  },
   "eposta_c47173c512673017ffdf": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
    "iz": "51424aed55a09835",
@@ -607,12 +740,61 @@
    "konusma": "eposta",
    "zaman": "2026-12-15T21:11:10+0000"
   },
+  "eposta_ca51d8b8e1c8ce6409c4": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "5588e1930454ebad",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-30T08:40:01+0000"
+  },
+  "eposta_dd298f0613acfdb7f97e": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "c8b8385670a69d9c",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T14:41:52+0000"
+  },
   "eposta_de24e48162859517810c": {
    "gerekce": "eksik veya belirsiz: pozisyon, ilçe/semt",
    "iz": "62713bffbf0973b4",
    "karar": "beklet",
    "konusma": "eposta",
    "zaman": "2026-12-22T12:41:59+0000"
+  },
+  "eposta_e032720f69072631438a": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "f4cd3a9d6b2809a8",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-30T13:20:03+0000"
+  },
+  "eposta_e0ddfd9b45276cb16889": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "10840f290617a9ad",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T13:20:02+0000"
+  },
+  "eposta_e5f65dabc739651f4aa8": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "fb17f3167796759b",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-28T12:20:06+0000"
+  },
+  "eposta_e782bb5822ea0647ea9d": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "bcb01f2a0dc19623",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-30T14:00:02+0000"
+  },
+  "eposta_ed938814670fef169eac": {
+   "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
+   "iz": "bc29d1354304634d",
+   "karar": "reddet",
+   "konusma": "eposta",
+   "zaman": "2026-12-30T08:40:02+0000"
   },
   "eposta_f2d261b49df65f0f42be": {
    "gerekce": "e-posta iş ilanı ifadesi taşımıyor",
