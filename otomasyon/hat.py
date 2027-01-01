@@ -93,20 +93,16 @@ def yayinla():
     durum.setdefault("yayinlanan", {})
     veri = json.load(open(ILANLAR, encoding="utf-8"))
     bekleyen_paylasim(yayinci, durum, veri)  # önceki koşuda sitesi geç açıldığı için paylaşılamayanlar
-    # aynı ilan (aynı kişi aynı metni yeniden gönderdi) ikinci kez yayınlanmaz: 24.11.2026 A-1485/A-1486 vakası
+    # Daha önce yayınlanan ilan bir daha yayınlanmaz ve paylaşılmaz (Owner 01.01.2027, süre sınırı yok)
     bugun = datetime.now(toplayici.TR).strftime("%Y-%m-%d")
-    gorulen = {_imza(i): i["kod"] for i in veri["ilanlar"] if _gun_farki(i.get("tarih"), bugun) <= TEKRAR_GUN}
+    gorulen = list(veri["ilanlar"])
     tekil = []
     dusen = [(k, k["gerekce"]) for k in kararlar if k["karar"] != "yayinla"]  # yayınlanmayan her mesaj bildirilir
     for k in adaylar:
-        onceki = gorulen.get(_imza(k["ilan"]))
+        onceki = ayni_ilan(k["ilan"], gorulen)
         if onceki:
             gerekce = f"aynı ilan zaten yayında ({onceki})"
-            eski = next((v for v in veri["ilanlar"] if v["kod"] == onceki), None)
-            if eski and tekrar_siraya(durum, eski, k["id"], bugun):
-                gerekce += ", yeniden paylaşıma alındı"
-            else:
-                dusen.append((k, gerekce))
+            dusen.append((k, gerekce))
             print(f"  = {k['zaman'][:10]} {k['platform']:9} tekrar ilan: {gerekce}")
             if k["platform"] == "site-formu":
                 form_kaynagi.durum_yaz(k["satir"], f"Otomatik: {gerekce}")
@@ -116,10 +112,9 @@ def yayinla():
                 if k["platform"] == "facebook-grubu" and "#" not in k["id"]:
                     grup_kaynagi.durum_yaz(k["satir"], f"Otomatik: reddedildi ({gerekce})", k["id"])
             continue
-        gorulen[_imza(k["ilan"])] = "bu koşu"
+        gorulen.append(dict(k["ilan"], kod="bu koşu"))
         tekil.append(k)
     adaylar = tekil
-    tekrar_paylas(yayinci, durum, veri)
     linkedin_tamamla(yayinci, durum, veri)
     bildir(durum, dusen)
     if not adaylar:
@@ -200,12 +195,40 @@ def eposta_tamamla(yayinci, durum, veri):
             EPOSTA_HATASI.append(f"{kod}: {type(e).__name__}: {str(e)[:120]}")
 
 
-TEKRAR_GUN = 30
 TEKRAR_ALANLARI = ("baslik", "ilce", "semt", "kategori", "ucret", "calisma", "vardiya", "servis", "yemek", "sigorta", "tecrube")
+# her unvanda geçen sözcükler eşleşme sayılmaz
+GENEL_SOZCUK = {"personel", "personeli", "görevlisi", "işçisi", "ustası", "yardımcısı", "elemanı"}
+
+
+def _sade(d):
+    return re.sub(r"\s+", " ", suzgec.ucret_yalin(str(d or ""))).strip().casefold()
 
 
 def _imza(i):
-    return tuple(re.sub(r"\s+", " ", suzgec.ucret_yalin(str(i.get(a) or ""))).strip().casefold() for a in TEKRAR_ALANLARI)
+    return tuple(_sade(i.get(a)) for a in TEKRAR_ALANLARI)
+
+
+def _telefonlar(i):
+    return {re.sub(r"\D", "", str(t))[-10:] for t in i.get("iletisim_tel") or []}
+
+
+def ayni_ilan(i, ilanlar):
+    """Daha önce yayınlanmış aynı ilanın kodunu döndürür, yoksa None. Süre sınırı yoktur (Owner 01.01.2027).
+    Telefon ortaksa: aynı unvan, ya da aynı ilçe + kategori + ücret ve unvanda ortak meslek sözcüğü.
+    Aynı işverenin farklı pozisyonları (tezgâhtar ile garson) ayrı ilandır."""
+    tel, sozcuk = _telefonlar(i), set(_sade(i.get("baslik")).split()) - GENEL_SOZCUK
+    for v in ilanlar:
+        ortak = tel & _telefonlar(v)
+        if _imza(v) == _imza(i) and (ortak or not tel or not _telefonlar(v)):
+            return v["kod"]
+        if not ortak:
+            continue
+        if _sade(v.get("baslik")) == _sade(i.get("baslik")):
+            return v["kod"]
+        if (_sade(i.get("ucret")) and all(_sade(v.get(a)) == _sade(i.get(a)) for a in ("ilce", "kategori", "ucret"))
+                and sozcuk & set(_sade(v.get("baslik")).split())):
+            return v["kod"]
+    return None
 
 
 def _gun_farki(tarih, bugun):
@@ -252,67 +275,6 @@ def bildir(durum, dusen):
         except Exception as e:  # noqa: BLE001 — sonraki turda yeniden gönderilir
             BILDIRIM_HATASI.append(type(e).__name__)
     toplayici.durum_yaz(durum)
-
-
-TEKRAR_PAYLASIM_GUN = 7  # 17.12.2026 Owner: yeniden gönderilen ilan sessizce düşmez, yeniden paylaşılır
-
-
-def tekrar_siraya(durum, ilan, mesaj, bugun):
-    """Yayındaki ilan yeniden gönderildiyse ve son paylaşımın üstünden TEKRAR_PAYLASIM_GUN geçtiyse sıraya alır."""
-    kod = ilan["kod"]
-    bekleyen = durum.setdefault("tekrar_bekleyen", {})
-    if kod in (durum.get("sosyal_bekleyen") or {}) or any(b["kod"] == kod for b in bekleyen.values()):
-        return False
-    zamanlar = [(durum.get("yayinlanan") or {}).get(kod, {}).get("zaman") or ilan.get("tarih") or ""]
-    zamanlar += [v["zaman"] for v in (durum.get("tekrar") or {}).values() if v["kod"] == kod]
-    if _gun_farki(max(zamanlar)[:10], bugun) < TEKRAR_PAYLASIM_GUN:
-        return False
-    bekleyen[mesaj] = {"kod": kod}
-    return True
-
-
-def tekrar_paylas(yayinci, durum, veri):
-    """Sıradaki tekrar paylaşımları yapar: aynı ilan sayfası ve kartı, yeni Facebook + Instagram gönderisi.
-    Hata veren kanal sonraki koşuda tamamlanır, paylaşılan kanal tekrarlanmaz."""
-    bekleyen = durum.get("tekrar_bekleyen") or {}
-    ilanlar = {i["kod"]: i for i in veri["ilanlar"]}
-    for mesaj, bilgi in list(bekleyen.items()):
-        kod = bilgi["kod"]
-        if kod not in ilanlar:  # ilan siteden kaldırıldıysa paylaşılmaz
-            bekleyen.pop(mesaj)
-            continue
-        i = ilanlar[kod]
-        gorsel = f"{SITE}/medya/ilan-{kod.lower()}.jpg"
-        adres = f"{SITE}/ilan/{suzgec_slug(i['baslik'])}-{kod.lower()}"
-        for kanal in KANALLAR:
-            if bilgi.get(kanal):
-                continue
-            try:
-                bilgi[kanal] = kanala_gonder(yayinci, kanal, i, adres, gorsel)
-            except Exception as e:  # noqa: BLE001 — öteki kanal yine denenir
-                SOSYAL_HATASI.append(f"{kod} tekrar {kanal}: {type(e).__name__}: {str(e)[:160]}")
-        if all(bilgi.get(k) for k in KANALLAR):
-            bilgi["zaman"] = datetime.now(toplayici.TR).isoformat(timespec="seconds")
-            durum.setdefault("tekrar", {})[mesaj] = bekleyen.pop(mesaj)
-            print(f"  ✓ {kod} yeniden paylaşıldı: facebook, instagram, linkedin var")
-        toplayici.durum_yaz(durum)
-
-
-def tekrar(kod, mesaj):
-    """Kuraldan önce reddedilmiş tekrar ilanı elle yeniden paylaşır: hat.py tekrar A-1485 <mesaj kimliği>"""
-    import yayinci
-    durum = toplayici.durum_yukle()
-    veri = json.load(open(ILANLAR, encoding="utf-8"))
-    ilan = next(v for v in veri["ilanlar"] if v["kod"] == kod)
-    if mesaj in durum.get("tekrar", {}):
-        raise SystemExit("bu mesaj için yeniden paylaşım zaten yapıldı")
-    if mesaj not in durum.get("tekrar_bekleyen", {}) and not tekrar_siraya(
-            durum, ilan, mesaj, datetime.now(toplayici.TR).strftime("%Y-%m-%d")):
-        raise SystemExit("sıraya alınmadı (sırada var ya da son paylaşım yeni)")
-    tekrar_paylas(yayinci, durum, veri)
-    git_yayinla(f"Hat (elle): {kod} yeniden paylaşıldı", ["veri/_hat_durumu.json"])
-    b = durum.get("tekrar", {}).get(mesaj) or durum["tekrar_bekleyen"].get(mesaj)
-    print("TEKRAR:", json.dumps(b, ensure_ascii=False))
 
 
 HIKAYE = ("hikaye_instagram", "hikaye_facebook")  # Owner 22.12.2026: yayınlanan her ilan hikâyede de paylaşılır
@@ -431,9 +393,9 @@ def elle_ilan(girdi):
     aktarma = suzgec.AKTARMA.search(" ".join([i.get("aciklama") or "", i.get("ucret") or ""] + list(i.get("maddeler") or [])))
     if aktarma:  # Owner kuralı 29.12.2026: aktarma dili yayına çıkmaz
         raise SystemExit(f"aktarma dili var, yayınlanmadı ({i['baslik']}): {aktarma.group(0)}")
-    for v in veri["ilanlar"]:
-        if _imza(v) == _imza(i) and _gun_farki(v.get("tarih"), bugun) <= TEKRAR_GUN:
-            raise SystemExit(f"aynı ilan zaten yayında ({v['kod']})")
+    onceki = ayni_ilan(i, veri["ilanlar"])
+    if onceki:
+        raise SystemExit(f"aynı ilan zaten yayında ({onceki})")
     son = max([int(re.sub(r"\D", "", v["kod"])) for v in veri["ilanlar"]] + [int(durum.get("son_kod", 0))]) + 1
     i.update({"kod": f"A-{son}", "aciklama": i.get("aciklama") or suzgec.aciklama_kur(i), "kaynak": "elle", "tarih": bugun})
     veri["ilanlar"] = [i] + veri["ilanlar"]
@@ -524,8 +486,6 @@ if __name__ == "__main__":
     mod = sys.argv[1] if len(sys.argv) > 1 else "hazirlik"
     if mod == "elle":
         elle(sys.argv[2])
-    elif mod == "tekrar":
-        tekrar(sys.argv[2], sys.argv[3])
     else:
         {"hazirlik": hazirlik, "yayinla": yayinla, "sinama": sinama}[mod]()
         if mod == "yayinla":

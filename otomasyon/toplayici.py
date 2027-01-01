@@ -22,7 +22,7 @@ EPOSTA_NIYET = re.compile(r"eleman|personel|aran[ıi]yor|al[ıi]nacak|alınacakt
 EPOSTA_HATASI = None  # e-posta kutusuna girilemezse dolar; hat tur sonunda bildirir
 GRUP_HATASI = None    # Facebook grubu sekmesi okunamazsa dolar (27.11.2026); hat tur sonunda bildirir
 KUTU_HATASI = None    # Messenger/Instagram okunamazsa dolar (17.12.2026); eskiden tur sessizce "başarılı" sayılıyordu
-MUKERRER_GUN = 7      # birebir aynı metin bundan sonra yeniden gelirse hat.py tekrar kuralına bırakılır
+MUKERRER_GUN = 7      # birebir aynı metin bundan sonra yeniden gelirse hat.py ayni_ilan() eler ve bildirir
 BIRLESTIR_SAAT = 48   # aynı konuşmada bu süre içinde gelen parçalar tek ilan olarak da okunur (17.12.2026)
 BEKLE_DK = 10         # son mesajın üstünden bu süre geçmeden konuşma değerlendirilmez (telefon çoğu kez ikinci mesajda)
 
