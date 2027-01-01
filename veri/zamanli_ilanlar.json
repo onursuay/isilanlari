@@ -1,113 +1,247 @@
 {
-  "ilanlar": [
-    {
-      "gun": "2027-01-02",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Yemek ve temizlik görevlisi",
-        "ilce": "Çankaya",
-        "semt": "Çayyolu",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "temizlik",
-        "sigorta": true,
-        "yemek": false,
-        "servis": false,
-        "tecrube": true,
-        "ucret": "40.000 TL",
-        "iletisim_tel": [
-          "0533 021 42 21",
-          "0312 241 32 41"
-        ],
-        "aciklama": "Çankaya Çayyolu'nda yemek ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Görev: Ofisin yemek ve genel temizlik işleri. Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor.",
-        "maddeler": [
-          "Sigorta ve yol desteği var",
-          "Görev: Ofisin yemek ve genel temizlik işleri",
-          "Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor"
-        ]
-      }
-    },
-    {
-      "gun": "2027-01-03",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Çay ve temizlik görevlisi",
-        "ilce": "Çankaya",
-        "semt": "Mutlukent",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "temizlik",
-        "sigorta": true,
-        "yemek": false,
-        "servis": false,
-        "tecrube": null,
-        "ucret": "",
-        "iletisim_tel": [
-          "0533 164 05 37"
-        ],
-        "aciklama": "Çankaya Mutlukent'te çay ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Saatler: 08.00 - 17.30, cumartesi tam gün, pazar tatil. Görev: Çay ve kahve servisi, iki katlı ofisin temizliği. Beytepe Metro İstasyonu'na 5 dakika.",
-        "maddeler": [
-          "Sigorta ve yol desteği var",
-          "Saatler: 08.00 - 17.30, cumartesi tam gün, pazar tatil",
-          "Görev: Çay ve kahve servisi, iki katlı ofisin temizliği",
-          "Beytepe Metro İstasyonu'na 5 dakika"
-        ]
-      }
-    },
-    {
-      "gun": "2027-01-04",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Paketleme personeli",
-        "ilce": "Kahramankazan",
-        "semt": "Kahramankazan",
-        "calisma": "Tam zamanlı",
-        "vardiya": "",
-        "kategori": "uretim",
-        "sigorta": false,
-        "yemek": false,
-        "servis": true,
-        "tecrube": false,
-        "ucret": "",
-        "iletisim_tel": [
-          "0530 684 76 38"
-        ],
-        "aciklama": "Kahramankazan'da paketleme personeli aranıyor! Saatler: 07.30 - 17.30, cumartesi ve pazar tatil. Servis: Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe. Sorumluluk sahibi ve ekip çalışmasına uyumlu adaylar tercih ediliyor. Tecrübeli ve tecrübesiz adaylar değerlendiriliyor.",
-        "maddeler": [
-          "Saatler: 07.30 - 17.30, cumartesi ve pazar tatil",
-          "Servis: Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe",
-          "Sorumluluk sahibi ve ekip çalışmasına uyumlu adaylar tercih ediliyor",
-          "Tecrübeli ve tecrübesiz adaylar değerlendiriliyor"
-        ]
-      }
-    },
-    {
-      "gun": "2027-01-05",
-      "saat": "10:00",
-      "ilan": {
-        "baslik": "Restoran personeli",
-        "ilce": "Gölbaşı",
-        "semt": "İncek",
-        "calisma": "Tam ve yarı zamanlı",
-        "vardiya": "",
-        "kategori": "yeme-icme",
-        "sigorta": false,
-        "yemek": false,
-        "servis": true,
-        "tecrube": null,
-        "ucret": "41.000 TL (tam zamanlı)",
-        "iletisim_tel": [
-          "0530 353 20 64"
-        ],
-        "aciklama": "Gölbaşı İncek'te yeni açılacak restoran şubesine personel alınıyor! Her vardiya için servis var. Yarı zamanlı ve tam zamanlı çalışma. Öğrenci dostu, esnek çalışma saatleri. Adres: Kızılcaşar, Bağlar Caddesi No:9, Gölbaşı/Ankara.",
-        "maddeler": [
-          "Yeni açılacak şubeye personel alımı",
-          "Her vardiya için servis var",
-          "Yarı zamanlı: esnek çalışma saatleri, öğrenci dostu, müsaitlik durumuna göre planlama",
-          "Tam zamanlı: takım çalışmasına yatkın, esnek çalışma saatlerine uyum sağlayabilen",
-          "Adres: Kızılcaşar, Bağlar Caddesi No:9, Gölbaşı/Ankara"
-        ]
-      }
-    }
-  ]
+ "ilanlar": [
+  {
+   "gun": "2027-01-02",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Yemek ve temizlik görevlisi",
+    "ilce": "Çankaya",
+    "semt": "Çayyolu",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "temizlik",
+    "sigorta": true,
+    "yemek": false,
+    "servis": false,
+    "tecrube": true,
+    "ucret": "40.000 TL",
+    "iletisim_tel": [
+     "0533 021 42 21",
+     "0312 241 32 41"
+    ],
+    "aciklama": "Çankaya Çayyolu'nda yemek ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Görev: Ofisin yemek ve genel temizlik işleri. Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor.",
+    "maddeler": [
+     "Sigorta ve yol desteği var",
+     "Görev: Ofisin yemek ve genel temizlik işleri",
+     "Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor"
+    ]
+   }
+  },
+  {
+   "gun": "2027-01-03",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Çay ve temizlik görevlisi",
+    "ilce": "Çankaya",
+    "semt": "Mutlukent",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "temizlik",
+    "sigorta": true,
+    "yemek": false,
+    "servis": false,
+    "tecrube": null,
+    "ucret": "",
+    "iletisim_tel": [
+     "0533 164 05 37"
+    ],
+    "aciklama": "Çankaya Mutlukent'te çay ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Saatler: 08.00 - 17.30, cumartesi tam gün, pazar tatil. Görev: Çay ve kahve servisi, iki katlı ofisin temizliği. Beytepe Metro İstasyonu'na 5 dakika.",
+    "maddeler": [
+     "Sigorta ve yol desteği var",
+     "Saatler: 08.00 - 17.30, cumartesi tam gün, pazar tatil",
+     "Görev: Çay ve kahve servisi, iki katlı ofisin temizliği",
+     "Beytepe Metro İstasyonu'na 5 dakika"
+    ]
+   }
+  },
+  {
+   "gun": "2027-01-04",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Paketleme personeli",
+    "ilce": "Kahramankazan",
+    "semt": "Kahramankazan",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "uretim",
+    "sigorta": false,
+    "yemek": false,
+    "servis": true,
+    "tecrube": false,
+    "ucret": "",
+    "iletisim_tel": [
+     "0530 684 76 38"
+    ],
+    "aciklama": "Kahramankazan'da paketleme personeli aranıyor! Saatler: 07.30 - 17.30, cumartesi ve pazar tatil. Servis: Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe. Sorumluluk sahibi ve ekip çalışmasına uyumlu adaylar tercih ediliyor. Tecrübeli ve tecrübesiz adaylar değerlendiriliyor.",
+    "maddeler": [
+     "Saatler: 07.30 - 17.30, cumartesi ve pazar tatil",
+     "Servis: Etimesgut (Elvan Mahallesi ve çevresi), Demetevler, Yahyalar ve Şentepe",
+     "Sorumluluk sahibi ve ekip çalışmasına uyumlu adaylar tercih ediliyor",
+     "Tecrübeli ve tecrübesiz adaylar değerlendiriliyor"
+    ]
+   }
+  },
+  {
+   "gun": "2027-01-05",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Restoran personeli",
+    "ilce": "Gölbaşı",
+    "semt": "İncek",
+    "calisma": "Tam ve yarı zamanlı",
+    "vardiya": "",
+    "kategori": "yeme-icme",
+    "sigorta": false,
+    "yemek": false,
+    "servis": true,
+    "tecrube": null,
+    "ucret": "41.000 TL (tam zamanlı)",
+    "iletisim_tel": [
+     "0530 353 20 64"
+    ],
+    "aciklama": "Gölbaşı İncek'te yeni açılacak restoran şubesine personel alınıyor! Her vardiya için servis var. Yarı zamanlı ve tam zamanlı çalışma. Öğrenci dostu, esnek çalışma saatleri. Adres: Kızılcaşar, Bağlar Caddesi No:9, Gölbaşı/Ankara.",
+    "maddeler": [
+     "Yeni açılacak şubeye personel alımı",
+     "Her vardiya için servis var",
+     "Yarı zamanlı: esnek çalışma saatleri, öğrenci dostu, müsaitlik durumuna göre planlama",
+     "Tam zamanlı: takım çalışmasına yatkın, esnek çalışma saatlerine uyum sağlayabilen",
+     "Adres: Kızılcaşar, Bağlar Caddesi No:9, Gölbaşı/Ankara"
+    ]
+   }
+  },
+  {
+   "gun": "2027-01-06",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Barista",
+    "ilce": "Çankaya",
+    "semt": "Beysukent",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "yeme-icme",
+    "sigorta": true,
+    "yemek": true,
+    "servis": false,
+    "tecrube": false,
+    "ucret": "",
+    "iletisim_tel": [
+     "0554 639 41 10"
+    ],
+    "maddeler": [
+     "Sigorta, yemek ve bahşiş var",
+     "Cuma günü izin",
+     "Pazartesi ve çarşamba geç başlama (yarım gün)",
+     "Görev yeri: Cimnastik salonunun kafesi",
+     "Tecrübe şartı yok"
+    ],
+    "aciklama": "Çankaya Beysukent'te barista aranıyor! Sigorta, yemek ve bahşiş var. Cuma günü izin. Pazartesi ve çarşamba geç başlama (yarım gün). Görev yeri: Cimnastik salonunun kafesi. Tecrübe şartı yok."
+   }
+  },
+  {
+   "gun": "2027-01-07",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Kurtarıcı şoförü",
+    "ilce": "Etimesgut",
+    "semt": "Eryaman",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "lojistik",
+    "sigorta": false,
+    "yemek": false,
+    "servis": false,
+    "tecrube": null,
+    "ucret": "",
+    "iletisim_tel": [
+     "0552 623 62 06"
+    ],
+    "maddeler": [
+     "Sürücü belgesi gerekli",
+     "Kurtarıcı kullanabilen adaylar aranıyor",
+     "Aktif araç kullanan adaylar tercih ediliyor"
+    ],
+    "aciklama": "Etimesgut Eryaman'da kurtarıcı şoförü aranıyor! Sürücü belgesi gerekli. Kurtarıcı kullanabilen adaylar aranıyor. Aktif araç kullanan adaylar tercih ediliyor."
+   }
+  },
+  {
+   "gun": "2027-01-08",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Tezgâhtar",
+    "ilce": "Pursaklar",
+    "semt": "Pursaklar",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "satis",
+    "sigorta": false,
+    "yemek": false,
+    "servis": false,
+    "tecrube": null,
+    "ucret": "",
+    "iletisim_tel": [
+     "0552 546 73 27"
+    ],
+    "maddeler": [
+     "Görev yeri: Börek evi",
+     "Güler yüzlü ve iletişimi güçlü adaylar tercih ediliyor",
+     "Ekip çalışmasına yatkın adaylar aranıyor"
+    ],
+    "aciklama": "Pursaklar'da tezgâhtar aranıyor! Görev yeri: Börek evi. Güler yüzlü ve iletişimi güçlü adaylar tercih ediliyor. Ekip çalışmasına yatkın adaylar aranıyor."
+   }
+  },
+  {
+   "gun": "2027-01-09",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Ürün çekim modeli",
+    "ilce": "Pursaklar",
+    "semt": "Pursaklar",
+    "calisma": "Yarı zamanlı",
+    "vardiya": "",
+    "kategori": "hizmet",
+    "sigorta": false,
+    "yemek": false,
+    "servis": false,
+    "tecrube": null,
+    "ucret": "",
+    "iletisim_tel": [
+     "0535 566 24 80"
+    ],
+    "maddeler": [
+     "Görev: Giyim ürünlerini kombinleyip ayna karşısında tanıtmak",
+     "Reels ve ürün tanıtım çekimleri yapmak",
+     "Instagram için içerik fikri geliştirmek",
+     "36 beden",
+     "Moda ve güncel trendlere hâkim adaylar aranıyor"
+    ],
+    "aciklama": "Pursaklar'da ürün çekim modeli aranıyor! Görev: Giyim ürünlerini kombinleyip ayna karşısında tanıtmak. Reels ve ürün tanıtım çekimleri yapmak. Instagram için içerik fikri geliştirmek. 36 beden. Moda ve güncel trendlere hâkim adaylar aranıyor."
+   }
+  },
+  {
+   "gun": "2027-01-10",
+   "saat": "10:00",
+   "ilan": {
+    "baslik": "Garson",
+    "ilce": "Pursaklar",
+    "semt": "Pursaklar",
+    "calisma": "Tam zamanlı",
+    "vardiya": "",
+    "kategori": "yeme-icme",
+    "sigorta": false,
+    "yemek": false,
+    "servis": false,
+    "tecrube": null,
+    "ucret": "",
+    "iletisim_tel": [
+     "0552 546 73 27"
+    ],
+    "maddeler": [
+     "Görev yeri: Börek evi",
+     "Güler yüzlü ve iletişimi güçlü adaylar tercih ediliyor",
+     "Ekip çalışmasına yatkın adaylar aranıyor"
+    ],
+    "aciklama": "Pursaklar'da garson aranıyor! Görev yeri: Börek evi. Güler yüzlü ve iletişimi güçlü adaylar tercih ediliyor. Ekip çalışmasına yatkın adaylar aranıyor."
+   }
+  }
+ ]
 }
