@@ -46,14 +46,29 @@ def hesap_oku(hesap, jeton):
     return d.get("biography", ""), d.get("media", {}).get("data", [])
 
 
-def aday_cikar(aciklama, ocr, teller, epostalar, hesap_tel=()):
+def eleme_nedeni(metin):
+    """Uygunsuz iş ve dolandırıcılık kalıpları metnin hem özgün hem ı/i katlanmış hâlinde aranır: görsel okuma
+    büyük "İ" noktasını düşürdüğünde tek geçiş kalıbı kaçırır."""
+    duz = suzgec.kucuk(metin)
+    for d, katli in ((duz, False), (duz.replace("ı", "i"), True)):
+        cevir = (lambda p: p.replace("ı", "i")) if katli else (lambda p: p)
+        if re.search(cevir(UYGUNSUZ.pattern), d):
+            return "uygunsuz iş ya da sayfanın kendi reklamı"
+        for kalip, gerekce in suzgec.RED:
+            if re.search(cevir(kalip), d):
+                return gerekce
+    return None
+
+
+def aday_cikar(aciklama, ocr, teller, epostalar, hesap_tel=(), hesap_eposta=()):
     """Bir gönderiden yayınlanabilir ilanları döndürür: (ilanlar, None) ya da ([], neden).
     İletişim yalnız gönderi metninde yazılıysa ya da görselin iki okumasında aynı çıktıysa güvenilir;
     hesabın kendi numarası işveren numarası sayılmaz."""
     # görselden okunan yazıda satır sonu, iki sözcüklü eleme kalıplarını ("yüksek kazanç") bölüyor
     metin = " ".join(f"{aciklama or ''} {ocr or ''}".split())
-    if UYGUNSUZ.search(suzgec.kucuk(metin)):
-        return [], "uygunsuz iş ya da sayfanın kendi reklamı"
+    neden = eleme_nedeni(metin)
+    if neden:
+        return [], neden
     s = toplayici.degerlendir("kaynak-hesap", metin)
     if s["karar"] != "yayinla" and ocr:
         s = toplayici.degerlendir("kaynak-hesap", metin, katla=True)
@@ -63,7 +78,7 @@ def aday_cikar(aciklama, ocr, teller, epostalar, hesap_tel=()):
         return [], s["gerekce"]
     yazili_tel, yazili_eposta = suzgec.iletisim_bul(aciklama or "")
     guvenli_tel = (set(yazili_tel) | set(teller or [])) - set(hesap_tel)
-    guvenli_eposta = set(yazili_eposta) | set(epostalar or [])
+    guvenli_eposta = (set(yazili_eposta) | set(epostalar or [])) - set(hesap_eposta)
     ilanlar = []
     for ham in s.get("ilanlar") or [s["ilan"]]:
         i = {k: v for k, v in ham.items() if k not in ("iletisim_tel", "iletisim_eposta")}
@@ -78,6 +93,15 @@ def aday_cikar(aciklama, ocr, teller, epostalar, hesap_tel=()):
     if not ilanlar:
         return [], "güvenilir telefon ya da e-posta yok"
     return ilanlar, None
+
+
+def hesap_epostalari(bio, gonderiler):
+    """Sayfanın kendi e-postaları: biyografide yazan ya da üç ve daha çok gönderide tekrar eden adres."""
+    sayac = {}
+    for g in gonderiler:
+        for e in set(suzgec.iletisim_bul(g.get("caption") or "")[1]) | set(g.get("epostalar") or []):
+            sayac[e] = sayac.get(e, 0) + 1
+    return set(suzgec.iletisim_bul(bio or "")[1]) | {e for e, n in sayac.items() if n >= 3}
 
 
 def hesap_numaralari(bio, gonderiler):
@@ -117,10 +141,11 @@ def topla(jeton, simdi=None):
     for hesap in HESAPLAR:
         kayitlar = [v for v in havuz.values() if v["hesap"] == hesap]
         numaralar = hesap_numaralari(bio.get(hesap), kayitlar)
+        adresler = hesap_epostalari(bio.get(hesap), kayitlar)
         for v in kayitlar:
             if v["durum"] != "yeni":
                 continue
-            ilanlar, neden = aday_cikar(v["caption"], v["ocr"], v["teller"], v["epostalar"], numaralar)
+            ilanlar, neden = aday_cikar(v["caption"], v["ocr"], v["teller"], v["epostalar"], numaralar, adresler)
             if ilanlar:
                 v.update(durum="aday", ilanlar=ilanlar)
                 aday += 1
