@@ -13,6 +13,8 @@ Gizlilik: depo herkese açık. Durum dosyasına yalnız kimlik/karar/gerekçe ya
 Günlük çıktıda yalnız sayılar ve ilan kodları yer alır.
 """
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
+import traceback
+import time
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -43,8 +45,15 @@ def git_yayinla(mesaj, yollar, izlenenler_de=False):
     if kalan:
         print("  ! commit dışı kalan değişiklik:", kalan.replace("\n", " | "))
     # 19-24.11.2026: commit dışı değişiklik 'pull --rebase'i düşürüyordu; autostash ile hat durmaz
-    calistir(["git", "pull", "-q", "--rebase", "--autostash", "origin", "main"])
-    calistir(["git", "push", "-q", "origin", "main"])
+    for deneme in (1, 2, 3):  # 01.01.2027: tur sürerken depoya başka commit gelirse push reddedilip tur düşüyordu
+        try:
+            calistir(["git", "pull", "-q", "--rebase", "--autostash", "origin", "main"])
+            calistir(["git", "push", "-q", "origin", "main"])
+            break
+        except subprocess.CalledProcessError:
+            if deneme == 3:
+                raise
+            time.sleep(5 * deneme)
     return True
 
 
@@ -450,6 +459,7 @@ def zamanli():
 
 KAYNAK_SAATLERI = ("12:00", "19:00")  # Owner 01.01.2027: günde 2 ilan, öğle ve akşam (kuyruk + kaynak hesaplar)
 KAYNAK_HATASI = []
+YEDEK_GUN = 7  # taze aday yoksa dilim boş kalmasın diye bu yaşa kadar aday kullanılır
 
 
 def yakin_ilan(i, ilanlar):
@@ -464,16 +474,16 @@ def yakin_ilan(i, ilanlar):
     return None
 
 
-def kaynak_sec(havuz, ilanlar, kuyruk, simdi):
+def kaynak_sec(havuz, ilanlar, kuyruk, simdi, gun=None):
     """Sırası gelen saatte yayınlanacak kaynak hesap adayını seçer: (gönderi kimliği, ilan) ya da None.
     Günde en çok 2 ilan: kuyruktan ve kaynaktan o gün çıkanlar birlikte sayılır. Daha önce yayınlanmış ya da
     kuyrukta bekleyen ilan elenir (havuz kaydı güncellenir). En yeni gönderi önce."""
     bugun, saat = simdi.strftime("%Y-%m-%d"), simdi.strftime("%H:%M")
     hedef = sum(saat >= s for s in KAYNAK_SAATLERI)
-    if sum(i.get("tarih") == bugun and i.get("kaynak") in ("elle", "kaynak-hesap") for i in ilanlar) >= hedef:
+    if cikan_sayisi(ilanlar, bugun) >= hedef:
         return None
     sirada = [dict(k["ilan"], kod="kuyrukta") for k in kuyruk]
-    sinir = simdi - timedelta(days=kaynak_hesap.TAZE_GUN)
+    sinir = simdi - timedelta(days=gun or kaynak_hesap.TAZE_GUN)
     for kimlik, v in sorted(havuz.items(), key=lambda x: x[1]["zaman"], reverse=True):
         if v["durum"] != "aday" or toplayici.iso(v["zaman"]) < sinir:
             continue
@@ -486,28 +496,64 @@ def kaynak_sec(havuz, ilanlar, kuyruk, simdi):
     return None
 
 
+def cikan_sayisi(ilanlar, bugun):
+    return sum(i.get("tarih") == bugun and i.get("kaynak") in ("elle", "kaynak-hesap") for i in ilanlar)
+
+
+def yarim_ilani_geri_al():
+    """Yayını yarıda kalan ilanın dosyaları atılır ki aynı turdaki sonraki deneme onu da yayınlamasın.
+    Yalnız sunucuda; durum dosyasına dokunulmaz (paylaşım kayıtları korunur)."""
+    if os.environ.get("ILAN_HAT_SUNUCU") != "1":
+        return
+    subprocess.run(["git", "checkout", "-q", "HEAD", "--", "veri/ilanlar.json", "veri/zamanli_ilanlar.json", "medya", "ilan",
+                    "index.html", "guncel-ilanlar.html", "genel-ilanlar.html", "sitemap.xml"], cwd=KOK)
+    subprocess.run(["git", "clean", "-fdq", "--", "medya", "ilan", "veri"], cwd=KOK)
+
+
 def kaynak_yayinla(simdi=None):
-    """Kaynak havuzundan en çok bir ilan yayınlar (elle yayınla aynı yol ve aynı kapılar). Hata veren aday bir daha
-    denenmez ve tur hata verir; öteki adaylar sonraki turda sırayla çıkar."""
+    """Saati gelen dilimi doldurur (Owner 01.01.2027: 12:00 ve 19:00 kesinlikle aksamayacak). Sıra: taze kaynak adayı →
+    YEDEK_GUN güne kadar eski aday → kuyruktaki sıradaki ilan öne alınır. Yayını hata veren aday/kayıt atlanıp
+    aynı turda sıradaki denenir (en çok 4 deneme)."""
     simdi = simdi or datetime.now(toplayici.TR)
-    havuz = kaynak_hesap.havuz_oku()
-    if not havuz:
-        return
-    veri = json.load(open(ILANLAR, encoding="utf-8"))
-    kuyruk = json.load(open(ZAMANLI, encoding="utf-8")).get("ilanlar", []) if os.path.exists(ZAMANLI) else []
-    secim = kaynak_sec(havuz, veri["ilanlar"], kuyruk, simdi)
-    if not secim:
-        kaynak_hesap.havuz_yaz(havuz)
-        return
-    kimlik, ilan = secim
-    v = havuz[kimlik]
-    v["ilanlar"].pop(0)
-    v["durum"] = "aday" if v["ilanlar"] else "bitti"
-    kaynak_hesap.havuz_yaz(havuz)  # önce işaretle: yayın yarıda kalırsa aynı aday her turda yeniden denenmez
-    try:
-        elle_ilan({"ilan": ilan, "not": "kaynak hesap", "kaynak": "kaynak-hesap"})
-    except (Exception, SystemExit) as e:  # noqa: BLE001
-        KAYNAK_HATASI.append(f"{v['hesap']} · {ilan.get('baslik')}: {type(e).__name__}: {str(e)[:160]}")
+    bugun, saat = simdi.strftime("%Y-%m-%d"), simdi.strftime("%H:%M")
+    hedef = sum(saat >= s for s in KAYNAK_SAATLERI)
+    denenen_kuyruk = []
+    for _ in range(4):
+        veri = json.load(open(ILANLAR, encoding="utf-8"))
+        if cikan_sayisi(veri["ilanlar"], bugun) >= hedef:
+            return
+        dosya = json.load(open(ZAMANLI, encoding="utf-8")) if os.path.exists(ZAMANLI) else {"ilanlar": []}
+        kuyruk = dosya.get("ilanlar", [])
+        havuz = kaynak_hesap.havuz_oku()
+        secim = (kaynak_sec(havuz, veri["ilanlar"], kuyruk, simdi)
+                 or kaynak_sec(havuz, veri["ilanlar"], kuyruk, simdi, gun=YEDEK_GUN))
+        if secim:
+            kimlik, ilan = secim
+            v = havuz[kimlik]
+            v["ilanlar"].pop(0)
+            v["durum"] = "aday" if v["ilanlar"] else "bitti"
+            kaynak_hesap.havuz_yaz(havuz)  # önce işaretle: yayın yarıda kalırsa aynı aday her turda yeniden denenmez
+            ad, girdi, kayit = f"{v['hesap']} · {ilan.get('baslik')}", {"ilan": ilan, "not": "kaynak hesap", "kaynak": "kaynak-hesap"}, None
+        else:
+            if havuz:
+                kaynak_hesap.havuz_yaz(havuz)
+            kayit = next((k for k in kuyruk if k not in denenen_kuyruk), None)
+            if not kayit:
+                KAYNAK_HATASI.append(f"{saat} dilimi boş: kaynak adayı da kuyruk kaydı da kalmadı")
+                return
+            denenen_kuyruk.append(kayit)
+            ad, girdi = f"kuyruk · {kayit['ilan'].get('baslik')}", {"ilan": kayit["ilan"], "not": "kuyruktan öne alındı"}
+        try:
+            elle_ilan(girdi)
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            yarim_ilani_geri_al()
+            if not (kayit and "zaten yayında" in str(e)):
+                KAYNAK_HATASI.append(f"{ad}: {type(e).__name__}: {str(e)[:160]}")
+                continue
+        if kayit:
+            kuyruk.remove(kayit)
+            json.dump(dosya, open(ZAMANLI, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            git_yayinla("Hat: zamanlı kuyruk güncellendi", ["veri/zamanli_ilanlar.json"])
 
 
 def bekleyen_paylasim(yayinci, durum, veri):
@@ -548,11 +594,20 @@ if __name__ == "__main__":
     mod = sys.argv[1] if len(sys.argv) > 1 else "hazirlik"
     if mod == "elle":
         elle(sys.argv[2])
+    elif mod != "yayinla":
+        {"hazirlik": hazirlik, "sinama": sinama}[mod]()
     else:
-        {"hazirlik": hazirlik, "yayinla": yayinla, "sinama": sinama}[mod]()
-        if mod == "yayinla":
-            zamanli()
-            kaynak_yayinla()
+        # 01.01.2027: adımlar birbirinden bağımsız; gelen kutusu ya da kuyruk hata verse de saatli dilim doldurulur
+        dusen_adim = []
+        for adim in (yayinla, zamanli, kaynak_yayinla):
+            try:
+                adim()
+            except (Exception, SystemExit) as e:  # noqa: BLE001 — tur sonunda hata olarak bildirilir
+                traceback.print_exc()
+                dusen_adim.append(f"{adim.__name__}: {type(e).__name__}: {str(e)[:160]}")
+                yarim_ilani_geri_al()
+        if dusen_adim:
+            raise SystemExit("HAT ADIMI DÜŞTÜ: " + " | ".join(dusen_adim))
     # grup taraması (Mac) bayat ya da hatalıysa tur DÜŞMEZ (öteki kaynaklar çalışıyor); uyarı dosyası VPS
     # çalıştırıcısına bırakılır, o da günde en çok bir kez Telegram'a yazar (27.11.2026)
     uyari = os.environ.get("ILAN_GRUP_UYARI_DOSYA")
