@@ -1,6 +1,32 @@
 {
-  "guncelleme": "2027-01-01",
+  "guncelleme": "2027-01-02",
   "ilanlar": [
+    {
+      "baslik": "Yemek ve temizlik görevlisi",
+      "ilce": "Çankaya",
+      "semt": "Çayyolu",
+      "calisma": "Tam zamanlı",
+      "vardiya": "",
+      "kategori": "temizlik",
+      "sigorta": true,
+      "yemek": false,
+      "servis": false,
+      "tecrube": true,
+      "ucret": "40.000 TL",
+      "iletisim_tel": [
+        "0533 021 42 21",
+        "0312 241 32 41"
+      ],
+      "aciklama": "Çankaya Çayyolu'nda yemek ve temizlik görevlisi aranıyor! Sigorta ve yol desteği var. Görev: Ofisin yemek ve genel temizlik işleri. Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor.",
+      "maddeler": [
+        "Sigorta ve yol desteği var",
+        "Görev: Ofisin yemek ve genel temizlik işleri",
+        "Protokol ve makam hizmetlerini bilen, tecrübeli adaylar tercih ediliyor"
+      ],
+      "kod": "A-1507",
+      "kaynak": "elle",
+      "tarih": "2027-01-02"
+    },
     {
       "baslik": "Aşçı / mutfak personeli",
       "ilce": "Kahramankazan",
