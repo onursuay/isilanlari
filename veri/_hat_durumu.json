@@ -24,6 +24,7 @@
   "A-1504": "2026-12-31T10:01:45+03:00",
   "A-1505": "2027-01-01T10:01:59+03:00",
   "A-1506": "2027-01-01T19:25:48+03:00",
+  "A-1507": "2027-01-02T12:01:41+03:00",
   "_baslangic": "2026-12-22T13:30:17+03:00"
  },
  "form_islenen": {
@@ -1075,6 +1076,16 @@
    "mesaj": "elle-A-1506",
    "site": "https://ankaraisilani.com/ilan/asci-mutfak-personeli-a-1506",
    "zaman": "2027-01-01T19:25:47+03:00"
+  },
+  "A-1507": {
+   "facebook": "https://www.facebook.com/photo.php?fbid=1646855164155611&set=a.469380725236400&type=3",
+   "hikaye_facebook": "https://www.facebook.com/106370611224653/stories",
+   "hikaye_instagram": "https://www.instagram.com/stories/ankaraisilanicom/4065626660443307060",
+   "instagram": "https://www.instagram.com/p/DhsAc95lB72/",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7545051617625292800/",
+   "mesaj": "elle-A-1507",
+   "site": "https://ankaraisilani.com/ilan/yemek-ve-temizlik-gorevlisi-a-1507",
+   "zaman": "2027-01-02T12:01:40+03:00"
   }
  }
 }
